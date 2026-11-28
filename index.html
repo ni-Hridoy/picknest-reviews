@@ -29,7 +29,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=4">
 <style>/* pn-critical: layout guards — keep the header lockup, page side padding and category icons sane even if a stale cached stylesheet is served */.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}.cat-icon svg{width:22px;height:22px}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"PickNest Reviews","url":"https://picknest.xyz/","description":"Honest reviews of premium, high-ticket home products: kitchen appliances, mattresses, home comfort and home fitness.","inLanguage":"en"}
@@ -44,14 +44,25 @@
 <header class="site-header"><div class="container header-inner"><a class="logo" href="/" aria-label="PickNest Reviews — home"><svg class="logo-mark" width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="pn-g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#0e7a68"/><stop offset="1" stop-color="#084c43"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#pn-g)"/><path d="M15.5 24.8 21.8 31 33 19" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 32.5c3.4 4.9 8.1 7.3 13.5 7.3s10.1-2.4 13.5-7.3" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round"/></svg><span><span class="logo-text">PickNest <span>Reviews</span></span><span class="logo-sub">Honest reviews · Smart buys</span></span></a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews">Reviews</a><a href="/#categories">Categories</a><a href="/templates">Templates</a><a href="/services">Services</a><a href="/for-agencies">For Agencies</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
 <main>
   <section class="hero">
-    <div class="container">
-      <span class="eyebrow">Independent · Research-based · Reader-supported</span>
-      <h1>Honest Reviews. Smarter Buys.</h1>
-      <p>We research, compare and break down the premium home products worth your money — no hype, no paid placements. Just clear pros, cons, and verdicts.</p>
-      <div class="btn-row" style="justify-content:center">
-        <a class="btn" href="#latest">Browse Latest Reviews</a>
-        <a class="btn btn-ghost" href="/editorial-policy">How We Review</a>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Independent · Research-based · Reader-supported</span>
+        <h1>Honest Reviews. Smarter Buys.</h1>
+        <p>We research, compare and break down the premium home products worth your money — no hype, no paid placements. Just clear pros, cons, and verdicts.</p>
+        <div class="btn-row">
+          <a class="btn" href="#latest">Browse Latest Reviews</a>
+          <a class="btn btn-ghost" href="/editorial-policy">How We Review</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>80+</strong><span>In-depth buying guides</span></div>
+          <div><strong>4</strong><span>Premium home categories</span></div>
+          <div><strong>0</strong><span>Paid placements, ever</span></div>
+        </div>
       </div>
+      <figure class="hero-media">
+        <img src="https://cdn11.bigcommerce.com/s-6h7ychjk4/images/stencil/960w/products/11385/95877/Breville-Bambino-WBG-4__04074.1707160939.jpg?c=1" alt="Breville Bambino espresso machine — our top pick for beginners" width="960" height="720" fetchpriority="high" decoding="async">
+        <figcaption>Our current #1 guide: the best espresso machine for beginners, compared pick by pick.</figcaption>
+      </figure>
     </div>
   </section>
   <div class="trust-strip"><div class="container trust-strip-inner">
@@ -64,10 +75,10 @@
   <section id="categories" class="section container">
     <div class="section-head"><span class="eyebrow">Start here</span><h2>Shop by Category</h2><p>Four focused categories, researched the same way every time: specs, verified buyer feedback and expert coverage, compared side by side.</p></div>
     <div class="grid grid-4">
-      <article class="card category-card"><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M7 5.5c0-1 .8-1 .8-2M11 5.5c0-1 .8-1 .8-2"/></svg></span>Kitchen Appliances</h3><p>Espresso machines, stand mixers and premium appliances worth the money — compared side by side.</p><a href="/categories/kitchen-appliances">Explore Kitchen →</a></article>
-      <article class="card category-card"><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5Z"/></svg></span>Sleep &amp; Mattresses</h3><p>Mattresses, adjustable beds and sleep upgrades that actually improve your rest.</p><a href="/categories/sleep-mattresses">Explore Sleep →</a></article>
-      <article class="card category-card"><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home Comfort</h3><p>Robot vacuums, air purifiers and smart home upgrades for a cleaner, easier home.</p><a href="/categories/home-comfort">Explore Comfort →</a></article>
-      <article class="card category-card"><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10"/></svg></span>Home Fitness</h3><p>Treadmills, rowing machines and home gym equipment built to last.</p><a href="/categories/home-fitness">Explore Fitness →</a></article>
+      <article class="card category-card"><a class="card-media" href="/categories/kitchen-appliances" tabindex="-1" aria-hidden="true"><img src="https://cdn11.bigcommerce.com/s-6h7ychjk4/images/stencil/960w/products/11385/95877/Breville-Bambino-WBG-4__04074.1707160939.jpg?c=1" alt="Espresso machine on a kitchen counter" width="640" height="400" loading="lazy" decoding="async"></a><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M7 5.5c0-1 .8-1 .8-2M11 5.5c0-1 .8-1 .8-2"/></svg></span>Kitchen Appliances</h3><p>Espresso machines, stand mixers and premium appliances worth the money — compared side by side.</p><a href="/categories/kitchen-appliances">Explore Kitchen →</a></article>
+      <article class="card category-card"><a class="card-media" href="/categories/sleep-mattresses" tabindex="-1" aria-hidden="true"><img src="https://katiecouric.com/wp-content/uploads/2025/05/saatva-zenhaven-latex-mattress-4-1.png?crop=1500:1000,smart&amp;width=1079&amp;disable=upscale&amp;format=webp&amp;quality=90&amp;dpr=1.25" alt="Latex mattress in a bright bedroom" width="640" height="400" loading="lazy" decoding="async"></a><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5Z"/></svg></span>Sleep &amp; Mattresses</h3><p>Mattresses, adjustable beds and sleep upgrades that actually improve your rest.</p><a href="/categories/sleep-mattresses">Explore Sleep →</a></article>
+      <article class="card category-card"><a class="card-media" href="/categories/home-comfort" tabindex="-1" aria-hidden="true"><img src="https://levoit.com/cdn/shop/products/levoit-core-300s-smart-air-purifier-345534.jpg?v=1756196743&amp;width=1080" alt="Levoit air purifier in a living room" width="640" height="400" loading="lazy" decoding="async"></a><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home Comfort</h3><p>Robot vacuums, air purifiers and smart home upgrades for a cleaner, easier home.</p><a href="/categories/home-comfort">Explore Comfort →</a></article>
+      <article class="card category-card"><a class="card-media" href="/categories/home-fitness" tabindex="-1" aria-hidden="true"><img src="https://vader-prod.s3.amazonaws.com/1614104592-echo-bike-header-new.jpg" alt="Air bike for home workouts" width="640" height="400" loading="lazy" decoding="async"></a><h3><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10"/></svg></span>Home Fitness</h3><p>Treadmills, rowing machines and home gym equipment built to last.</p><a href="/categories/home-fitness">Explore Fitness →</a></article>
     </div>
   </section>
 
@@ -824,6 +835,6 @@
   </section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p></div><div class="footer-col"><h4>Explore</h4><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h4>Work With PickNest</h4><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h4>Trust &amp; Policies</h4><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script src="/script.js?v=3" defer></script>
+<script src="/script.js?v=4" defer></script>
 </body>
 </html>

@@ -335,6 +335,97 @@ tbody tr:last-child td{border-bottom:none}
 .footer-logo-text{font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-.02em}
 .footer-logo-text span{color:#5eead4}
 
+/* ==========================================================================
+   V3 BENCHMARK LAYER (2026-11-29) — modeled on REDESIGN_RESEARCH_V2.md:
+   Wirecutter (Libre Franklin display, pick pills, image-first cards),
+   RTINGS (dark hero band + numeric stat strip, ink data tables),
+   Lemon Squeezy (numbered FAQ), The Spruce (serif editorial body),
+   Creative Market (cover-led product cards). Overrides v2 where they
+   conflict; the cascade guard below still has the final word on padding.
+   ========================================================================== */
+:root{--ink:#10151a;--ink-deep:#0a120e;--signal:#ffc531;--radius:16px}
+body{font-family:"Libre Franklin",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3{letter-spacing:-.025em}
+.logo-text,.footer-logo-text{font-weight:800}
+.section-head h2::after{content:"";display:block;width:54px;height:4px;border-radius:2px;background:var(--signal);margin-top:14px}
+
+/* Hero — RTINGS model: dark band, type + image, stat strip */
+.hero{
+  background:
+    radial-gradient(1000px 520px at 88% -10%,rgba(18,165,148,.38),transparent 60%),
+    linear-gradient(118deg,#07120d 0%,#0a352a 58%,#0c6b5d 100%);
+  text-align:left;padding-top:64px;padding-bottom:68px;
+}
+@media(min-width:960px){.hero{padding-top:84px;padding-bottom:88px}}
+.hero-grid{display:grid;gap:42px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.04fr .96fr}}
+.hero h1{margin-left:0;margin-right:0;max-width:16ch}
+.hero p{margin:0 0 1.4rem;max-width:34rem}
+.hero .btn-row{justify-content:flex-start;margin-top:0}
+.hero-media{margin:0}
+.hero-media img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:18px;
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 60px rgba(0,0,0,.38);
+}
+.hero-media figcaption{color:#a9cfc4;font-size:.88rem;margin-top:12px;font-weight:500}
+.hero-stats{display:flex;gap:16px 40px;flex-wrap:wrap;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.22)}
+.hero-stats strong{display:block;font-size:1.85rem;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.02em}
+.hero-stats span{color:#bfe3d8;font-size:.88rem;font-weight:600}
+
+/* Trust strip — small-caps credibility row */
+.trust-strip span{font-size:.8rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+
+/* Cards — image-first, warmer media backdrop */
+.card-media{background:#f3efe4}
+.card-media img{aspect-ratio:16/10}
+.card h3{font-weight:700}
+.svc-grid{margin:1.4rem 0 2.4rem}
+.svc-price{margin-top:auto;padding-top:12px;font-size:1.28rem;font-weight:800;color:var(--brand-strong);letter-spacing:-.01em}
+.svc-price small{font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.svc-card p:not(.card-tag):not(.svc-price){color:var(--ink-soft)}
+
+/* Interior page hero media + hub banners */
+.page-hero-media{margin:28px 0 4px}
+.page-hero-media img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;border-radius:18px;box-shadow:var(--shadow-md)}
+.hub-hero{margin:28px 0 4px}
+.hub-hero img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+
+/* Article — serif long-form body (NYT/Spruce pattern), framed hero photo */
+.article p,.article li{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:1.075rem;line-height:1.78}
+.article .lede{font-family:"Source Serif 4",Georgia,serif}
+.post-hero img{object-fit:cover;padding:0;border:none;border-radius:18px;box-shadow:var(--shadow-md);max-height:560px;background:#f3efe4}
+.post-hero figcaption{text-align:left;font-weight:600;color:var(--ink-soft)}
+.verdict-box{background:linear-gradient(180deg,#eef6f3,#e2f0eb);border:1px solid #bfe3d8;border-left:5px solid var(--brand)}
+thead th{background:var(--ink)}
+
+/* FAQ — Lemon Squeezy numbered rows */
+main{counter-reset:faq}
+.faq-item{counter-increment:faq}
+.faq-q{position:relative;padding-left:66px}
+.faq-q::before{
+  content:counter(faq,decimal-leading-zero);position:absolute;left:20px;top:50%;
+  transform:translateY(-50%);font-weight:800;color:var(--brand);font-size:.98rem;letter-spacing:.02em;
+}
+
+/* Templates — cover-led product visual */
+.tpl-inside{margin:20px 0 6px}
+.tpl-inside img{width:100%;display:block;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.tpl-inside figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+
+/* Portfolio — dark editorial masthead */
+.pf-hero{
+  background:linear-gradient(128deg,#08120e 0%,#0a352a 62%,#0c6b5d 100%);
+  border:none;color:#dcebe5;box-shadow:var(--shadow-md);
+}
+.pf-hero h1{color:#fff;font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:0}
+.pf-hero .pf-role{color:#7ee8d8}
+.pf-hero p{color:#c4dcd2}
+.pf-hero a{color:#7ee8d8}
+.pf-hero img{border:3px solid rgba(255,255,255,.35)}
+.pf-hero .social-links a{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.pf-hero .social-links a:hover{background:#fff;color:var(--brand-strong)}
+.pf-hero .skills li{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#eafff8}
+
 /* ---------- CASCADE GUARD — must stay LAST in this file ----------
    Re-asserts the container's side padding after every other rule, so no
    vertical-padding rule above (or added later) can ever again strip the
