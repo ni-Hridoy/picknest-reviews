@@ -139,15 +139,19 @@ p{margin-bottom:1rem}
 .trust-strip span{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;color:var(--ink-soft)}
 .trust-strip span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand-bright);flex:none}
 
-/* Page hero — interior pages (portfolio, agencies, services, templates) */
-.page-hero{padding:56px 0 8px}
+/* Page hero — interior pages (portfolio, agencies, services, templates).
+   Vertical padding ONLY as longhands: a `padding` shorthand here (or in
+   .section) silently zeroes .container's side padding when both classes
+   sit on one element — that cascade bug shipped on 2026-11-29 and made
+   section content flush with the viewport edge. Do not reintroduce it. */
+.page-hero{padding-top:56px;padding-bottom:8px}
 .page-hero h1{max-width:22ch}
 .page-hero .lede{max-width:46rem}
-@media(min-width:960px){.page-hero{padding:76px 0 12px}}
+@media(min-width:960px){.page-hero{padding-top:76px;padding-bottom:12px}}
 
 /* ---------- Sections & grids ---------- */
-.section{padding:56px 0}
-@media(min-width:960px){.section{padding:76px 0}}
+.section{padding-top:56px;padding-bottom:56px}
+@media(min-width:960px){.section{padding-top:76px;padding-bottom:76px}}
 .section-alt{background:var(--surface);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
 .grid{display:grid;gap:22px;grid-template-columns:1fr;align-items:stretch}
 @media(min-width:640px){.grid-2,.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}}
@@ -301,7 +305,7 @@ tbody tr:last-child td{border-bottom:none}
 .tpl-buy-note{font-size:.86rem;color:var(--muted);margin-top:.6rem}
 
 /* ---------- Agencies page (legacy class names, restyled) ---------- */
-.ag-hero{padding:56px 0 8px}
+.ag-hero{padding-top:56px;padding-bottom:8px}
 .ag-hero h1{max-width:22ch}
 .ag-hero .lede{max-width:46rem}
 .ag-cta{display:inline-block;background:var(--brand);color:#fff;padding:13px 26px;border-radius:var(--radius-sm);font-weight:700;border:1px solid var(--brand);margin:.6rem .6rem 0 0;box-shadow:var(--shadow-sm)}
@@ -330,3 +334,11 @@ tbody tr:last-child td{border-bottom:none}
 .footer-bottom p{font-size:.86rem;color:#8fa8a0;margin-bottom:.45rem}
 .footer-logo-text{font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-.02em}
 .footer-logo-text span{color:#5eead4}
+
+/* ---------- CASCADE GUARD — must stay LAST in this file ----------
+   Re-asserts the container's side padding after every other rule, so no
+   vertical-padding rule above (or added later) can ever again strip the
+   side padding from an element that combines .container with another
+   component class (.section, .article, .header-inner, ...). */
+.container{padding-left:24px;padding-right:24px}
+@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}
