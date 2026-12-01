@@ -27,22 +27,55 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=4">
 <style>/* pn-critical: layout guards */.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}.cat-icon svg{width:22px;height:22px}
 /* Calculator */
-.calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:26px;margin:26px 0}
-.calc-rate{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line-soft)}
-.calc-grid{display:grid;gap:22px;grid-template-columns:1fr}
+.calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
+@media(min-width:860px){.calc-wrap{padding:26px}}
+.calc-grid{display:grid;gap:18px;grid-template-columns:1fr}
 @media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
-.calc-panel{border:1px solid var(--line);border-radius:var(--radius-sm);padding:20px;background:#fbfaf7}
+.calc-panel{border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;background:#fbfaf7}
+@media(min-width:860px){.calc-panel{padding:20px}}
 .calc-panel h3{margin-top:0}
-.calc-field{margin-bottom:14px}
-.calc-field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:5px;color:var(--ink-soft)}
-.calc-field select,.calc-field input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:1rem;font-family:inherit;background:var(--surface);color:var(--ink)}
+.calc-field{margin-bottom:16px}
+.calc-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px;color:var(--ink-soft)}
+.calc-field select,.calc-field input{width:100%;min-height:52px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:1rem;font-family:inherit;background:var(--surface);color:var(--ink)}
 .calc-field select:focus,.calc-field input:focus{border-color:var(--brand-bright);outline:none;box-shadow:0 0 0 3px var(--brand-tint-2)}
-.calc-basis{font-size:.82rem;color:var(--muted);margin-top:-6px}
-.calc-results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
-.calc-results .r{background:var(--brand-tint);border:1px solid #bfe3d8;border-radius:var(--radius-sm);padding:12px 10px;text-align:center}
-.calc-results .r strong{display:block;font-size:1.28rem;font-weight:800;color:var(--brand-strong);line-height:1.2}
-.calc-results .r span{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.calc-verdict{margin-top:22px;background:linear-gradient(180deg,#eef6f3,#e2f0eb);border:1px solid #bfe3d8;border-left:5px solid var(--brand);border-radius:var(--radius-sm);padding:18px 20px;font-size:1.05rem}
+.calc-basis{font-size:.82rem;color:var(--muted);margin-top:-8px}
+.calc-wrap input[type=number]::-webkit-outer-spin-button,.calc-wrap input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc-wrap input[type=number]{-moz-appearance:textfield;appearance:textfield}
+/* Rate presets */
+.rate-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{min-height:48px;padding:9px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-weight:600;font-size:.93rem;line-height:1.3;color:var(--ink);cursor:pointer;text-align:center}
+.chip small{display:block;font-weight:500;font-size:.78rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip[aria-pressed="true"] small{color:#d9f0e8}
+.chip:focus-visible{outline:3px solid var(--brand-tint-2);outline-offset:1px}
+.rate-chip{flex:1 1 40%}
+@media(min-width:560px){.rate-chip{flex:1 1 0}}
+#rateCustom{margin-top:4px}
+#rateCustom[hidden]{display:none}
+/* Appliance chips */
+.chip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.chip-grid{grid-template-columns:repeat(3,1fr)}}
+.app-chip{min-height:52px}
+/* Steppers */
+.stepper{display:flex;gap:8px;align-items:stretch}
+.step-btn{flex:0 0 54px;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);font-size:1.55rem;font-weight:700;line-height:1;color:var(--brand-strong);cursor:pointer}
+.step-btn:active{background:var(--brand-tint)}
+.step-btn:focus-visible{outline:3px solid var(--brand-tint-2);outline-offset:1px}
+.stepper input{flex:1;min-width:0;text-align:center;font-size:1.3rem;font-weight:800}
+.step-unit{align-self:center;font-weight:600;color:var(--muted);font-size:.9rem;white-space:nowrap}
+/* Results */
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.calc-results .r{background:var(--brand-tint);border:1px solid #bfe3d8;border-radius:var(--radius-sm);padding:12px 8px;text-align:center}
+.calc-results .r strong{display:block;font-size:1.7rem;font-weight:800;color:var(--brand-strong);line-height:1.15}
+.calc-results .r span{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.calc-results .r-kwh{grid-column:1/-1;padding:7px 8px}
+.calc-results .r-kwh strong{display:inline;font-size:1rem}
+.calc-results .r-kwh span{text-transform:none;letter-spacing:0;font-size:.85rem}
+/* Compare toggle (mobile) */
+.compare-toggle{display:block;width:100%;min-height:52px;margin-top:18px;padding:12px;border:1.5px dashed var(--brand);border-radius:12px;background:var(--brand-tint);font:inherit;font-weight:700;font-size:1rem;color:var(--brand-strong);cursor:pointer}
+@media(min-width:860px){.compare-toggle{display:none}}
+@media(max-width:859px){.calc-panel-b{display:none}.calc-panel-b.open{display:block}}
+.calc-verdict{margin-top:18px;background:linear-gradient(180deg,#eef6f3,#e2f0eb);border:1px solid #bfe3d8;border-left:5px solid var(--brand);border-radius:var(--radius-sm);padding:16px 18px;font-size:1.06rem;line-height:1.5}
 .calc-verdict strong{color:var(--brand-strong)}
 </style>
 <script type="application/ld+json">
@@ -61,50 +94,64 @@
 <header class="site-header"><div class="container header-inner"><a class="logo" href="/" aria-label="PickNest Reviews — home"><svg class="logo-mark" width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="pn-g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#0e7a68"/><stop offset="1" stop-color="#084c43"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#pn-g)"/><path d="M15.5 24.8 21.8 31 33 19" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 32.5c3.4 4.9 8.1 7.3 13.5 7.3s10.1-2.4 13.5-7.3" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round"/></svg><span><span class="logo-text">PickNest <span>Reviews</span></span><span class="logo-sub">Honest reviews · Smart buys</span></span></a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews">Reviews</a><a href="/#categories">Categories</a><a href="/templates">Templates</a><a href="/services">Services</a><a href="/for-agencies">For Agencies</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
 <main class="container article">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Appliance Running Cost Calculator</nav>
-  <span class="eyebrow">Free tool · No sign-up</span>
   <h1>Appliance Running Cost Calculator</h1>
-  <p class="meta">By <strong>PickNest Reviews Team</strong> · Published December 1, 2026 · Updated December 1, 2026</p>
-  <p class="lede">How much does it actually cost to run an air fryer, a space heater or a treadmill? Pick an appliance, tell the calculator how long it runs and what you pay for electricity, and it works out the monthly and yearly cost — then compares two appliances side by side.</p>
-  <p>The short answer for most homes: small kitchen appliances cost cents per use, while anything that makes heat for hours — a space heater above all — is where the money goes. A 1,500 W space heater at the 2025 US average residential price of $0.1723 per kWh (US Energy Information Administration) costs about <strong>$0.26 per hour</strong> to run. Use the calculator below with your own numbers; every wattage preset is sourced, and you can override any of them with the figure on your own appliance's rating label.</p>
+  <p class="lede">See what any appliance costs to run — per month and per year. Free, no sign-up, and the numbers update the moment you tap.</p>
 
   <div class="calc-wrap" id="calculator">
-    <div class="calc-rate">
-      <div class="calc-field" style="margin:0;min-width:220px;flex:1">
-        <label for="rate">Your electricity price ($ per kWh)</label>
+    <div class="calc-field" style="margin-bottom:18px">
+      <label>Your electricity price (per kWh)</label>
+      <div class="rate-chips" role="group" aria-label="Electricity price presets">
+        <button type="button" class="chip rate-chip" data-rate="0.12" aria-pressed="false">Low<small>$0.12</small></button>
+        <button type="button" class="chip rate-chip" data-rate="0.17" aria-pressed="true">Average<small>$0.17</small></button>
+        <button type="button" class="chip rate-chip" data-rate="0.30" aria-pressed="false">High<small>$0.30</small></button>
+        <button type="button" class="chip rate-chip" data-rate="custom" aria-pressed="false">Custom<small>your bill</small></button>
+      </div>
+      <div id="rateCustom" hidden>
+        <label for="rate" style="font-size:.9rem">Your price ($ per kWh)</label>
         <input type="number" id="rate" value="0.17" min="0.01" max="2" step="0.01" inputmode="decimal">
       </div>
-      <p class="small" style="margin:0;flex:2;min-width:240px">Default is the rounded US average residential price for 2025 — 17.23¢/kWh (EIA). Check your bill for your own rate; it varies widely by state.</p>
+      <p class="small" style="margin:8px 0 0">“Average” is the 2025 US residential average — 17.23¢/kWh (EIA). Your own rate is on your electricity bill.</p>
     </div>
     <div class="calc-grid">
       <div class="calc-panel">
-        <h3>Appliance A</h3>
-        <div class="calc-field"><label for="presetA">Appliance</label><select id="presetA"></select></div>
-        <div class="calc-field"><label for="wattsA">Wattage (W)</label><input type="number" id="wattsA" min="1" max="20000" step="1" inputmode="numeric"></div>
+        <div class="calc-field"><label>1 · Choose an appliance</label><div class="chip-grid" id="chipsA" role="group" aria-label="Choose appliance A"></div></div>
+        <div class="calc-field"><label for="wattsA">Watts (on the appliance's label)</label><input type="number" id="wattsA" min="1" max="20000" step="1" inputmode="numeric"></div>
         <p class="calc-basis" id="basisA"></p>
-        <div class="calc-field"><label for="hoursA">Hours used per day</label><input type="number" id="hoursA" min="0" max="24" step="0.25" inputmode="decimal"></div>
-        <div class="calc-field"><label for="daysA">Days used per week</label><input type="number" id="daysA" min="0" max="7" step="1" inputmode="numeric"></div>
+        <div class="calc-field"><label for="hoursA">Hours per day</label>
+          <div class="stepper"><button type="button" class="step-btn" data-target="hoursA" data-step="-0.25" aria-label="Fewer hours">−</button><input type="number" id="hoursA" min="0" max="24" step="0.25" inputmode="decimal"><button type="button" class="step-btn" data-target="hoursA" data-step="0.25" aria-label="More hours">+</button></div>
+        </div>
+        <div class="calc-field"><label for="daysA">Days per week</label>
+          <div class="stepper"><button type="button" class="step-btn" data-target="daysA" data-step="-1" aria-label="Fewer days">−</button><input type="number" id="daysA" min="0" max="7" step="1" inputmode="numeric"><button type="button" class="step-btn" data-target="daysA" data-step="1" aria-label="More days">+</button></div>
+        </div>
         <div class="calc-results">
-          <div class="r"><strong id="kwhA">–</strong><span>kWh / month</span></div>
           <div class="r"><strong id="costMonthA">–</strong><span>Cost / month</span></div>
           <div class="r"><strong id="costYearA">–</strong><span>Cost / year</span></div>
+          <div class="r r-kwh"><span>Uses <strong id="kwhA">–</strong> kWh / month</span></div>
         </div>
       </div>
-      <div class="calc-panel">
-        <h3>Appliance B — compare</h3>
-        <div class="calc-field"><label for="presetB">Appliance</label><select id="presetB"></select></div>
-        <div class="calc-field"><label for="wattsB">Wattage (W)</label><input type="number" id="wattsB" min="1" max="20000" step="1" inputmode="numeric"></div>
+      <div class="calc-panel calc-panel-b" id="panelB">
+        <div class="calc-field"><label>Compare — choose another appliance</label><div class="chip-grid" id="chipsB" role="group" aria-label="Choose appliance B"></div></div>
+        <div class="calc-field"><label for="wattsB">Watts (on the appliance's label)</label><input type="number" id="wattsB" min="1" max="20000" step="1" inputmode="numeric"></div>
         <p class="calc-basis" id="basisB"></p>
-        <div class="calc-field"><label for="hoursB">Hours used per day</label><input type="number" id="hoursB" min="0" max="24" step="0.25" inputmode="decimal"></div>
-        <div class="calc-field"><label for="daysB">Days used per week</label><input type="number" id="daysB" min="0" max="7" step="1" inputmode="numeric"></div>
+        <div class="calc-field"><label for="hoursB">Hours per day</label>
+          <div class="stepper"><button type="button" class="step-btn" data-target="hoursB" data-step="-0.25" aria-label="Fewer hours">−</button><input type="number" id="hoursB" min="0" max="24" step="0.25" inputmode="decimal"><button type="button" class="step-btn" data-target="hoursB" data-step="0.25" aria-label="More hours">+</button></div>
+        </div>
+        <div class="calc-field"><label for="daysB">Days per week</label>
+          <div class="stepper"><button type="button" class="step-btn" data-target="daysB" data-step="-1" aria-label="Fewer days">−</button><input type="number" id="daysB" min="0" max="7" step="1" inputmode="numeric"><button type="button" class="step-btn" data-target="daysB" data-step="1" aria-label="More days">+</button></div>
+        </div>
         <div class="calc-results">
-          <div class="r"><strong id="kwhB">–</strong><span>kWh / month</span></div>
           <div class="r"><strong id="costMonthB">–</strong><span>Cost / month</span></div>
           <div class="r"><strong id="costYearB">–</strong><span>Cost / year</span></div>
+          <div class="r r-kwh"><span>Uses <strong id="kwhB">–</strong> kWh / month</span></div>
         </div>
       </div>
     </div>
+    <button type="button" class="compare-toggle" id="compareToggle" aria-expanded="false" aria-controls="panelB">+ Compare another appliance</button>
     <div class="calc-verdict" id="verdict" role="status"></div>
   </div>
+
+  <p class="meta">By <strong>PickNest Reviews Team</strong> · Published December 1, 2026 · Updated December 1, 2026</p>
+  <p>The short answer for most homes: small kitchen appliances cost cents per use, while anything that makes heat for hours — a space heater above all — is where the money goes. A 1,500 W space heater at the 2025 US average residential price of $0.1723 per kWh (US Energy Information Administration) costs about <strong>$0.26 per hour</strong> to run. Every wattage preset in the calculator is sourced, and you can override any of them with the figure on your own appliance's rating label.</p>
 
   <h2>The preset wattages — and where each one comes from</h2>
   <p>Presets are starting points, not measurements of your exact model. Where the US Department of Energy (DOE) publishes a typical figure, we use it; where it doesn't, we use a named manufacturer's specification for a representative model. Your appliance's rating label always wins — type its wattage into the box and the preset is replaced.</p>
@@ -187,14 +234,26 @@
     treadmill:  {name:"Treadmill",       watts:650,  hours:0.75, days:4, basis:"Preset: EnergySage average in use, about 600–700 W."}
   };
   var order = ["airfryer","espresso","mixer","microwave","washer","dehumidifier","purifier","heater","treadmill"];
-  function fillSelect(id, selected){
-    var sel = document.getElementById(id);
+  var sel = {A:"airfryer", B:"heater"};
+  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
+  function buildChips(side){
+    var wrap = document.getElementById("chips" + side);
     order.forEach(function(k){
-      var o = document.createElement("option");
-      o.value = k; o.textContent = PRESETS[k].name + " — " + PRESETS[k].watts + " W";
-      sel.appendChild(o);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip app-chip";
+      b.setAttribute("aria-pressed", k === sel[side] ? "true" : "false");
+      b.innerHTML = PRESETS[k].name + "<small>" + PRESETS[k].watts + " W</small>";
+      b.addEventListener("click", function(){
+        sel[side] = k;
+        each(wrap.querySelectorAll(".app-chip"), function(c, i){
+          c.setAttribute("aria-pressed", order[i] === k ? "true" : "false");
+        });
+        applyPreset(side, k);
+        update();
+      });
+      wrap.appendChild(b);
     });
-    sel.value = selected;
   }
   function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
   function money(v){ return "$" + v.toFixed(2); }
@@ -221,25 +280,68 @@
     document.getElementById("kwhB").textContent = b.monthKwh.toFixed(1);
     document.getElementById("costMonthB").textContent = money(b.monthCost);
     document.getElementById("costYearB").textContent = money(b.yearCost);
-    var nameA = PRESETS[document.getElementById("presetA").value].name;
-    var nameB = PRESETS[document.getElementById("presetB").value].name;
+    var nameA = PRESETS[sel.A].name;
+    var nameB = PRESETS[sel.B].name;
     var diff = a.yearCost - b.yearCost;
     var v = document.getElementById("verdict");
     if (Math.abs(diff) < 0.005) {
-      v.innerHTML = "These two setups cost about the same to run: <strong>" + money(a.yearCost) + " a year</strong> each at your settings.";
+      v.innerHTML = "Good news: at your settings these two cost about the same to run — <strong>" + money(a.yearCost) + " a year</strong> each.";
     } else if (diff > 0) {
-      v.innerHTML = "The <strong>" + nameA + "</strong> costs more to run: <strong>" + money(diff) + " more per year</strong> than the " + nameB + " at your settings (" + money(a.yearCost) + " vs " + money(b.yearCost) + ").";
+      v.innerHTML = "Plainly put: the <strong>" + nameA + "</strong> costs <strong>" + money(diff) + " more per year</strong> to run than the " + nameB + " (" + money(a.yearCost) + " vs " + money(b.yearCost) + ").";
     } else {
-      v.innerHTML = "The <strong>" + nameB + "</strong> costs more to run: <strong>" + money(-diff) + " more per year</strong> than the " + nameA + " at your settings (" + money(b.yearCost) + " vs " + money(a.yearCost) + ").";
+      v.innerHTML = "Plainly put: the <strong>" + nameB + "</strong> costs <strong>" + money(-diff) + " more per year</strong> to run than the " + nameA + " (" + money(b.yearCost) + " vs " + money(a.yearCost) + ").";
     }
   }
-  fillSelect("presetA", "heater");
-  fillSelect("presetB", "airfryer");
-  applyPreset("A", "heater");
-  applyPreset("B", "airfryer");
-  document.getElementById("presetA").addEventListener("change", function(){ applyPreset("A", this.value); update(); });
-  document.getElementById("presetB").addEventListener("change", function(){ applyPreset("B", this.value); update(); });
-  ["rate","wattsA","hoursA","daysA","wattsB","hoursB","daysB"].forEach(function(id){
+  /* Steppers */
+  each(document.querySelectorAll(".step-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      var input = document.getElementById(btn.getAttribute("data-target"));
+      var step = parseFloat(btn.getAttribute("data-step"));
+      var min = parseFloat(input.min), max = parseFloat(input.max);
+      var v = (parseFloat(input.value) || 0) + step;
+      v = Math.round(v * 100) / 100;
+      if (!isNaN(min) && v < min) v = min;
+      if (!isNaN(max) && v > max) v = max;
+      input.value = v;
+      update();
+    });
+  });
+  /* Rate presets */
+  var rateInput = document.getElementById("rate");
+  var rateCustom = document.getElementById("rateCustom");
+  var rateChips = document.querySelectorAll(".rate-chip");
+  function markRate(chip){
+    each(rateChips, function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+  }
+  each(rateChips, function(chip){
+    chip.addEventListener("click", function(){
+      var r = chip.getAttribute("data-rate");
+      markRate(chip);
+      if (r === "custom") {
+        rateCustom.hidden = false;
+        rateInput.focus();
+      } else {
+        rateCustom.hidden = true;
+        rateInput.value = r;
+      }
+      update();
+    });
+  });
+  rateInput.addEventListener("input", update);
+  /* Compare toggle (mobile) */
+  var toggle = document.getElementById("compareToggle");
+  var panelB = document.getElementById("panelB");
+  toggle.addEventListener("click", function(){
+    var open = panelB.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "− Hide the comparison" : "+ Compare another appliance";
+  });
+  /* Init */
+  buildChips("A");
+  buildChips("B");
+  applyPreset("A", sel.A);
+  applyPreset("B", sel.B);
+  ["wattsA","hoursA","daysA","wattsB","hoursB","daysB"].forEach(function(id){
     document.getElementById(id).addEventListener("input", update);
   });
   update();
