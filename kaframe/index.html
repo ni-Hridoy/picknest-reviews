@@ -502,7 +502,10 @@ $("editBtn").addEventListener("click", () => {
   const p = $("editPanel");
   p.hidden = !p.hidden;
   $("editBtn").textContent = p.hidden ? "✏️ এডিট" : "✏️ এডিট বন্ধ করো";
-  if (!p.hidden) p.scrollIntoView({ behavior: "smooth", block: "start" });
+  // while editing, Download + Share wait at the very bottom of the page
+  const act = document.querySelector(".actions");
+  if (!p.hidden) { document.querySelector("main").appendChild(act); p.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  else document.querySelector(".stage-side").prepend(act);
 });
 $("shareBtn").addEventListener("click", () => {
   try {
