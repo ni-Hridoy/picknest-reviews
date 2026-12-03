@@ -362,9 +362,24 @@ async function fetchNews() {
         return;
       }
     }
-    // generic sites: 1) Open Graph via allorigins, 2) Jina reader fallback
+    // generic sites: 0) own server fetcher (picknest.xyz/api/og), 1) allorigins OG, 2) Jina reader
     let got = false;
     try {
+      const r0 = await fetch("/api/og?url=" + encodeURIComponent(url));
+      const d0 = await r0.json();
+      if (d0 && d0.ok && d0.title) {
+        $("title").value = d0.title;
+        if (d0.description) $("standfirst").value = tidyText(d0.description, 185);
+        if (d0.date) { $("datePick").value = String(d0.date).slice(0, 10); $("dateText").value = bnDate(d0.date); }
+        syncFromInputs(); got = true;
+        if (d0.image) {
+          setStatus("খবর পাওয়া গেছে, ছবি লোড হচ্ছে…");
+          const ok = await setPhoto(d0.image);
+          setStatus(ok ? "✅ টাইটেল, সারাংশ, তারিখ আর ছবি বসে গেছে।" : "⚠️ ছবি লোড হয়নি — আপলোড করে দাও।");
+        } else setStatus("✅ টাইটেল আর সারাংশ বসেছে। ছবি পাওয়া যায়নি — আপলোড করো।");
+      }
+    } catch (e0) { /* fall through */ }
+    if (!got) try {
       const r = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
       if (!r.ok) throw new Error("proxy " + r.status);
       const html = await r.text();
