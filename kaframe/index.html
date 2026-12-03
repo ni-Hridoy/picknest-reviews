@@ -71,13 +71,17 @@
     <div class="row" style="margin-top:8px">
       <button class="btn-dark" id="resetPhoto">ছবি রিসেট</button>
     </div>
-    <p class="hint">ছবি ড্র্যাগ করে সরানো যায়, স্ক্রল/পিঞ্চে জুম হয়। ক্রপ অটো — ফ্রেমের বাইরের অংশ কাটা পড়বে।</p>
+    <p class="hint">ছবি ড্র্যাগ করে সরানো যায়; প্রিভিউতে দুই আঙুলে পিঞ্চ করলেও জুম হয়, স্ক্রলেও হয়। ক্রপ অটো — ফ্রেমের বাইরের অংশ কাটা পড়বে।</p>
 
     <h2>✍️ লেখা</h2>
     <label>টাইটেল / হেডলাইন</label>
     <textarea id="title">ভূমিকম্পে কেঁপে উঠল ঢাকাসহ সারাদেশ</textarea>
-    <label>সারাংশ (ঐচ্ছিক)</label>
+    <label>হেডলাইনের সাইজ (সর্বোচ্চ) — <span id="headVal">118</span></label>
+    <input type="range" id="headSize" min="56" max="140" step="1" value="118">
+    <label>সারাংশ (ঐচ্ছিক — লিংক দিলে মেটা থেকে অটো আসে)</label>
     <textarea id="standfirst">সকালে তীব্র ঝাঁকুনি অনুভূত হয় রাজধানীর উঁচু ভবনগুলোতে, আতঙ্কে নামেন অনেকে।</textarea>
+    <label>সারাংশের সাইজ — <span id="sfVal">52</span></label>
+    <input type="range" id="sfSize" min="36" max="72" step="1" value="52">
     <label>ক্যাটাগরি</label>
     <input type="text" id="category" value="জাতীয়">
     <div class="chk"><input type="checkbox" id="showCat" checked><span>ক্যাটাগরি দেখাও (২ লাইনের হেডলাইনে ক্রিম টেমপ্লেটে অটো বন্ধ থাকে)</span></div>
@@ -117,7 +121,7 @@ const SERIF = '"Noto Serif Bengali", serif', SANS = '"Noto Sans Bengali", sans-s
 const state = {
   img: null, zoom: 1, rot: 0, panX: 0, panY: 0,
   title: "", standfirst: "", category: "জাতীয়", showCat: true, dateText: "",
-  template: "cream"
+  headSize: 118, sfSize: 52, template: "cream"
 };
 
 const $ = id => document.getElementById(id);
@@ -145,11 +149,43 @@ function wrapLines(text, maxW) {
   if (cur) lines.push(cur);
   return lines;
 }
+/* balanced word-wrap: evens out line widths so a lone word never
+   dangles on the last line (minimises raggedness via DP) */
+function balancedLines(text, maxW, maxLines) {
+  const words = String(text).trim().split(/\s+/).filter(Boolean);
+  const n = words.length; if (!n) return [];
+  const wdt = words.map(w => ctx.measureText(w).width);
+  const space = ctx.measureText(" ").width;
+  const W2 = i => { let s = 0; for (let k = 0; k < i; k++) s += wdt[k] + space; return s; };
+  const lineW = (i, j) => (W2(j) - W2(i)) - space; // words i..j-1
+  const INF = 1e18, cost = new Array(n + 1).fill(INF), nxt = new Array(n + 1).fill(-1), used = new Array(n + 1).fill(0);
+  cost[n] = 0;
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = i + 1; j <= n; j++) {
+      const lw = lineW(i, j); if (lw > maxW) break;
+      if (cost[j] >= INF) continue;
+      const linesUsed = used[j] + 1; if (linesUsed > maxLines) continue;
+      const c = (j === n ? 0 : Math.pow(maxW - lw, 2)) + cost[j];
+      if (c < cost[i]) { cost[i] = c; nxt[i] = j; used[i] = linesUsed; }
+    }
+  }
+  if (nxt[0] < 0) return null;
+  const lines = []; let i = 0;
+  while (i < n) { const j = nxt[i]; lines.push(words.slice(i, j).join(" ")); i = j; }
+  return lines;
+}
 function fitHeadline(text, maxW, base, maxLines) {
   for (let s = base; s >= 40; s -= 3) {
     ctx.font = `900 ${s}px ${SERIF}`;
-    const lines = wrapLines(text, maxW);
-    if (lines.length <= maxLines) return { size: s, lines };
+    const lines = balancedLines(text, maxW, maxLines);
+    if (!lines) continue;
+    // orphan guard: a single short word alone on line 2 looks bad — shrink instead
+    if (lines.length === 2) {
+      const w1 = ctx.measureText(lines[0]).width, w2 = ctx.measureText(lines[1]).width;
+      const oneWord = !lines[1].includes(" ");
+      if (oneWord && w2 < w1 * 0.45 && s > 44) continue;
+    }
+    return { size: s, lines };
   }
   ctx.font = `900 40px ${SERIF}`;
   return { size: 40, lines: wrapLines(text, maxW).slice(0, maxLines) };
@@ -203,7 +239,7 @@ const TEMPLATES = [
   id: "cream", name: "ক্রিম মিনিমাল (ফাইনাল)",
   render() {
     ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, W);
-    brandHeader(M, 42, 118, 78, BLACK);
+    brandHeader(M, 42, 118, 50, BLACK);
     // framed photo — frame size is FIXED, never shrinks
     const fx = M, fy = 196, fw = W - 2 * M, fh = 714, pad = 12;
     ctx.save();
@@ -212,7 +248,11 @@ const TEMPLATES = [
     ctx.restore();
     drawPhoto(fx + pad, fy + pad, fw - 2 * pad, fh - 2 * pad);
     // headline layout decides kicker (rule: 2-line headline -> no kicker)
-    const head = fitHeadline(state.title, W - 2 * M, 118, 2);
+    const head = fitHeadline(state.title, W - 2 * M, state.headSize, 2);
+    if (new URLSearchParams(location.search).has("debug")) {
+      ctx.font = `900 ${head.size}px ${SERIF}`;
+      document.title = "DBG size=" + head.size + " widths=" + head.lines.map(l => Math.round(ctx.measureText(l).width)).join(",") + " max=" + (W - 2 * M);
+    }
     let y = fy + fh + 46;
     if (head.lines.length === 1 && state.showCat) y += kicker(M, y);
     else if (head.lines.length === 1) y += 6;
@@ -220,8 +260,9 @@ const TEMPLATES = [
     head.lines.forEach((ln, i) => ctx.fillText(ln, M, y + head.size + i * (head.size * 1.36)));
     y += head.size + (head.lines.length - 1) * head.size * 1.36 + 58;
     if (state.standfirst.trim()) {
-      ctx.fillStyle = DARK; ctx.font = `400 52px ${SERIF}`;
-      wrapLines(state.standfirst, W - 2 * M).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, M, y + 40 + i * 66));
+      ctx.fillStyle = DARK; ctx.font = `400 ${state.sfSize}px ${SERIF}`;
+      const sf = balancedLines(state.standfirst, W - 2 * M, 2) || wrapLines(state.standfirst, W - 2 * M).slice(0, 2);
+      sf.forEach((ln, i) => ctx.fillText(ln, M, y + state.sfSize * 0.78 + i * (state.sfSize * 1.27)));
     }
     footerLine(1468, state.dateText, "keraniganjeralo.com", GREY, GREY);
   }
@@ -240,6 +281,10 @@ function syncFromInputs() {
   state.category = $("category").value;
   state.showCat = $("showCat").checked;
   state.dateText = $("dateText").value;
+  state.headSize = +$("headSize").value;
+  state.sfSize = +$("sfSize").value;
+  $("headVal").textContent = state.headSize;
+  $("sfVal").textContent = state.sfSize;
   state.template = $("templateSel").value;
   render();
 }
@@ -275,6 +320,16 @@ function resetTransform() {
 function decodeEntities(s) {
   const t = document.createElement("textarea"); t.innerHTML = s || ""; return t.value;
 }
+/* tidy a meta description / excerpt into a clean standfirst */
+function tidyText(s, max) {
+  s = decodeEntities(String(s || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf("।"), cut.lastIndexOf("."), cut.lastIndexOf("!"));
+  if (stop > max * 0.55) return cut.slice(0, stop + 1);
+  const sp = cut.lastIndexOf(" ");
+  return (sp > 0 ? cut.slice(0, sp) : cut).trim();
+}
 async function fetchNews() {
   const url = $("newsUrl").value.trim();
   if (!url) { setStatus("আগে লিংকটা দাও।"); return; }
@@ -288,6 +343,7 @@ async function fetchNews() {
       if (arr && arr[0]) {
         const p = arr[0];
         $("title").value = decodeEntities(p.title.rendered.replace(/<[^>]+>/g, ""));
+        if (p.excerpt && p.excerpt.rendered) $("standfirst").value = tidyText(p.excerpt.rendered, 185);
         $("datePick").value = (p.date || "").slice(0, 10);
         $("dateText").value = bnDate(p.date);
         const media = p._embedded && p._embedded["wp:featuredmedia"] && p._embedded["wp:featuredmedia"][0];
@@ -300,22 +356,50 @@ async function fetchNews() {
         return;
       }
     }
-    // generic: Open Graph via public CORS proxy
-    const r = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
-    const html = await r.text();
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    const og = p => { const el = doc.querySelector(`meta[property="${p}"], meta[name="${p}"]`); return el ? el.getAttribute("content") : ""; };
-    const title = og("og:title") || (doc.querySelector("title") || {}).textContent || "";
-    if (title) $("title").value = title.trim();
-    const when = og("article:published_time") || og("date") || "";
-    if (when) { $("datePick").value = when.slice(0, 10); $("dateText").value = bnDate(when); }
-    syncFromInputs();
-    const img = og("og:image");
-    if (img) {
-      setStatus("খবর পাওয়া গেছে, ছবি লোড হচ্ছে…");
-      const ok = await setPhoto(new URL(img, url).href);
-      setStatus(ok ? "✅ টাইটেল, তারিখ আর ছবি বসে গেছে।" : "⚠️ ছবি লোড হয়নি — আপলোড করে দাও।");
-    } else setStatus("✅ টাইটেল বসেছে। ছবি পাওয়া যায়নি — আপলোড করো।");
+    // generic sites: 1) Open Graph via allorigins, 2) Jina reader fallback
+    let got = false;
+    try {
+      const r = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(url));
+      if (!r.ok) throw new Error("proxy " + r.status);
+      const html = await r.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const og = p => { const el = doc.querySelector(`meta[property="${p}"], meta[name="${p}"]`); return el ? el.getAttribute("content") : ""; };
+      const title = og("og:title") || (doc.querySelector("title") || {}).textContent || "";
+      if (!title) throw new Error("no og");
+      $("title").value = title.trim();
+      const desc = og("og:description") || og("description");
+      if (desc) $("standfirst").value = tidyText(desc, 185);
+      const when = og("article:published_time") || og("date") || "";
+      if (when) { $("datePick").value = when.slice(0, 10); $("dateText").value = bnDate(when); }
+      syncFromInputs(); got = true;
+      const img = og("og:image");
+      if (img) {
+        setStatus("খবর পাওয়া গেছে, ছবি লোড হচ্ছে…");
+        const ok = await setPhoto(new URL(img, url).href);
+        setStatus(ok ? "✅ টাইটেল, সারাংশ, তারিখ আর ছবি বসে গেছে।" : "⚠️ ছবি লোড হয়নি — আপলোড করে দাও।");
+      } else setStatus("✅ টাইটেল আর সারাংশ বসেছে। ছবি পাওয়া যায়নি — আপলোড করো।");
+    } catch (e1) { /* fall through to Jina */ }
+    if (!got) {
+      const jr = await fetch("https://r.jina.ai/" + url);
+      if (!jr.ok) throw new Error("reader " + jr.status);
+      const txt = await jr.text();
+      const title = (txt.match(/^Title:\s*(.+)$/m) || [])[1] || "";
+      if (!title) throw new Error("no title");
+      $("title").value = title.trim();
+      const when = (txt.match(/^Published Time:\s*(.+)$/m) || [])[1] || "";
+      if (when) { $("datePick").value = when.slice(0, 10); $("dateText").value = bnDate(when); }
+      const body = txt.split("Markdown Content:")[1] || "";
+      const paras = body.split(/\n\s*\n/).map(s => s.trim()).filter(s =>
+        s.length >= 60 && !s.startsWith("#") && !s.startsWith("!") && !s.startsWith("[") && !/^https?:/.test(s));
+      if (paras.length) $("standfirst").value = tidyText(paras[0].replace(/[#*_>]/g, ""), 185);
+      syncFromInputs();
+      const im = body.match(/!\[[^\]]*\]\((https?:[^)\s]+)\)/);
+      if (im) {
+        setStatus("খবর পাওয়া গেছে, ছবি লোড হচ্ছে…");
+        const ok = await setPhoto(im[1]);
+        setStatus(ok ? "✅ টাইটেল, সারাংশ, তারিখ আর ছবি বসে গেছে।" : "⚠️ ছবি লোড হয়নি — আপলোড করে দাও।");
+      } else setStatus("✅ টাইটেল আর সারাংশ বসেছে। ছবি পাওয়া যায়নি — আপলোড করো।");
+    }
   } catch (e) {
     setStatus("⚠️ লিংক থেকে আনা যায়নি (" + e.message + ")। টাইটেল-ছবি হাতে বসিয়ে নাও।");
   }
@@ -340,6 +424,7 @@ $("zoom").addEventListener("input", e => { state.zoom = +e.target.value; $("zoom
 $("rot").addEventListener("input", e => { state.rot = +e.target.value; $("rotVal").textContent = state.rot + "°"; render(); });
 $("resetPhoto").addEventListener("click", () => { resetTransform(); render(); });
 ["title", "standfirst", "category", "dateText"].forEach(id => $(id).addEventListener("input", syncFromInputs));
+["headSize", "sfSize"].forEach(id => $(id).addEventListener("input", syncFromInputs));
 $("showCat").addEventListener("change", syncFromInputs);
 $("templateSel").addEventListener("change", syncFromInputs);
 $("datePick").addEventListener("change", e => { if (e.target.value) { $("dateText").value = bnDate(e.target.value + "T12:00:00"); syncFromInputs(); } });
@@ -355,16 +440,27 @@ $("downloadBtn").addEventListener("click", () => {
     setStatus("⚠️ এই ছবিটা ব্রাউজার সিকিউরিটির কারণে ডাউনলোড আটকাচ্ছে — ছবিটা আপলোড করে আবার চেষ্টা করো।");
   }
 });
-/* drag to pan + wheel zoom */
-let drag = null;
-cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+/* drag to pan, two-finger pinch to zoom, wheel zoom */
+const pointers = new Map(); let pinchDist = 0;
+function syncZoomUI() { $("zoom").value = state.zoom; $("zoomVal").textContent = Math.round(state.zoom * 100) + "%"; }
+cv.addEventListener("pointerdown", e => { pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture(e.pointerId); if (pointers.size === 2) { const p = [...pointers.values()]; pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); } });
 cv.addEventListener("pointermove", e => {
-  if (!drag) return;
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   const k = W / cv.clientWidth;
-  state.panX += (e.clientX - drag.x) * k; state.panY += (e.clientY - drag.y) * k;
-  drag = { x: e.clientX, y: e.clientY }; render();
+  if (pointers.size === 2) {
+    const p = [...pointers.values()];
+    const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    if (pinchDist > 0) { state.zoom = Math.min(3, Math.max(1, state.zoom * d / pinchDist)); syncZoomUI(); }
+    pinchDist = d;
+    state.panX += (e.clientX - prev.x) * k / 2; state.panY += (e.clientY - prev.y) * k / 2;
+  } else {
+    state.panX += (e.clientX - prev.x) * k; state.panY += (e.clientY - prev.y) * k;
+  }
+  render();
 });
-["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, () => drag = null));
+["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, e => { pointers.delete(e.pointerId); pinchDist = 0; }));
 cv.addEventListener("wheel", e => {
   e.preventDefault();
   state.zoom = Math.min(3, Math.max(1, state.zoom * (e.deltaY < 0 ? 1.06 : 0.94)));
