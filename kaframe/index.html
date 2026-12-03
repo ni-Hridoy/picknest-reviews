@@ -36,7 +36,6 @@
   #status { font-size: 13px; color: #ffd479; min-height: 20px; margin-top: 8px; line-height: 1.5; }
   .stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
   canvas { width: min(94vw, 680px); height: auto; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); touch-action: pan-y; cursor: grab; background: #fff; }
-  #modeHint { display: none; background: #3a0d0f; border: 1px solid #ed1c24; color: #ffb3b6; border-radius: 8px; padding: 8px 12px; font-size: 13px; width: 100%; text-align: center; }
   canvas.drag-on { outline: 3px solid #ed1c24; outline-offset: 2px; cursor: grabbing; }
   canvas:active { cursor: grabbing; }
   .stage .hint { text-align: center; }
@@ -59,24 +58,20 @@
       <button class="btn-red" id="fetchBtn" style="flex:0 0 96px">নিয়ে আসো</button>
     </div>
     <div id="status"></div>
-    <p class="hint">লিংক দিলে টাইটেল, ছবি, সারাংশ আর তারিখ অটো বসে যাবে — প্রিভিউতে দেখে সরাসরি ডাউনলোড বা শেয়ার করা যাবে। লিংক ছাড়া বানাতে চাইলে নিচের এডিট বাটনে চাপ দাও।</p>
   </section>
 
   <section class="stage">
     <canvas id="card" width="1600" height="1600"></canvas>
-    <div id="modeHint">🖐️ মুভ মোড অন — ধরে রেখে ড্র্যাগ করো, আঙুল ছাড়লেই মোড বন্ধ</div>
     <div class="actions">
       <button class="btn-dl" id="downloadBtn">⬇️ ডাউনলোড</button>
       <button class="btn-share" id="shareBtn">📤 শেয়ার</button>
     </div>
-    <p class="hint">শেয়ার বাটনে চাপ দিলে ফোনের শেয়ার মেনু আসবে — সেখান থেকে সরাসরি ফেসবুকে পোস্ট করা যাবে।</p>
   </section>
 
   <section class="panel">
     <h2>🎨 টেমপ্লেট</h2>
     <label>ফ্রেম সিলেক্ট করো</label>
     <select id="templateSel"></select>
-    <p class="hint">নতুন টেমপ্লেট শুধু ব্যাকএন্ড (কোড) থেকে যোগ করা যায় — এখান থেকে শুধু সিলেক্ট করা যায়।</p>
     <button class="btn-edit" id="editBtn">✏️ এডিট</button>
   </section>
 
@@ -96,20 +91,18 @@
     <div class="row" style="margin-top:8px">
       <button class="btn-dark" id="resetPhoto">ছবি রিসেট</button>
     </div>
-    <p class="hint">ছবি সরাতে প্রিভিউতে <b>চেপে ধরে রেখে</b> ড্র্যাগ করো — আঙুল ছাড়লেই মুভ মোড বন্ধ, পেজ আবার স্ক্রল হবে। মোড ছাড়া প্রিভিউর ওপর দিয়ে পেজ স্ক্রল হয়, ছবি নড়ে না। ক্রপ অটো — ফ্রেমের বাইরের অংশ কাটা পড়বে।</p>
-
     <h2>✍️ লেখা</h2>
     <label>টাইটেল / হেডলাইন</label>
     <textarea id="title">ভূমিকম্পে কেঁপে উঠল ঢাকাসহ সারাদেশ</textarea>
     <label>হেডলাইনের সাইজ (সর্বোচ্চ) — <span id="headVal">118</span></label>
     <input type="range" id="headSize" min="56" max="140" step="1" value="118">
-    <label>সারাংশ (ঐচ্ছিক — লিংক দিলে মেটা থেকে অটো আসে)</label>
+    <label>সারাংশ</label>
     <textarea id="standfirst">সকালে তীব্র ঝাঁকুনি অনুভূত হয় রাজধানীর উঁচু ভবনগুলোতে, আতঙ্কে নামেন অনেকে।</textarea>
     <label>সারাংশের সাইজ — <span id="sfVal">52</span></label>
     <input type="range" id="sfSize" min="36" max="72" step="1" value="52">
     <label>ক্যাটাগরি</label>
     <input type="text" id="category" value="জাতীয়">
-    <div class="chk"><input type="checkbox" id="showCat" checked><span>ক্যাটাগরি দেখাও (২ লাইনের হেডলাইনে ক্রিম টেমপ্লেটে অটো বন্ধ থাকে)</span></div>
+    <div class="chk"><input type="checkbox" id="showCat" checked><span>ক্যাটাগরি দেখাও</span></div>
     <label>তারিখ</label>
     <div class="row">
       <input type="date" id="datePick">
@@ -489,7 +482,6 @@ function setMoveMode(on) {
   moveMode = on;
   cv.classList.toggle("drag-on", on);
   cv.style.touchAction = on ? "none" : "pan-y";
-  $("modeHint").style.display = on ? "block" : "none";
 }
 cv.addEventListener("pointerdown", e => {
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
