@@ -64,7 +64,7 @@
 
   <section class="stage">
     <canvas id="card" width="1600" height="1600"></canvas>
-    <div id="modeHint">🖐️ মুভ মোড অন — ড্র্যাগ করে ছবি সরাও · বন্ধ করতে প্রিভিউতে একবার ট্যাপ করো</div>
+    <div id="modeHint">🖐️ মুভ মোড অন — ধরে রেখে ড্র্যাগ করো, আঙুল ছাড়লেই মোড বন্ধ</div>
     <div class="actions">
       <button class="btn-dl" id="downloadBtn">⬇️ ডাউনলোড</button>
       <button class="btn-share" id="shareBtn">📤 শেয়ার</button>
@@ -96,7 +96,7 @@
     <div class="row" style="margin-top:8px">
       <button class="btn-dark" id="resetPhoto">ছবি রিসেট</button>
     </div>
-    <p class="hint">ছবি সরাতে প্রিভিউতে <b>চেপে ধরে রাখো</b> — লাল বর্ডারসহ মুভ মোড অন হলে তখন ড্র্যাগ/পিঞ্চ কাজ করবে। মুভ মোড ছাড়া প্রিভিউর ওপর দিয়ে পেজ স্ক্রল হয়, ছবি নড়ে না। মোড বন্ধ করতে প্রিভিউতে একবার ট্যাপ করো। ক্রপ অটো — ফ্রেমের বাইরের অংশ কাটা পড়বে।</p>
+    <p class="hint">ছবি সরাতে প্রিভিউতে <b>চেপে ধরে রেখে</b> ড্র্যাগ করো — আঙুল ছাড়লেই মুভ মোড বন্ধ, পেজ আবার স্ক্রল হবে। মোড ছাড়া প্রিভিউর ওপর দিয়ে পেজ স্ক্রল হয়, ছবি নড়ে না। ক্রপ অটো — ফ্রেমের বাইরের অংশ কাটা পড়বে।</p>
 
     <h2>✍️ লেখা</h2>
     <label>টাইটেল / হেডলাইন</label>
@@ -479,19 +479,17 @@ $("downloadBtn").addEventListener("click", () => {
   }
 });
 /* Scroll-friendly preview: the page scrolls normally over the canvas.
-   A long-press (300ms, finger still) turns on MOVE MODE (red outline):
-   only then do drags pan the photo and pinch zoom. A quick tap on the
-   canvas, or 15s idle, turns move mode off and scrolling is free again. */
+   Press-and-hold (300ms, finger still) turns on MOVE MODE (red outline)
+   for THAT press only — drags pan the photo while holding, and the mode
+   switches off the moment the finger is released. */
 const pointers = new Map();
-let pinchDist = 0, holdTimer = null, moveMode = false, modeIdle = null, activatedAt = 0, downAt = 0;
+let pinchDist = 0, holdTimer = null, moveMode = false;
 function syncZoomUI() { $("zoom").value = state.zoom; $("zoomVal").textContent = Math.round(state.zoom * 100) + "%"; }
 function setMoveMode(on) {
   moveMode = on;
   cv.classList.toggle("drag-on", on);
   cv.style.touchAction = on ? "none" : "pan-y";
   $("modeHint").style.display = on ? "block" : "none";
-  clearTimeout(modeIdle);
-  if (on) { activatedAt = Date.now(); modeIdle = setTimeout(() => setMoveMode(false), 15000); }
 }
 cv.addEventListener("pointerdown", e => {
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
@@ -499,10 +497,8 @@ cv.addEventListener("pointerdown", e => {
   if (pointers.size === 2) {
     clearTimeout(holdTimer); holdTimer = null;
     const p = [...pointers.values()]; pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
-  } else if (pointers.size === 1) {
-    downAt = Date.now();
-    if (!moveMode) holdTimer = setTimeout(() => { setMoveMode(true); if (navigator.vibrate) navigator.vibrate(15); }, 300);
-    else { clearTimeout(modeIdle); modeIdle = setTimeout(() => setMoveMode(false), 15000); }
+  } else if (pointers.size === 1 && !moveMode) {
+    holdTimer = setTimeout(() => { setMoveMode(true); if (navigator.vibrate) navigator.vibrate(15); }, 300);
   }
 });
 cv.addEventListener("pointermove", e => {
@@ -525,13 +521,15 @@ cv.addEventListener("pointermove", e => {
   }
 });
 cv.addEventListener("pointerup", e => {
-  const wasSingle = pointers.size === 1;
   pointers.delete(e.pointerId); pinchDist = 0;
   clearTimeout(holdTimer); holdTimer = null;
-  // quick tap while in move mode (and not the release of the activating hold) turns it off
-  if (wasSingle && moveMode && Date.now() - downAt < 250 && Date.now() - activatedAt > 400) setMoveMode(false);
+  if (pointers.size === 0 && moveMode) setMoveMode(false); // finger released — mode off at once
 });
-cv.addEventListener("pointercancel", e => { pointers.delete(e.pointerId); pinchDist = 0; clearTimeout(holdTimer); holdTimer = null; });
+cv.addEventListener("pointercancel", e => {
+  pointers.delete(e.pointerId); pinchDist = 0;
+  clearTimeout(holdTimer); holdTimer = null;
+  if (pointers.size === 0 && moveMode) setMoveMode(false);
+});
 cv.addEventListener("wheel", e => {
   e.preventDefault();
   state.zoom = Math.min(3, Math.max(1, state.zoom * (e.deltaY < 0 ? 1.06 : 0.94)));
