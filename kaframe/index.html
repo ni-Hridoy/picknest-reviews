@@ -14,8 +14,11 @@
   header img { width: 42px; height: 42px; border-radius: 50%; }
   header h1 { font-family: 'Noto Serif Bengali', serif; font-size: 22px; font-weight: 900; }
   header span { color: #999; font-size: 13px; }
-  main { display: flex; gap: 18px; padding: 18px; align-items: flex-start; flex-wrap: wrap; }
-  .panel { background: #1f1f1f; border: 1px solid #333; border-radius: 12px; padding: 16px; width: 360px; max-width: 100%; }
+  main { display: flex; flex-direction: column; gap: 14px; padding: 16px; align-items: center; max-width: 760px; margin: 0 auto; }
+  .panel { background: #1f1f1f; border: 1px solid #333; border-radius: 12px; padding: 16px; width: 100%; }
+  .actions { display: flex; gap: 10px; width: 100%; }
+  .btn-share { background: #1877f2; color: #fff; flex: 1; font-size: 16px; padding: 13px; }
+  .btn-edit { background: #333; color: #eee; border: 1px solid #4a4a4a; width: 100%; margin-top: 12px; font-size: 15px; padding: 12px; }
   .panel h2 { font-size: 15px; margin: 14px 0 8px; color: #ffb3b6; }
   .panel h2:first-child { margin-top: 0; }
   label { display: block; font-size: 13px; color: #bbb; margin: 8px 0 4px; }
@@ -28,11 +31,11 @@
   button { cursor: pointer; border: none; border-radius: 8px; padding: 10px 12px; font-family: inherit; font-size: 14px; font-weight: 700; }
   .btn-red { background: #ed1c24; color: #fff; width: 100%; }
   .btn-dark { background: #333; color: #eee; border: 1px solid #4a4a4a; }
-  .btn-dl { background: #0a7d33; color: #fff; width: 100%; font-size: 16px; padding: 13px; margin-top: 14px; }
+  .btn-dl { background: #0a7d33; color: #fff; flex: 1; font-size: 16px; padding: 13px; }
   .hint { font-size: 12px; color: #888; margin-top: 5px; line-height: 1.5; }
   #status { font-size: 13px; color: #ffd479; min-height: 20px; margin-top: 8px; line-height: 1.5; }
-  .stage { flex: 1; min-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  canvas { width: min(92vw, 78vh, 720px); height: auto; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); touch-action: none; cursor: grab; background: #fff; }
+  .stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  canvas { width: min(94vw, 680px); height: auto; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); touch-action: none; cursor: grab; background: #fff; }
   canvas:active { cursor: grabbing; }
   .stage .hint { text-align: center; }
   .chk { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
@@ -54,8 +57,27 @@
       <button class="btn-red" id="fetchBtn" style="flex:0 0 96px">নিয়ে আসো</button>
     </div>
     <div id="status"></div>
-    <p class="hint">লিংক দিলে টাইটেল, ছবি আর তারিখ অটো বসে যাবে। লিংক ছাড়াও নিচে সব হাতে বসিয়ে কার্ড বানানো যায়।</p>
+    <p class="hint">লিংক দিলে টাইটেল, ছবি, সারাংশ আর তারিখ অটো বসে যাবে — প্রিভিউতে দেখে সরাসরি ডাউনলোড বা শেয়ার করা যাবে। লিংক ছাড়া বানাতে চাইলে নিচের এডিট বাটনে চাপ দাও।</p>
+  </section>
 
+  <section class="stage">
+    <canvas id="card" width="1600" height="1600"></canvas>
+    <div class="actions">
+      <button class="btn-dl" id="downloadBtn">⬇️ ডাউনলোড</button>
+      <button class="btn-share" id="shareBtn">📤 শেয়ার</button>
+    </div>
+    <p class="hint">শেয়ার বাটনে চাপ দিলে ফোনের শেয়ার মেনু আসবে — সেখান থেকে সরাসরি ফেসবুকে পোস্ট করা যাবে।</p>
+  </section>
+
+  <section class="panel">
+    <h2>🎨 টেমপ্লেট</h2>
+    <label>ফ্রেম সিলেক্ট করো</label>
+    <select id="templateSel"></select>
+    <p class="hint">নতুন টেমপ্লেট শুধু ব্যাকএন্ড (কোড) থেকে যোগ করা যায় — এখান থেকে শুধু সিলেক্ট করা যায়।</p>
+    <button class="btn-edit" id="editBtn">✏️ এডিট</button>
+  </section>
+
+  <section class="panel" id="editPanel" hidden>
     <h2>🖼️ ছবি</h2>
     <label>ছবি আপলোড</label>
     <input type="file" id="fileInput" accept="image/*">
@@ -90,18 +112,6 @@
       <input type="date" id="datePick">
       <input type="text" id="dateText">
     </div>
-
-    <h2>🎨 টেমপ্লেট</h2>
-    <label>ফ্রেম সিলেক্ট করো</label>
-    <select id="templateSel"></select>
-    <p class="hint">নতুন টেমপ্লেট শুধু ব্যাকএন্ড (কোড) থেকে যোগ করা যায় — এখান থেকে শুধু সিলেক্ট করা যায়।</p>
-
-    <button class="btn-dl" id="downloadBtn">⬇️ ফটোকার্ড ডাউনলোড (PNG)</button>
-  </section>
-
-  <section class="stage">
-    <canvas id="card" width="1600" height="1600"></canvas>
-    <p class="hint">প্রিভিউ — ছবিটা ড্র্যাগ করে পজিশন ঠিক করো</p>
   </section>
 </main>
 
@@ -428,6 +438,31 @@ $("resetPhoto").addEventListener("click", () => { resetTransform(); render(); })
 $("showCat").addEventListener("change", syncFromInputs);
 $("templateSel").addEventListener("change", syncFromInputs);
 $("datePick").addEventListener("change", e => { if (e.target.value) { $("dateText").value = bnDate(e.target.value + "T12:00:00"); syncFromInputs(); } });
+$("editBtn").addEventListener("click", () => {
+  const p = $("editPanel");
+  p.hidden = !p.hidden;
+  $("editBtn").textContent = p.hidden ? "✏️ এডিট" : "✏️ এডিট বন্ধ করো";
+  if (!p.hidden) p.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("shareBtn").addEventListener("click", () => {
+  try {
+    cv.toBlob(async b => {
+      if (!b) { setStatus("⚠️ শেয়ারের জন্য ছবি তৈরি হয়নি — আবার চেষ্টা করো।"); return; }
+      const file = new File([b], "ka-photocard.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: "কেরানীগঞ্জের আলো ফটোকার্ড" }); }
+        catch (e) { /* user closed the share sheet */ }
+      } else if (navigator.share) {
+        try { await navigator.share({ title: "কেরানীগঞ্জের আলো ফটোকার্ড", url: location.href }); }
+        catch (e) { /* dismissed */ }
+      } else {
+        setStatus("⚠️ এই ব্রাউজারে সরাসরি শেয়ার হয় না — ডাউনলোড করে ফেসবুক অ্যাপ থেকে পোস্ট করো।");
+      }
+    }, "image/png");
+  } catch (e) {
+    setStatus("⚠️ এই ছবিটা শেয়ার আটকাচ্ছে — ছবিটা আপলোড করে আবার চেষ্টা করো।");
+  }
+});
 $("downloadBtn").addEventListener("click", () => {
   try {
     cv.toBlob(b => {
