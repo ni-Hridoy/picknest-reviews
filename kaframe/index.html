@@ -489,6 +489,17 @@ $("zoom").addEventListener("input", e => { state.zoom = +e.target.value; $("zoom
 $("rot").addEventListener("input", e => { state.rot = +e.target.value; $("rotVal").textContent = state.rot + "°"; render(); });
 $("resetPhoto").addEventListener("click", () => { resetTransform(); render(); });
 $("fitSel").addEventListener("change", e => { state.fit = e.target.value; resetTransform(); render(); });
+/* sliders move ONLY when their thumb (হুক) is grabbed — tapping or sliding
+   on the track does nothing, so values never jump by accident */
+function thumbGuard(input) {
+  input.addEventListener("pointerdown", e => {
+    const r = input.getBoundingClientRect();
+    const min = +input.min, max = +input.max, val = +input.value;
+    const thumbX = r.left + ((val - min) / (max - min)) * r.width;
+    if (Math.abs(e.clientX - thumbX) > 24) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+}
+["zoom", "rot", "headSize", "sfSize"].forEach(id => thumbGuard($(id)));
 ["title", "standfirst", "category", "dateText"].forEach(id => $(id).addEventListener("input", syncFromInputs));
 ["headSize", "sfSize"].forEach(id => $(id).addEventListener("input", syncFromInputs));
 $("showCat").addEventListener("change", syncFromInputs);
