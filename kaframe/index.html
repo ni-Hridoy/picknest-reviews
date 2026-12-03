@@ -35,7 +35,8 @@
   .hint { font-size: 12px; color: #888; margin-top: 5px; line-height: 1.5; }
   #status { font-size: 13px; color: #ffd479; min-height: 20px; margin-top: 8px; line-height: 1.5; }
   .stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  canvas { width: min(94vw, 680px); height: auto; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); touch-action: none; cursor: grab; background: #fff; }
+  canvas { width: min(94vw, 680px); height: auto; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.6); touch-action: pan-y; cursor: grab; background: #fff; }
+  #modeHint { display: none; background: #3a0d0f; border: 1px solid #ed1c24; color: #ffb3b6; border-radius: 8px; padding: 8px 12px; font-size: 13px; width: 100%; text-align: center; }
   canvas.drag-on { outline: 3px solid #ed1c24; outline-offset: 2px; cursor: grabbing; }
   canvas:active { cursor: grabbing; }
   .stage .hint { text-align: center; }
@@ -63,6 +64,7 @@
 
   <section class="stage">
     <canvas id="card" width="1600" height="1600"></canvas>
+    <div id="modeHint">🖐️ মুভ মোড অন — ড্র্যাগ করে ছবি সরাও · বন্ধ করতে প্রিভিউতে একবার ট্যাপ করো</div>
     <div class="actions">
       <button class="btn-dl" id="downloadBtn">⬇️ ডাউনলোড</button>
       <button class="btn-share" id="shareBtn">📤 শেয়ার</button>
@@ -94,7 +96,7 @@
     <div class="row" style="margin-top:8px">
       <button class="btn-dark" id="resetPhoto">ছবি রিসেট</button>
     </div>
-    <p class="hint">ছবি সরাতে প্রিভিউতে <b>চেপে ধরে</b> (লং প্রেস, লাল বর্ডার উঠলে) তারপর ড্র্যাগ করো — এমনি স্লাইড করলে ছবি নড়বে না। দুই আঙুলে পিঞ্চ করলে জুম হয়। ক্রপ অটো — ফ্রেমের বাইরের অংশ কাটা পড়বে।</p>
+    <p class="hint">ছবি সরাতে প্রিভিউতে <b>চেপে ধরে রাখো</b> — লাল বর্ডারসহ মুভ মোড অন হলে তখন ড্র্যাগ/পিঞ্চ কাজ করবে। মুভ মোড ছাড়া প্রিভিউর ওপর দিয়ে পেজ স্ক্রল হয়, ছবি নড়ে না। মোড বন্ধ করতে প্রিভিউতে একবার ট্যাপ করো। ক্রপ অটো — ফ্রেমের বাইরের অংশ কাটা পড়বে।</p>
 
     <h2>✍️ লেখা</h2>
     <label>টাইটেল / হেডলাইন</label>
@@ -476,19 +478,31 @@ $("downloadBtn").addEventListener("click", () => {
     setStatus("⚠️ এই ছবিটা ব্রাউজার সিকিউরিটির কারণে ডাউনলোড আটকাচ্ছে — ছবিটা আপলোড করে আবার চেষ্টা করো।");
   }
 });
-/* pan ONLY after a long-press (tap-and-hold), so casual slides never
-   move the photo. Two-finger pinch zooms immediately. Wheel zooms too. */
-const pointers = new Map(); let pinchDist = 0, dragActive = false, holdTimer = null;
+/* Scroll-friendly preview: the page scrolls normally over the canvas.
+   A long-press (300ms, finger still) turns on MOVE MODE (red outline):
+   only then do drags pan the photo and pinch zoom. A quick tap on the
+   canvas, or 15s idle, turns move mode off and scrolling is free again. */
+const pointers = new Map();
+let pinchDist = 0, holdTimer = null, moveMode = false, modeIdle = null, activatedAt = 0, downAt = 0;
 function syncZoomUI() { $("zoom").value = state.zoom; $("zoomVal").textContent = Math.round(state.zoom * 100) + "%"; }
-function endHold() { clearTimeout(holdTimer); holdTimer = null; if (dragActive) { dragActive = false; cv.classList.remove("drag-on"); } }
+function setMoveMode(on) {
+  moveMode = on;
+  cv.classList.toggle("drag-on", on);
+  cv.style.touchAction = on ? "none" : "pan-y";
+  $("modeHint").style.display = on ? "block" : "none";
+  clearTimeout(modeIdle);
+  if (on) { activatedAt = Date.now(); modeIdle = setTimeout(() => setMoveMode(false), 15000); }
+}
 cv.addEventListener("pointerdown", e => {
   pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
-  cv.setPointerCapture(e.pointerId);
+  try { cv.setPointerCapture(e.pointerId); } catch (err) {}
   if (pointers.size === 2) {
-    endHold();
+    clearTimeout(holdTimer); holdTimer = null;
     const p = [...pointers.values()]; pinchDist = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
   } else if (pointers.size === 1) {
-    holdTimer = setTimeout(() => { dragActive = true; cv.classList.add("drag-on"); if (navigator.vibrate) navigator.vibrate(15); }, 350);
+    downAt = Date.now();
+    if (!moveMode) holdTimer = setTimeout(() => { setMoveMode(true); if (navigator.vibrate) navigator.vibrate(15); }, 300);
+    else { clearTimeout(modeIdle); modeIdle = setTimeout(() => setMoveMode(false), 15000); }
   }
 });
 cv.addEventListener("pointermove", e => {
@@ -501,18 +515,23 @@ cv.addEventListener("pointermove", e => {
     const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
     if (pinchDist > 0) { state.zoom = Math.min(3, Math.max(1, state.zoom * d / pinchDist)); syncZoomUI(); }
     pinchDist = d;
-    state.panX += (e.clientX - prev.x) * k / 2; state.panY += (e.clientY - prev.y) * k / 2;
+    if (moveMode) { state.panX += (e.clientX - prev.x) * k / 2; state.panY += (e.clientY - prev.y) * k / 2; }
     render();
-  } else if (dragActive) {
+  } else if (moveMode) {
     state.panX += (e.clientX - prev.x) * k; state.panY += (e.clientY - prev.y) * k;
     render();
   } else if (holdTimer) {
-    // finger sliding before the hold registered — cancel, never move the photo
-    const down = pointers.get(e.pointerId);
-    if (Math.hypot(e.clientX - down.x0, e.clientY - down.y0) > 10) { clearTimeout(holdTimer); holdTimer = null; }
+    if (Math.hypot(e.clientX - prev.x0, e.clientY - prev.y0) > 10) { clearTimeout(holdTimer); holdTimer = null; }
   }
 });
-["pointerup", "pointercancel"].forEach(ev => cv.addEventListener(ev, e => { pointers.delete(e.pointerId); pinchDist = 0; if (pointers.size === 0) endHold(); }));
+cv.addEventListener("pointerup", e => {
+  const wasSingle = pointers.size === 1;
+  pointers.delete(e.pointerId); pinchDist = 0;
+  clearTimeout(holdTimer); holdTimer = null;
+  // quick tap while in move mode (and not the release of the activating hold) turns it off
+  if (wasSingle && moveMode && Date.now() - downAt < 250 && Date.now() - activatedAt > 400) setMoveMode(false);
+});
+cv.addEventListener("pointercancel", e => { pointers.delete(e.pointerId); pinchDist = 0; clearTimeout(holdTimer); holdTimer = null; });
 cv.addEventListener("wheel", e => {
   e.preventDefault();
   state.zoom = Math.min(3, Math.max(1, state.zoom * (e.deltaY < 0 ? 1.06 : 0.94)));
