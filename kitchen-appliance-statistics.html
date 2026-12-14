@@ -28,6 +28,14 @@
 <style>/* pn-critical: layout guards */.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}.cat-icon svg{width:22px;height:22px}
 .stat .src{display:block;margin-top:.55rem;font-size:.8rem;color:var(--muted);font-weight:600}
 .stat .src a{color:var(--brand-strong)}
+.stat[id],tr[id],strong[id]{scroll-margin-top:96px}
+.stat-anchor{font-size:.8rem;font-weight:700;color:var(--brand-strong);text-decoration:none;margin-left:.35rem}
+.stat-anchor:hover{text-decoration:underline}
+.stat-index{margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid var(--border,#d8e2de);border-radius:12px}
+.stat-index summary{cursor:pointer;font-weight:700}
+.stat-index ul{columns:2;column-gap:2rem;margin:.75rem 0 0;padding-left:1.1rem}
+.stat-index li{break-inside:avoid;margin:.25rem 0}
+@media(max-width:640px){.stat-index ul{columns:1}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kitchen Appliance Statistics (2026) | PickNest", "description": "25 sourced kitchen appliance statistics covering US ownership (EIA RECS 2020), energy use and efficiency (ENERGY STAR, US DOE), lifespans (InterNACHI), first-year service rates (Yale Appliance), CPSC recalls and NFPA cooking-fire data.", "author": {"@type": "Organization", "name": "PickNest Reviews Team", "url": "https://picknest.xyz/about"}, "publisher": {"@type": "Organization", "name": "PickNest Reviews", "url": "https://picknest.xyz/", "logo": {"@type": "ImageObject", "url": "https://picknest.xyz/logo.svg"}}, "datePublished": "2026-12-01", "dateModified": "2026-12-01", "mainEntityOfPage": "https://picknest.xyz/kitchen-appliance-statistics", "inLanguage": "en", "image": "https://picknest.xyz/og-image.png"}</script>
 <script type="application/ld+json">
@@ -37,7 +45,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the most common kitchen appliance in US homes?","acceptedAnswer":{"@type":"Answer","text":"The refrigerator. The US EIA's 2020 Residential Energy Consumption Survey counted 122.86 million homes using a refrigerator out of 123.5 million homes — about 99%. Microwaves are next at about 96% of homes."}},{"@type":"Question","name":"How long does a dishwasher last?","acceptedAnswer":{"@type":"Answer","text":"About 9 years, according to InterNACHI's Standard Estimated Life Expectancy Chart for Homes. The same chart gives refrigerators 9–13 years, microwave ovens about 9 years, and electric ranges 13–15 years. These are guidelines under normal use and maintenance, not guarantees."}},{"@type":"Question","name":"How many US homes have a dishwasher?","acceptedAnswer":{"@type":"Answer","text":"About 73% — 89.79 million of the 123.5 million homes in the EIA's 2020 Residential Energy Consumption Survey. Ownership has room to grow compared with refrigerators (99%) and microwaves (96%)."}},{"@type":"Question","name":"Are air fryers a fire risk?","acceptedAnswer":{"@type":"Answer","text":"One major recall shows why model numbers matter: in February 2023 the CPSC recalled about 2 million Cosori air fryers because a wire connection could overheat, after 205 reports of units catching fire, burning, melting, overheating or smoking. The remedy was a free replacement. Check your model at cpsc.gov/recalls — the recall covered specific models sold between June 2018 and December 2022, not air fryers in general."}}]}
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Kitchen Appliance Statistics","url":"https://picknest.xyz/kitchen-appliance-statistics","description":"Sourced statistics on kitchen appliance ownership, energy use, lifespan and replacement cycles.","author":{"@type":"Person","name":"Nazmul Islam Hridoy","url":"https://picknest.xyz/hridoy"},"publisher":{"@type":"Organization","name":"PickNest Reviews","url":"https://picknest.xyz/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Kitchen Appliance Statistics","url":"https://picknest.xyz/kitchen-appliance-statistics","description":"Sourced statistics on kitchen appliance ownership, energy use, lifespan and replacement cycles.","author":{"@type":"Person","name":"Nazmul Islam Hridoy","url":"https://picknest.xyz/hridoy"},"publisher":{"@type":"Organization","name":"PickNest Reviews","url":"https://picknest.xyz/"},"distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://picknest.xyz/kitchen-appliance-statistics.csv"}}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -60,39 +68,73 @@
     </ul>
   </div>
 
+  <nav class="stat-index" aria-label="Jump to a statistic">
+    <details>
+      <summary>Jump to a statistic (25) — every figure has its own link</summary>
+      <ul>
+      <li><a href="#stat-refrigerator-ownership">99% of US homes use a refrigerator</a></li>
+      <li><a href="#stat-microwave-ownership">96% of US homes have a microwave</a></li>
+      <li><a href="#stat-range-ownership">89% of US homes have a range</a></li>
+      <li><a href="#stat-dishwasher-ownership">73% of US homes have a dishwasher</a></li>
+      <li><a href="#stat-multiple-refrigerators">34% of homes had more than one refrigerator</a></li>
+      <li><a href="#stat-dishwasher-use-frequency">26% ran a dishwasher 4+ times a week</a></li>
+      <li><a href="#stat-energy-star-dishwasher-efficiency">ENERGY STAR dishwasher efficiency (20% / 30%)</a></li>
+      <li><a href="#stat-energy-star-refrigerator-energy">ENERGY STAR refrigerators use 9% less energy</a></li>
+      <li><a href="#stat-us-electricity-price-2025">US residential electricity price, 2025 (17.23¢/kWh)</a></li>
+      <li><a href="#stat-dishwasher-wattage">Dishwasher wattage (1,200–2,400 W)</a></li>
+      <li><a href="#stat-microwave-wattage">Microwave wattage (750–1,100 W)</a></li>
+      <li><a href="#lifespan-refrigerator">Refrigerator lifespan (9–13 years)</a></li>
+      <li><a href="#lifespan-dishwasher">Dishwasher lifespan (9 years)</a></li>
+      <li><a href="#lifespan-microwave-oven">Microwave lifespan (9 years)</a></li>
+      <li><a href="#lifespan-electric-range">Electric range lifespan (13–15 years)</a></li>
+      <li><a href="#lifespan-gas-range">Gas range lifespan (15–17 years)</a></li>
+      <li><a href="#lifespan-freezer">Freezer lifespan (10–20 years)</a></li>
+      <li><a href="#lifespan-garbage-disposal">Garbage disposal lifespan (12 years)</a></li>
+      <li><a href="#stat-first-year-service-rate-average">First-year service rate, average (7.32%)</a></li>
+      <li><a href="#stat-first-year-service-rate-lowest">First-year service rate, lowest brand (4.41%)</a></li>
+      <li><a href="#recall-cosori-air-fryers-2023">Cosori air fryer recall, 2023 (~2 million)</a></li>
+      <li><a href="#recall-samsung-electric-ranges-2024">Samsung range recall, 2024 (~1,120,905)</a></li>
+      <li><a href="#recall-lg-electric-ranges-2025">LG range recall, 2025 (~500,000)</a></li>
+      <li><a href="#stat-home-cooking-fires-annual">Home cooking fires per year (158,400)</a></li>
+      <li><a href="#stat-cooking-fires-range-cooktop">Cooking fires involving a range/cooktop (53%)</a></li>
+      </ul>
+    </details>
+    <p><a href="/kitchen-appliance-statistics.csv" download>Download all 25 statistics as a CSV</a> — one row per statistic, with its source name, source URL and a link back to the figure on this page.</p>
+  </nav>
+
   <h2>Ownership &amp; daily use (US homes)</h2>
   <p>The US Energy Information Administration's Residential Energy Consumption Survey (RECS) is the benchmark source for what is actually inside American homes. The 2020 survey covered 18,496 households representing 123.5 million occupied homes.</p>
   <div class="stats">
-    <div class="stat"><strong>99%</strong><span>of US homes use a refrigerator — 122.86 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span></div>
-    <div class="stat"><strong>96%</strong><span>of US homes have a microwave oven — 118.65 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span></div>
-    <div class="stat"><strong>89%</strong><span>of US homes have a range — 110.32 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span></div>
-    <div class="stat"><strong>73%</strong><span>of US homes have a dishwasher — 89.79 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span></div>
-    <div class="stat"><strong>34%</strong><span>of homes had more than one refrigerator in 2020 — up from 30% in 2015</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020 release</a></span></div>
-    <div class="stat"><strong>26%</strong><span>of households ran a dishwasher 4+ times a week in 2020 — up from 21% in 2015</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020 release</a></span></div>
+    <div class="stat" id="stat-refrigerator-ownership"><strong>99%</strong><span>of US homes use a refrigerator — 122.86 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span> <a class="stat-anchor" href="#stat-refrigerator-ownership" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-microwave-ownership"><strong>96%</strong><span>of US homes have a microwave oven — 118.65 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span> <a class="stat-anchor" href="#stat-microwave-ownership" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-range-ownership"><strong>89%</strong><span>of US homes have a range — 110.32 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span> <a class="stat-anchor" href="#stat-range-ownership" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-dishwasher-ownership"><strong>73%</strong><span>of US homes have a dishwasher — 89.79 million homes</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020</a> (Table HC3.1)</span> <a class="stat-anchor" href="#stat-dishwasher-ownership" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-multiple-refrigerators"><strong>34%</strong><span>of homes had more than one refrigerator in 2020 — up from 30% in 2015</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020 release</a></span> <a class="stat-anchor" href="#stat-multiple-refrigerators" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-dishwasher-use-frequency"><strong>26%</strong><span>of households ran a dishwasher 4+ times a week in 2020 — up from 21% in 2015</span><span class="src">Source: <a href="https://www.eia.gov/pressroom/releases/press499.php" rel="nofollow noopener" target="_blank">EIA, RECS 2020 release</a></span> <a class="stat-anchor" href="#stat-dishwasher-use-frequency" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
   </div>
   <p>The gap between refrigerators (99%) and dishwashers (73%) is the ownership story: the dishwasher is the one major kitchen appliance still missing from more than a quarter of US homes. Meanwhile a third of homes now run a second refrigerator — an extra always-on load that shows up in the energy figures below.</p>
 
   <h2>Energy use &amp; efficiency</h2>
   <div class="stats">
-    <div class="stat"><strong>20% / 30%</strong><span>ENERGY STAR certified dishwashers are on average 20% more energy efficient and 30% more water efficient than standard models</span><span class="src">Source: <a href="https://www.energystar.gov/products/holiday/dishwashers" rel="nofollow noopener" target="_blank">ENERGY STAR (energystar.gov)</a></span></div>
-    <div class="stat"><strong>9% less</strong><span>energy used by ENERGY STAR certified refrigerators on average, versus standard models</span><span class="src">Source: <a href="https://natural-resources.canada.ca/energy-efficiency/energy-star/find-savings-energy-star-certified-appliances" rel="nofollow noopener" target="_blank">Natural Resources Canada, ENERGY STAR</a></span></div>
-    <div class="stat"><strong>17.23¢</strong><span>average US residential electricity price per kWh in 2025 — the rate behind every running-cost estimate</span><span class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_02_07.html" rel="nofollow noopener" target="_blank">EIA, Electric Power Annual, Table 2.7</a></span></div>
-    <div class="stat"><strong>1,200–2,400 W</strong><span>typical nameplate wattage of a dishwasher — the heated-dry feature pushes use to the top of the range</span><span class="src">Source: <a href="https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html" rel="nofollow noopener" target="_blank">US DOE appliance energy guide</a></span></div>
+    <div class="stat" id="stat-energy-star-dishwasher-efficiency"><strong>20% / 30%</strong><span>ENERGY STAR certified dishwashers are on average 20% more energy efficient and 30% more water efficient than standard models</span><span class="src">Source: <a href="https://www.energystar.gov/products/holiday/dishwashers" rel="nofollow noopener" target="_blank">ENERGY STAR (energystar.gov)</a></span> <a class="stat-anchor" href="#stat-energy-star-dishwasher-efficiency" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-energy-star-refrigerator-energy"><strong>9% less</strong><span>energy used by ENERGY STAR certified refrigerators on average, versus standard models</span><span class="src">Source: <a href="https://natural-resources.canada.ca/energy-efficiency/energy-star/find-savings-energy-star-certified-appliances" rel="nofollow noopener" target="_blank">Natural Resources Canada, ENERGY STAR</a></span> <a class="stat-anchor" href="#stat-energy-star-refrigerator-energy" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-us-electricity-price-2025"><strong>17.23¢</strong><span>average US residential electricity price per kWh in 2025 — the rate behind every running-cost estimate</span><span class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_02_07.html" rel="nofollow noopener" target="_blank">EIA, Electric Power Annual, Table 2.7</a></span> <a class="stat-anchor" href="#stat-us-electricity-price-2025" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-dishwasher-wattage"><strong>1,200–2,400 W</strong><span>typical nameplate wattage of a dishwasher — the heated-dry feature pushes use to the top of the range</span><span class="src">Source: <a href="https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html" rel="nofollow noopener" target="_blank">US DOE appliance energy guide</a></span> <a class="stat-anchor" href="#stat-dishwasher-wattage" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
   </div>
-  <p>Wattage is only half the running-cost story — hours are the other half. A microwave (US DOE typical range: <strong>750–1,100 W</strong>) runs for minutes a day, while a second refrigerator draws power around the clock. To run your own numbers, use our <a href="/appliance-running-cost-calculator">Appliance Running Cost Calculator</a>: pick an appliance, enter your hours and your electricity price, and compare two appliances side by side.</p>
+  <p>Wattage is only half the running-cost story — hours are the other half. A microwave (US DOE typical range: <strong id="stat-microwave-wattage">750–1,100 W</strong> <a class="stat-anchor" href="#stat-microwave-wattage" aria-label="Link to this statistic" title="Link to this statistic">#</a>) runs for minutes a day, while a second refrigerator draws power around the clock. To run your own numbers, use our <a href="/appliance-running-cost-calculator">Appliance Running Cost Calculator</a>: pick an appliance, enter your hours and your electricity price, and compare two appliances side by side.</p>
 
   <h2>How long kitchen appliances last</h2>
   <p>InterNACHI — the International Association of Certified Home Inspectors — publishes the most widely cited life-expectancy chart for home components. Its appliance figures assume regular recommended maintenance and normal wear and tear; treat them as planning guidelines, not guarantees.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Appliance</th><th>Expected service life</th><th>Source</th></tr></thead>
     <tbody>
-      <tr><td>Refrigerator</td><td>9–13 years</td><td>InterNACHI life expectancy chart</td></tr>
-      <tr><td>Dishwasher</td><td>9 years</td><td>InterNACHI life expectancy chart</td></tr>
-      <tr><td>Microwave oven</td><td>9 years</td><td>InterNACHI life expectancy chart</td></tr>
-      <tr><td>Electric range</td><td>13–15 years</td><td>InterNACHI life expectancy chart</td></tr>
-      <tr><td>Gas range</td><td>15–17 years</td><td>InterNACHI life expectancy chart</td></tr>
-      <tr><td>Freezer (stand-alone)</td><td>10–20 years</td><td>InterNACHI life expectancy chart</td></tr>
-      <tr><td>Garbage disposal</td><td>12 years</td><td>InterNACHI life expectancy chart</td></tr>
+      <tr id="lifespan-refrigerator"><td>Refrigerator <a class="stat-anchor" href="#lifespan-refrigerator" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>9–13 years</td><td>InterNACHI life expectancy chart</td></tr>
+      <tr id="lifespan-dishwasher"><td>Dishwasher <a class="stat-anchor" href="#lifespan-dishwasher" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>9 years</td><td>InterNACHI life expectancy chart</td></tr>
+      <tr id="lifespan-microwave-oven"><td>Microwave oven <a class="stat-anchor" href="#lifespan-microwave-oven" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>9 years</td><td>InterNACHI life expectancy chart</td></tr>
+      <tr id="lifespan-electric-range"><td>Electric range <a class="stat-anchor" href="#lifespan-electric-range" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>13–15 years</td><td>InterNACHI life expectancy chart</td></tr>
+      <tr id="lifespan-gas-range"><td>Gas range <a class="stat-anchor" href="#lifespan-gas-range" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>15–17 years</td><td>InterNACHI life expectancy chart</td></tr>
+      <tr id="lifespan-freezer"><td>Freezer (stand-alone) <a class="stat-anchor" href="#lifespan-freezer" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>10–20 years</td><td>InterNACHI life expectancy chart</td></tr>
+      <tr id="lifespan-garbage-disposal"><td>Garbage disposal <a class="stat-anchor" href="#lifespan-garbage-disposal" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>12 years</td><td>InterNACHI life expectancy chart</td></tr>
     </tbody>
   </table></div>
   <p>Put the ownership and lifespan figures together and a replacement wave is built into the housing stock: with dishwashers in 89.79 million homes and a typical life of about 9 years, millions of US households face a dishwasher replacement in any given year — which is why our <a href="/categories/kitchen-appliances">kitchen appliance guides</a> weigh build quality and service networks alongside features.</p>
@@ -100,8 +142,8 @@
   <h2>First-year reliability: what service records show</h2>
   <p>True failure-rate data is hard to come by — manufacturers don't publish it. The most transparent public source is Yale Appliance, a Boston-area retailer that also services what it sells and publishes its first-year service rate (appliances serviced in year one ÷ appliances sold) from its own records: 32,876 in-home service trips in the most recent 12-month window.</p>
   <div class="stats">
-    <div class="stat"><strong>7.32%</strong><span>average first-year service rate across all ranked brands — roughly 1 in 14 new appliances needed a service call within a year</span><span class="src">Source: <a href="https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands" rel="nofollow noopener" target="_blank">Yale Appliance reliability rankings</a> (appliances sold Nov 2025–Oct 2026)</span></div>
-    <div class="stat"><strong>4.41%</strong><span>the lowest brand-level first-year service rate in the same data (LG) — about half the cross-brand average</span><span class="src">Source: <a href="https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands" rel="nofollow noopener" target="_blank">Yale Appliance reliability rankings</a></span></div>
+    <div class="stat" id="stat-first-year-service-rate-average"><strong>7.32%</strong><span>average first-year service rate across all ranked brands — roughly 1 in 14 new appliances needed a service call within a year</span><span class="src">Source: <a href="https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands" rel="nofollow noopener" target="_blank">Yale Appliance reliability rankings</a> (appliances sold Nov 2025–Oct 2026)</span> <a class="stat-anchor" href="#stat-first-year-service-rate-average" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-first-year-service-rate-lowest"><strong>4.41%</strong><span>the lowest brand-level first-year service rate in the same data (LG) — about half the cross-brand average</span><span class="src">Source: <a href="https://blog.yaleappliance.com/the-least-serviced-most-reliable-appliance-brands" rel="nofollow noopener" target="_blank">Yale Appliance reliability rankings</a></span> <a class="stat-anchor" href="#stat-first-year-service-rate-lowest" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
   </div>
   <div class="callout"><p><strong>Read this data with its limits in mind:</strong> it covers one regional retailer and service network, only the brands that retailer sells, and only the first year after purchase. It is a useful signal about early failures — it is not a national failure rate, and it says nothing about years 2–10, where the InterNACHI lifespans above are the better guide.</p></div>
 
@@ -110,14 +152,14 @@
   <div class="table-wrap"><table>
     <thead><tr><th>Recall</th><th>Units</th><th>Hazard &amp; reported incidents</th><th>Date</th></tr></thead>
     <tbody>
-      <tr><td>Cosori air fryers (Atekcity)</td><td>About 2 million (US)</td><td>A wire connection can overheat, posing fire and burn hazards; 205 reports of units catching fire, burning, melting, overheating or smoking, including 10 minor burn injuries</td><td>February 23, 2023</td></tr>
-      <tr><td>Samsung slide-in electric ranges</td><td>About 1,120,905</td><td>Front-mounted knobs can be activated by accidental contact by humans or pets; 300+ reports of unintentional activation and approximately 250 fires</td><td>August 8, 2024</td></tr>
-      <tr><td>LG electric ranges</td><td>About 500,000</td><td>Front-mounted knobs can be activated by accidental contact; at least 86 reports of unintentional activation, 28+ fires, and property damage over $340,000</td><td>February 6, 2025</td></tr>
+      <tr id="recall-cosori-air-fryers-2023"><td>Cosori air fryers (Atekcity) <a class="stat-anchor" href="#recall-cosori-air-fryers-2023" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>About 2 million (US)</td><td>A wire connection can overheat, posing fire and burn hazards; 205 reports of units catching fire, burning, melting, overheating or smoking, including 10 minor burn injuries</td><td>February 23, 2023</td></tr>
+      <tr id="recall-samsung-electric-ranges-2024"><td>Samsung slide-in electric ranges <a class="stat-anchor" href="#recall-samsung-electric-ranges-2024" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>About 1,120,905</td><td>Front-mounted knobs can be activated by accidental contact by humans or pets; 300+ reports of unintentional activation and approximately 250 fires</td><td>August 8, 2024</td></tr>
+      <tr id="recall-lg-electric-ranges-2025"><td>LG electric ranges <a class="stat-anchor" href="#recall-lg-electric-ranges-2025" aria-label="Link to this statistic" title="Link to this statistic">#</a></td><td>About 500,000</td><td>Front-mounted knobs can be activated by accidental contact; at least 86 reports of unintentional activation, 28+ fires, and property damage over $340,000</td><td>February 6, 2025</td></tr>
     </tbody>
   </table></div>
   <div class="stats">
-    <div class="stat"><strong>158,400</strong><span>average home cooking fires per year in 2017–2021 — 44% of all reported US home fires, making cooking the leading cause</span><span class="src">Source: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-cooking-fires" rel="nofollow noopener" target="_blank">NFPA, Home Cooking Fires report</a></span></div>
-    <div class="stat"><strong>53%</strong><span>of reported home cooking fires involved a range or cooktop — and unattended cooking was the leading contributing factor</span><span class="src">Source: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-cooking-fires" rel="nofollow noopener" target="_blank">NFPA, Home Cooking Fires report</a></span></div>
+    <div class="stat" id="stat-home-cooking-fires-annual"><strong>158,400</strong><span>average home cooking fires per year in 2017–2021 — 44% of all reported US home fires, making cooking the leading cause</span><span class="src">Source: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-cooking-fires" rel="nofollow noopener" target="_blank">NFPA, Home Cooking Fires report</a></span> <a class="stat-anchor" href="#stat-home-cooking-fires-annual" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
+    <div class="stat" id="stat-cooking-fires-range-cooktop"><strong>53%</strong><span>of reported home cooking fires involved a range or cooktop — and unattended cooking was the leading contributing factor</span><span class="src">Source: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-cooking-fires" rel="nofollow noopener" target="_blank">NFPA, Home Cooking Fires report</a></span> <a class="stat-anchor" href="#stat-cooking-fires-range-cooktop" aria-label="Link to this statistic" title="Link to this statistic">#</a></div>
   </div>
   <p>Two practical takeaways: check any second-hand or older appliance against <a href="https://www.cpsc.gov/Recalls" rel="nofollow noopener" target="_blank">cpsc.gov/recalls</a> before you use it, and treat knob locks or control-lock features as a real buying criterion on ranges — two of the three recalls above were fixed with exactly that.</p>
 
@@ -170,6 +212,7 @@
 <p>Found this useful? Link to it, cite it in your own work, or embed a link on your site — no permission needed, attribution appreciated.</p>
 <p><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://picknest.xyz/kitchen-appliance-statistics');this.textContent='Link copied'">Copy link</button>
 <a href="mailto:?subject=Kitchen Appliance Statistics&amp;body=https://picknest.xyz/kitchen-appliance-statistics">Share by email</a></p>
+<p><strong>Download the data:</strong> <a href="/kitchen-appliance-statistics.csv" download>kitchen-appliance-statistics.csv</a> (all 25 statistics with sources).</p>
 <p><strong>Cite this page:</strong> <code>PickNest Reviews. &quot;Kitchen Appliance Statistics.&quot; https://picknest.xyz/kitchen-appliance-statistics (accessed 2026).</code></p>
 <p><strong>Embed a link:</strong></p>
 <pre><code>&lt;p&gt;&lt;a href=&quot;https://picknest.xyz/kitchen-appliance-statistics&quot;&gt;Kitchen Appliance Statistics — PickNest Reviews&lt;/a&gt;&lt;/p&gt;</code></pre>
