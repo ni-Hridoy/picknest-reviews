@@ -325,7 +325,7 @@ tbody tr:last-child td{border-bottom:none}
 .footer-grid{display:grid;gap:34px;grid-template-columns:1fr;margin-bottom:38px}
 @media(min-width:760px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}}
 .footer-brand p{font-size:.95rem;color:#9db4ac;max-width:32ch;margin-top:.8rem}
-.footer-col h4{color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.9rem}
+.footer-col h4,.footer-col h3{color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.9rem}
 .footer-col ul{list-style:none}
 .footer-col li{margin-bottom:.5rem}
 .site-footer a{color:var(--footer-ink)}
