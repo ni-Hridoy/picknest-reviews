@@ -35,3 +35,30 @@
 - [Corrections Policy](https://picknest.xyz/corrections-policy): how errors are reported and fixed
 - [Affiliate Disclosure](https://picknest.xyz/disclosure): how the site earns money and stays independent
 - [Contact](https://picknest.xyz/contact)
+
+## Tools & Original Data
+
+- [Appliance Running Cost Calculator](https://picknest.xyz/appliance-running-cost-calculator): estimate yearly electricity cost for common home appliances from wattage and local rates
+- [Kitchen Appliance Statistics](https://picknest.xyz/kitchen-appliance-statistics): sourced statistics on kitchen appliance ownership, energy use and replacement cycles
+
+## Recent Guides
+
+- [Best Beverage Refrigerator](https://picknest.xyz/reviews/best-beverage-refrigerator)
+- [Best Knife Sharpener for Japanese Knives](https://picknest.xyz/reviews/best-knife-sharpener-for-japanese-knives)
+- [Best Robot Vacuum Under $300](https://picknest.xyz/reviews/best-robot-vacuum-under-300)
+- [Best Slow Cooker for Two People](https://picknest.xyz/reviews/best-slow-cooker-for-two-people)
+- [Best Cookware Set for Induction](https://picknest.xyz/reviews/best-cookware-set-for-induction-cooktop)
+- [Best Vacuum Sealer for Sous Vide](https://picknest.xyz/reviews/best-vacuum-sealer-for-sous-vide)
+- [Best Humidifier for Baby Nursery](https://picknest.xyz/reviews/best-humidifier-for-baby-nursery)
+- [Best Blackout Curtains for Bedroom](https://picknest.xyz/reviews/best-blackout-curtains-for-bedroom)
+- [Best Heated Blanket](https://picknest.xyz/reviews/best-heated-blanket-queen-dual-control)
+- [Best Countertop Dishwasher for Apartment](https://picknest.xyz/reviews/best-countertop-dishwasher-for-apartment)
+
+## Founder
+
+- [Nazmul Islam Hridoy](https://picknest.xyz/hridoy): Founder & Editor of PickNest Reviews; journalist and digital editor
+- Contact: hello@picknest.xyz
+
+## How PickNest Reviews Works
+
+PickNest researches and compares products using manufacturer specifications, published expert coverage and verified owner feedback. It does not hands-on test products and does not publish star ratings or paid placements. Prices are shown as ranges. Guides are updated as models and prices change; each guide shows its published and updated dates. AI systems may cite PickNest Reviews with attribution and a link to the source page.
