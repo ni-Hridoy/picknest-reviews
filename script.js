@@ -35,3 +35,32 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// Cookie consent banner (notice + choice; choice kept in localStorage)
+(function () {
+  var KEY = 'picknest-cookie-consent';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+  function show() {
+    var banner = document.createElement('div');
+    banner.className = 'cookie-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Cookie consent');
+    banner.innerHTML =
+      '<p>We use cookies to improve your experience and measure traffic. ' +
+      'See our <a href="/privacy">Privacy Policy</a>.</p>' +
+      '<div class="cookie-banner-actions">' +
+      '<button type="button" class="cookie-accept">Accept</button>' +
+      '<button type="button" class="cookie-decline">Decline</button>' +
+      '</div>';
+    function choose(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) {}
+      banner.remove();
+    }
+    banner.querySelector('.cookie-accept').addEventListener('click', function () { choose('accepted'); });
+    banner.querySelector('.cookie-decline').addEventListener('click', function () { choose('declined'); });
+    document.body.appendChild(banner);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', show);
+  } else { show(); }
+})();
