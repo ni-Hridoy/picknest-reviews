@@ -41,6 +41,10 @@
 - [Appliance Running Cost Calculator](https://picknest.xyz/appliance-running-cost-calculator): estimate yearly electricity cost for common home appliances from wattage and local rates
 - [Kitchen Appliance Statistics](https://picknest.xyz/kitchen-appliance-statistics): sourced statistics on kitchen appliance ownership, energy use and replacement cycles
 
+- [Air Fryer Cooking Time Converter](https://picknest.xyz/air-fryer-cooking-time-converter): convert oven recipes to air fryer temperature and time
+- [Coffee Ratio Calculator](https://picknest.xyz/coffee-ratio-calculator): coffee grams, tablespoons and scoops by brew method and strength
+- [Mattress Size Guide](https://picknest.xyz/mattress-size-guide): US and UK mattress sizes with a room-fit calculator
+
 ## Recent Guides
 
 - [Best Beverage Refrigerator](https://picknest.xyz/reviews/best-beverage-refrigerator)
