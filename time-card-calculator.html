@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Time Card Calculator | PickNest</title>
+<title>Time Card Calculator — Hours, Overtime & Pay | PickNest</title>
 <meta name="description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Nazmul Islam Hridoy">
@@ -11,14 +11,14 @@
 <meta name="theme-color" content="#0c6b5d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PickNest Reviews">
-<meta property="og:title" content="Time Card Calculator | PickNest">
+<meta property="og:title" content="Time Card Calculator — Hours, Overtime & Pay | PickNest">
 <meta property="og:description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
 <meta property="og:url" content="https://picknest.xyz/time-card-calculator">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://picknest.xyz/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Time Card Calculator | PickNest">
+<meta name="twitter:title" content="Time Card Calculator — Hours, Overtime & Pay | PickNest">
 <meta name="twitter:description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -102,6 +102,10 @@ document.getElementById('tcWeek').addEventListener('click',function(){rows.inner
 for(var i=0;i<5;i++)addRow(days[i],'09:00','17:00',30);calc();})();
 </script>
 
+<!-- rank-push-2026-12-16 --><h2>How Time Card Hours Are Calculated</h2><p>For each day: <strong>hours worked = clock-out − clock-in − unpaid break</strong>. Add the days in the workweek. Example: 9:00 AM to 5:00 PM with a 30-minute unpaid lunch is 7.5 hours a day, so five days is 37.5 hours. A 9-to-6 day with an hour for lunch is 8 hours, and five of those make the standard 40-hour week. Overnight shifts (for example 10 PM to 6 AM) are handled automatically — if the end time is earlier than the start, the calculator treats it as the next day.</p>
+<h2>Overtime: The 40-Hour Rule</h2><p>Under the US Fair Labor Standards Act (FLSA), covered non-exempt employees must be paid at least <strong>1.5× their regular rate (time and a half) for hours over 40 in a single workweek</strong>. Overtime is counted week by week — a 45-hour week followed by a 35-hour week still contains 5 overtime hours; the weeks cannot be averaged. At $20 an hour, 44 hours pays 40 × $20 + 4 × $30 = $920 gross. Some states (California, Alaska, Colorado and others) also require daily overtime after 8 or 12 hours in a day, which this weekly calculator does not add — check your state labor office if that applies to you. This tool estimates gross pay only; taxes and deductions are not included, and it is not legal or payroll advice.</p>
+<h2>Minutes to Decimal Hours</h2><p>Payroll systems use decimal hours, not minutes: divide minutes by 60. So 7 hours 45 minutes is 7.75 hours — not 7.45. Quick reference: 15 minutes = 0.25, 30 minutes = 0.50, 45 minutes = 0.75. The calculator shows both formats for every day and for the week total.</p>
+<h2>Checking Your Paycheck</h2><p>Enter your actual clock-in and clock-out times for the week, your unpaid break length and your hourly rate, then compare the gross pay with your pay stub. Differences usually come from rounding (many employers round punches to the nearest 5, 6 or 15 minutes), paid vs unpaid breaks, or a workweek that starts on a different day than you assumed. Short breaks under about 20 minutes are generally paid time under federal rules, while a bona fide meal period of 30 minutes or more can be unpaid if you are fully relieved of duties.</p>
 <h2>Frequently Asked Questions</h2><h3>How do I calculate hours on a time card?</h3><p>For each day subtract the start time and unpaid breaks from the end time, then add the days together. This calculator does it automatically, including overnight shifts.</p>
 <h3>How do I convert minutes to decimal hours?</h3><p>Divide minutes by 60: 15 minutes is 0.25, 30 is 0.50, 45 is 0.75. The chart above lists every 5-minute step.</p>
 <h3>When does overtime start?</h3><p>Under US federal law (FLSA), non-exempt workers earn at least 1.5× their regular rate for hours over 40 in a workweek. Some states and employers use daily thresholds — adjust the overtime field to match yours.</p>
