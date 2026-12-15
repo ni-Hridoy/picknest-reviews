@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 Minute Timer | PickNest</title>
+<meta name="description" content="Free online 15 minute timer with 1, 2, 3, 5, 10, 20 and 30 minute presets, progress bar and sound. No sign-up — runs in your browser.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Nazmul Islam Hridoy">
+<link rel="canonical" href="https://picknest.xyz/15-minute-timer">
+<meta name="theme-color" content="#0c6b5d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PickNest Reviews">
+<meta property="og:title" content="15 Minute Timer | PickNest">
+<meta property="og:description" content="Free online 15 minute timer with 1, 2, 3, 5, 10, 20 and 30 minute presets, progress bar and sound. No sign-up — runs in your browser.">
+<meta property="og:url" content="https://picknest.xyz/15-minute-timer">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://picknest.xyz/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="15 Minute Timer | PickNest">
+<meta name="twitter:description" content="Free online 15 minute timer with 1, 2, 3, 5, 10, 20 and 30 minute presets, progress bar and sound. No sign-up — runs in your browser.">
+<meta name="twitter:image" content="https://picknest.xyz/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=5">
+<style>.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
+.calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
+@media(min-width:860px){.calc-wrap{padding:26px}}
+.calc-grid{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.calc-field{margin-bottom:16px}.calc-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px;color:var(--ink-soft)}
+.calc-field select,.calc-field input{width:100%;min-height:52px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:1rem;font-family:inherit;background:var(--surface);color:var(--ink)}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.calc-results .r{background:var(--brand-tint);border:1px solid #bfe3d8;border-radius:var(--radius-sm);padding:12px 8px;text-align:center}
+.calc-results .r strong{display:block;font-size:1.55rem;font-weight:800;color:var(--brand-strong);line-height:1.15}
+.calc-results .r span{font-size:.76rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tool-table{width:100%;border-collapse:collapse;margin:14px 0 24px;font-size:.95rem}
+.tool-table th,.tool-table td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+.tool-table th{background:var(--brand-tint)}
+.quick-answer{border-left:4px solid var(--brand);background:var(--brand-tint);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:16px 0 24px}
+
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.preset-btn,.tool-btn{min-height:46px;padding:10px 16px;border:1px solid var(--brand);border-radius:999px;background:var(--surface);color:var(--brand-strong);font-weight:700;cursor:pointer;font-family:inherit}.preset-btn.active,.tool-btn.primary{background:var(--brand);color:#fff}
+.timer-display{font-size:clamp(3.4rem,12vw,6.5rem);font-weight:800;text-align:center;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--brand-strong)}
+.timer-bar{height:12px;background:#e2ece8;border-radius:999px;overflow:hidden;margin:16px 0}.timer-bar i{display:block;height:100%;background:var(--brand);width:100%;transition:width .25s linear}
+.tc-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:8px}@media(max-width:640px){.tc-row{grid-template-columns:1fr 1fr}}
+.tc-row input{width:100%;min-height:46px;padding:9px;border:1px solid var(--line);border-radius:8px;font-family:inherit}
+.cursive-out{font-size:clamp(1.8rem,6vw,3rem);line-height:1.35;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fffdf7;word-break:break-word;min-height:90px}
+textarea.tool-input{width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:1.05rem;font-family:inherit}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "15 Minute Timer", "url": "https://picknest.xyz/15-minute-timer", "description": "Free online 15 minute timer with 1, 2, 3, 5, 10, 20 and 30 minute presets, progress bar and sound. No sign-up \u2014 runs in your browser.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "PickNest Reviews", "url": "https://picknest.xyz/"}, "publisher": {"@type": "Organization", "name": "PickNest Reviews", "url": "https://picknest.xyz/", "logo": {"@type": "ImageObject", "url": "https://picknest.xyz/logo.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://picknest.xyz/"}, {"@type": "ListItem", "position": 2, "name": "15 Minute Timer", "item": "https://picknest.xyz/15-minute-timer"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I set a 15 minute timer?", "acceptedAnswer": {"@type": "Answer", "text": "Press Start \u2014 the timer is preset to 15:00. Use the preset buttons for 1, 2, 3, 5, 10, 20 or 30 minutes, or enter custom minutes and press Set."}}, {"@type": "Question", "name": "Does the timer make a sound?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a three-tone chime plays at zero if the Sound box is ticked. Untick it for a silent timer."}}, {"@type": "Question", "name": "Can I pause and resume?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pause freezes the countdown; Start resumes from the same second. Reset returns to the full preset."}}, {"@type": "Question", "name": "Does it work if I switch tabs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 it counts from the clock, not from screen refreshes, so it stays accurate in a background tab. Keep the tab open for the chime."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "15 Minute Timer", "url": "https://picknest.xyz/15-minute-timer", "description": "Free online 15 minute timer with 1, 2, 3, 5, 10, 20 and 30 minute presets, progress bar and sound. No sign-up \u2014 runs in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Nazmul Islam Hridoy", "url": "https://picknest.xyz/hridoy"}, "publisher": {"@type": "Organization", "name": "PickNest Reviews", "url": "https://picknest.xyz/"}}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-inner"><a class="logo" href="/" aria-label="PickNest Reviews — home"><svg class="logo-mark" width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="pn-g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#0e7a68"/><stop offset="1" stop-color="#084c43"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#pn-g)"/><path d="M15.5 24.8 21.8 31 33 19" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 32.5c3.4 4.9 8.1 7.3 13.5 7.3s10.1-2.4 13.5-7.3" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round"/></svg><span><span class="logo-text">PickNest <span>Reviews</span></span><span class="logo-sub">Honest reviews · Smart buys</span></span></a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews">Reviews</a><a href="/#categories">Categories</a><a href="/templates">Templates</a><a href="/services">Services</a><a href="/for-agencies">For Agencies</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
+<main id="main-content" class="container article">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › 15 Minute Timer</nav>
+<h1>15 Minute Timer</h1><p class="lede">A simple online countdown: press Start for 15 minutes, or pick another preset. Sound and progress bar included, nothing to install.</p>
+<div class="quick-answer"><strong>Quick answer:</strong> press Start and the timer counts down from 15:00 with a progress bar and a chime at zero. Presets cover 1–30 minutes and you can set any custom length up to 8 hours.</div>
+
+<div class="calc-wrap" id="timer">
+<div class="timer-display" id="tDisplay" role="timer" aria-live="off">15:00</div>
+<div class="timer-bar"><i id="tBar"></i></div>
+<div class="preset-row" role="group" aria-label="Timer presets"><button class="preset-btn" data-min="1">1 min</button><button class="preset-btn" data-min="2">2 min</button><button class="preset-btn" data-min="3">3 min</button><button class="preset-btn" data-min="5">5 min</button><button class="preset-btn" data-min="10">10 min</button><button class="preset-btn active" data-min="15">15 min</button><button class="preset-btn" data-min="20">20 min</button><button class="preset-btn" data-min="30">30 min</button></div>
+<div class="preset-row">
+<button class="tool-btn primary" id="tStart">Start</button>
+<button class="tool-btn" id="tPause">Pause</button>
+<button class="tool-btn" id="tReset">Reset</button>
+<label style="align-self:center;font-weight:600"><input type="checkbox" id="tSound" checked> Sound when done</label>
+</div>
+<p class="small">Custom minutes: <input type="number" id="tCustom" min="1" max="480" value="15" style="width:90px;min-height:42px;padding:8px;border:1px solid var(--line);border-radius:8px"> <button class="tool-btn" id="tSetCustom">Set</button></p>
+</div>
+<h2>What a 15 Minute Timer Is Good For</h2>
+<p>Fifteen minutes is the classic kitchen and focus block: soft-to-hard eggs, rice resting, a pasta bake finishing, a Pomodoro-style study sprint, a workout circuit, or a tidy-up blitz. Pick a preset above — 1, 2, 3, 5, 10, 15, 20 or 30 minutes — press Start, and keep this tab open. The bar drains as time passes and a chime plays at zero (you can mute it).</p>
+<table class="tool-table"><thead><tr><th>Preset</th><th>Common uses</th></tr></thead><tbody>
+<tr><td>1–2 minutes</td><td>Tea steeping, microwave rests, plank holds</td></tr>
+<tr><td>3–5 minutes</td><td>Soft eggs, French press, stretching breaks</td></tr>
+<tr><td>10 minutes</td><td>Hard eggs, pasta, short study sprints</td></tr>
+<tr><td>15 minutes</td><td>Rice resting, focus blocks, oven finishing</td></tr>
+<tr><td>20–30 minutes</td><td>Bakes, naps, deep-focus sessions</td></tr></tbody></table>
+<p>Timing food? Pair this with our <a href="/air-fryer-cooking-time-converter">air fryer cooking time converter</a> and <a href="/coffee-ratio-calculator">coffee ratio calculator</a>.</p>
+<script>
+(function(){var total=900,left=900,int=null,endAt=null;
+var d=document.getElementById('tDisplay'),bar=document.getElementById('tBar');
+function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),ss=s%60;return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;}
+function draw(){d.textContent=fmt(left);bar.style.width=(total?left/total*100:0)+'%';document.title=fmt(left)+' — Timer | PickNest';}
+function beep(){if(!document.getElementById('tSound').checked)return;try{var C=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=C.createOscillator(),g=C.createGain();o.frequency.value=880;o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.25,C.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+t+.3);o.start(C.currentTime+t);o.stop(C.currentTime+t+.32);});}catch(e){}}
+function tick(){left=(endAt-Date.now())/1000;if(left<=0){left=0;clearInterval(int);int=null;draw();beep();d.textContent='00:00';return;}draw();}
+function setMin(m){total=left=m*60;clearInterval(int);int=null;document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.toggle('active',+b.dataset.min===m);});draw();}
+document.querySelectorAll('.preset-btn').forEach(function(b){b.addEventListener('click',function(){setMin(+b.dataset.min);});});
+document.getElementById('tSetCustom').addEventListener('click',function(){var v=Math.min(480,Math.max(1,+document.getElementById('tCustom').value||15));setMin(v);});
+document.getElementById('tStart').addEventListener('click',function(){if(int)return;if(left<=0)left=total;endAt=Date.now()+left*1000;int=setInterval(tick,200);tick();});
+document.getElementById('tPause').addEventListener('click',function(){if(int){left=(endAt-Date.now())/1000;clearInterval(int);int=null;draw();}});
+document.getElementById('tReset').addEventListener('click',function(){left=total;clearInterval(int);int=null;draw();});
+draw();})();
+</script>
+
+<h2>Frequently Asked Questions</h2><h3>How do I set a 15 minute timer?</h3><p>Press Start — the timer is preset to 15:00. Use the preset buttons for 1, 2, 3, 5, 10, 20 or 30 minutes, or enter custom minutes and press Set.</p>
+<h3>Does the timer make a sound?</h3><p>Yes, a three-tone chime plays at zero if the Sound box is ticked. Untick it for a silent timer.</p>
+<h3>Can I pause and resume?</h3><p>Yes. Pause freezes the countdown; Start resumes from the same second. Reset returns to the full preset.</p>
+<h3>Does it work if I switch tabs?</h3><p>Yes — it counts from the clock, not from screen refreshes, so it stays accurate in a background tab. Keep the tab open for the chime.</p>
+<p class="small">By <a href="/hridoy">Nazmul Islam Hridoy</a>, Founder &amp; Editor of PickNest Reviews. We research and compare — see <a href="/how-we-research">how we research</a>. Free tool, no sign-up; everything runs in your browser.</p>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a> · <a href="/15-minute-timer">15 Minute Timer</a> · <a href="/time-card-calculator">Time Card Calculator</a> · <a href="/cursive-generator">Cursive Generator</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
+<script src="/script.js?v=5" defer></script>
+</body>
+</html>

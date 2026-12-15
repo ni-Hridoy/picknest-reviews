@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Card Calculator | PickNest</title>
+<meta name="description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Nazmul Islam Hridoy">
+<link rel="canonical" href="https://picknest.xyz/time-card-calculator">
+<meta name="theme-color" content="#0c6b5d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PickNest Reviews">
+<meta property="og:title" content="Time Card Calculator | PickNest">
+<meta property="og:description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
+<meta property="og:url" content="https://picknest.xyz/time-card-calculator">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://picknest.xyz/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Time Card Calculator | PickNest">
+<meta name="twitter:description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
+<meta name="twitter:image" content="https://picknest.xyz/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=5">
+<style>.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
+.calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
+@media(min-width:860px){.calc-wrap{padding:26px}}
+.calc-grid{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:860px){.calc-grid{grid-template-columns:1fr 1fr}}
+.calc-field{margin-bottom:16px}.calc-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px;color:var(--ink-soft)}
+.calc-field select,.calc-field input{width:100%;min-height:52px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:1rem;font-family:inherit;background:var(--surface);color:var(--ink)}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.calc-results .r{background:var(--brand-tint);border:1px solid #bfe3d8;border-radius:var(--radius-sm);padding:12px 8px;text-align:center}
+.calc-results .r strong{display:block;font-size:1.55rem;font-weight:800;color:var(--brand-strong);line-height:1.15}
+.calc-results .r span{font-size:.76rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tool-table{width:100%;border-collapse:collapse;margin:14px 0 24px;font-size:.95rem}
+.tool-table th,.tool-table td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+.tool-table th{background:var(--brand-tint)}
+.quick-answer{border-left:4px solid var(--brand);background:var(--brand-tint);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:16px 0 24px}
+
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.preset-btn,.tool-btn{min-height:46px;padding:10px 16px;border:1px solid var(--brand);border-radius:999px;background:var(--surface);color:var(--brand-strong);font-weight:700;cursor:pointer;font-family:inherit}.preset-btn.active,.tool-btn.primary{background:var(--brand);color:#fff}
+.timer-display{font-size:clamp(3.4rem,12vw,6.5rem);font-weight:800;text-align:center;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--brand-strong)}
+.timer-bar{height:12px;background:#e2ece8;border-radius:999px;overflow:hidden;margin:16px 0}.timer-bar i{display:block;height:100%;background:var(--brand);width:100%;transition:width .25s linear}
+.tc-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:8px}@media(max-width:640px){.tc-row{grid-template-columns:1fr 1fr}}
+.tc-row input{width:100%;min-height:46px;padding:9px;border:1px solid var(--line);border-radius:8px;font-family:inherit}
+.cursive-out{font-size:clamp(1.8rem,6vw,3rem);line-height:1.35;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fffdf7;word-break:break-word;min-height:90px}
+textarea.tool-input{width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:1.05rem;font-family:inherit}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Time Card Calculator", "url": "https://picknest.xyz/time-card-calculator", "description": "Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "PickNest Reviews", "url": "https://picknest.xyz/"}, "publisher": {"@type": "Organization", "name": "PickNest Reviews", "url": "https://picknest.xyz/", "logo": {"@type": "ImageObject", "url": "https://picknest.xyz/logo.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://picknest.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Time Card Calculator", "item": "https://picknest.xyz/time-card-calculator"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate hours on a time card?", "acceptedAnswer": {"@type": "Answer", "text": "For each day subtract the start time and unpaid breaks from the end time, then add the days together. This calculator does it automatically, including overnight shifts."}}, {"@type": "Question", "name": "How do I convert minutes to decimal hours?", "acceptedAnswer": {"@type": "Answer", "text": "Divide minutes by 60: 15 minutes is 0.25, 30 is 0.50, 45 is 0.75. The chart above lists every 5-minute step."}}, {"@type": "Question", "name": "When does overtime start?", "acceptedAnswer": {"@type": "Answer", "text": "Under US federal law (FLSA), non-exempt workers earn at least 1.5\u00d7 their regular rate for hours over 40 in a workweek. Some states and employers use daily thresholds \u2014 adjust the overtime field to match yours."}}, {"@type": "Question", "name": "Are breaks deducted?", "acceptedAnswer": {"@type": "Answer", "text": "Unpaid meal breaks are deducted; short paid rest breaks usually are not. Enter only your unpaid break minutes."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Time Card Calculator", "url": "https://picknest.xyz/time-card-calculator", "description": "Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Nazmul Islam Hridoy", "url": "https://picknest.xyz/hridoy"}, "publisher": {"@type": "Organization", "name": "PickNest Reviews", "url": "https://picknest.xyz/"}}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="container header-inner"><a class="logo" href="/" aria-label="PickNest Reviews — home"><svg class="logo-mark" width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><defs><linearGradient id="pn-g" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#0e7a68"/><stop offset="1" stop-color="#084c43"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="url(#pn-g)"/><path d="M15.5 24.8 21.8 31 33 19" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 32.5c3.4 4.9 8.1 7.3 13.5 7.3s10.1-2.4 13.5-7.3" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round"/></svg><span><span class="logo-text">PickNest <span>Reviews</span></span><span class="logo-sub">Honest reviews · Smart buys</span></span></a><button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/reviews">Reviews</a><a href="/#categories">Categories</a><a href="/templates">Templates</a><a href="/services">Services</a><a href="/for-agencies">For Agencies</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
+<main id="main-content" class="container article">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › Time Card Calculator</nav>
+<h1>Time Card Calculator</h1><p class="lede">Add up your work week: enter start, end and unpaid break for each day to get total hours, overtime and gross pay.</p>
+<div class="quick-answer"><strong>Quick answer:</strong> five 9-to-5 days with a 30-minute unpaid lunch equals 37.5 hours. Enter your times below — overtime past 40 hours is paid at time and a half by default.</div>
+
+<div class="calc-wrap" id="calculator">
+<div id="tcRows"></div>
+<div class="preset-row"><button class="tool-btn" id="tcAdd">+ Add day</button><button class="tool-btn" id="tcWeek">Fill Mon–Fri 9–5</button></div>
+<div class="calc-grid"><div>
+<div class="calc-field"><label for="tcRate">Hourly rate ($, optional)</label><input type="number" id="tcRate" value="20" min="0" step="0.25"></div>
+<div class="calc-field"><label for="tcOT">Overtime after (hours/week)</label><input type="number" id="tcOT" value="40" min="0" step="1"></div>
+<div class="calc-field"><label for="tcMult">Overtime multiplier</label><select id="tcMult"><option value="1.5" selected>1.5× (time and a half)</option><option value="2">2× (double time)</option><option value="1">No overtime premium</option></select></div>
+</div><div><div class="calc-results">
+<div class="r"><strong id="tcTotal">0.00 h</strong><span>Total hours</span></div>
+<div class="r"><strong id="tcDec">0.00</strong><span>Decimal hours</span></div>
+<div class="r"><strong id="tcOTH">0.00 h</strong><span>Overtime hours</span></div>
+<div class="r"><strong id="tcPay">$0.00</strong><span>Gross pay</span></div>
+</div><p class="small">Enter start, end and unpaid break minutes per day. Overnight shifts (end before start) are handled automatically.</p></div></div>
+</div>
+<h2>How a Time Card Calculator Works</h2>
+<p>For each day: hours worked = end − start − unpaid break. Payroll usually wants decimal hours, so 7 hours 30 minutes becomes 7.50. Add the days for the weekly total; anything past your overtime threshold (40 hours a week is the US federal standard under the FLSA for non-exempt workers) is paid at the overtime multiplier, commonly time and a half.</p>
+<table class="tool-table"><thead><tr><th>Minutes</th><th>Decimal</th><th>Minutes</th><th>Decimal</th></tr></thead><tbody>
+<tr><td>5</td><td>0.08</td><td>35</td><td>0.58</td></tr><tr><td>10</td><td>0.17</td><td>40</td><td>0.67</td></tr>
+<tr><td>15</td><td>0.25</td><td>45</td><td>0.75</td></tr><tr><td>20</td><td>0.33</td><td>50</td><td>0.83</td></tr>
+<tr><td>25</td><td>0.42</td><td>55</td><td>0.92</td></tr><tr><td>30</td><td>0.50</td><td>60</td><td>1.00</td></tr></tbody></table>
+<p>Example: five 8-hour days with a 30-minute unpaid lunch is 37.5 hours. At $20/hour that is $750 gross. Six such days is 45 hours: 40 × $20 + 5 × $30 = $950 with time-and-a-half overtime.</p>
+<script>
+(function(){var rows=document.getElementById('tcRows'),days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function addRow(day,start,end,brk){var div=document.createElement('div');div.className='tc-row';
+div.innerHTML='<label>'+day+' start<input type="time" class="tc-start" value="'+start+'"></label><label>End<input type="time" class="tc-end" value="'+end+'"></label><label>Break (min)<input type="number" class="tc-break" value="'+brk+'" min="0" max="480"></label><button class="tool-btn tc-del" aria-label="Remove day">×</button>';
+rows.appendChild(div);div.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc);});
+div.querySelector('.tc-del').addEventListener('click',function(){div.remove();calc();});}
+function mins(t){if(!t)return null;var p=t.split(':');return +p[0]*60+ +p[1];}
+function calc(){var total=0;rows.querySelectorAll('.tc-row').forEach(function(r){var s=mins(r.querySelector('.tc-start').value),e=mins(r.querySelector('.tc-end').value),b=+r.querySelector('.tc-break').value||0;
+if(s===null||e===null)return;var d=e-s;if(d<0)d+=1440;d=Math.max(0,d-b);total+=d/60;});
+var rate=+document.getElementById('tcRate').value||0,thr=+document.getElementById('tcOT').value||40,mult=+document.getElementById('tcMult').value;
+var ot=Math.max(0,total-thr),reg=total-ot,pay=reg*rate+ot*rate*mult;
+document.getElementById('tcTotal').textContent=total.toFixed(2)+' h';
+document.getElementById('tcDec').textContent=total.toFixed(2);
+document.getElementById('tcOTH').textContent=ot.toFixed(2)+' h';
+document.getElementById('tcPay').textContent='$'+pay.toFixed(2);}
+document.getElementById('tcAdd').addEventListener('click',function(){addRow(days[rows.children.length%7],'09:00','17:00',30);calc();});
+document.getElementById('tcWeek').addEventListener('click',function(){rows.innerHTML='';for(var i=0;i<5;i++)addRow(days[i],'09:00','17:00',30);calc();});
+['tcRate','tcOT','tcMult'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+for(var i=0;i<5;i++)addRow(days[i],'09:00','17:00',30);calc();})();
+</script>
+
+<h2>Frequently Asked Questions</h2><h3>How do I calculate hours on a time card?</h3><p>For each day subtract the start time and unpaid breaks from the end time, then add the days together. This calculator does it automatically, including overnight shifts.</p>
+<h3>How do I convert minutes to decimal hours?</h3><p>Divide minutes by 60: 15 minutes is 0.25, 30 is 0.50, 45 is 0.75. The chart above lists every 5-minute step.</p>
+<h3>When does overtime start?</h3><p>Under US federal law (FLSA), non-exempt workers earn at least 1.5× their regular rate for hours over 40 in a workweek. Some states and employers use daily thresholds — adjust the overtime field to match yours.</p>
+<h3>Are breaks deducted?</h3><p>Unpaid meal breaks are deducted; short paid rest breaks usually are not. Enter only your unpaid break minutes.</p>
+<p class="small">By <a href="/hridoy">Nazmul Islam Hridoy</a>, Founder &amp; Editor of PickNest Reviews. We research and compare — see <a href="/how-we-research">how we research</a>. Free tool, no sign-up; everything runs in your browser.</p>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a> · <a href="/15-minute-timer">15 Minute Timer</a> · <a href="/time-card-calculator">Time Card Calculator</a> · <a href="/cursive-generator">Cursive Generator</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
+<script src="/script.js?v=5" defer></script>
+</body>
+</html>

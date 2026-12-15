@@ -44,6 +44,9 @@
 - [Air Fryer Cooking Time Converter](https://picknest.xyz/air-fryer-cooking-time-converter): convert oven recipes to air fryer temperature and time
 - [Coffee Ratio Calculator](https://picknest.xyz/coffee-ratio-calculator): coffee grams, tablespoons and scoops by brew method and strength
 - [Mattress Size Guide](https://picknest.xyz/mattress-size-guide): US and UK mattress sizes with a room-fit calculator
+- [15 Minute Timer](https://picknest.xyz/15-minute-timer): online countdown timer with 1-30 minute presets and sound
+- [Time Card Calculator](https://picknest.xyz/time-card-calculator): total hours, overtime and gross pay from daily times
+- [Cursive Generator](https://picknest.xyz/cursive-generator): copy-and-paste cursive text in four script styles
 
 ## Recent Guides
 
