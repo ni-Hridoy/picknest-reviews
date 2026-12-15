@@ -1,4 +1,4 @@
-// PickNest Reviews — lightweight JS: mobile nav, footer year, FAQ accordion
+
 (function () {
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.main-nav');
@@ -17,8 +17,6 @@
     });
   });
 })();
-
-// Affiliate click tracking (Vercel Analytics custom events)
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('a[href*="amazon."]').forEach(function (a) {
     a.addEventListener('click', function () {
@@ -35,8 +33,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
-
-// Cookie consent banner (notice + choice; choice kept in localStorage)
 (function () {
   var KEY = 'picknest-cookie-consent';
   try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
