@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="PickNest Free SEO Tools">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse"><stop stop-color="#084c43"/><stop offset="1" stop-color="#0e7a68"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1060" cy="70" r="260" fill="#ffffff" opacity="0.07"/>
+<circle cx="1120" cy="560" r="190" fill="#5eead4" opacity="0.12"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="84" y="72" width="92" height="92" rx="24" fill="#2dd4bf"/>
+<path d="M108 118l18 18 34-38" fill="none" stroke="#084c43" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M102 140c9 13 22 20 36 20s27-7 36-20" fill="none" stroke="#084c43" stroke-width="7" stroke-linecap="round"/>
+<text x="204" y="122" font-size="54" font-weight="800" fill="#ffffff">PickNest <tspan fill="#5eead4">Reviews</tspan></text>
+<text x="207" y="158" font-size="25" font-weight="700" letter-spacing="3" fill="#ccfbf1">PICKNEST.XYZ/SEO-TOOLS</text>
+<text x="84" y="292" font-size="82" font-weight="800" fill="#ffffff">Free SEO Tools</text>
+<text x="84" y="366" font-size="38" fill="#e0fdf7">Meta checker · Keyword ideas · Readability</text>
+<text x="84" y="420" font-size="38" fill="#e0fdf7">Heading checker · Slug &amp; UTM builders</text>
+<g font-size="25" font-weight="700" fill="#ffffff">
+<rect x="84" y="486" width="210" height="54" rx="27" fill="none" stroke="#5eead4" stroke-width="2"/><text x="118" y="522">No sign-up</text>
+<rect x="318" y="486" width="270" height="54" rx="27" fill="none" stroke="#5eead4" stroke-width="2"/><text x="352" y="522">Runs in browser</text>
+<rect x="612" y="486" width="190" height="54" rx="27" fill="none" stroke="#fbbf24" stroke-width="2"/><text x="660" y="522">100% free</text>
+</g>
+</g></svg>
