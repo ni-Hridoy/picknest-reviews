@@ -60,3 +60,8 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('DOMContentLoaded', show);
   } else { show(); }
 })();
+
+/* Image fallback: never show a broken-image alt box */
+(function(){function fix(img){if(img.dataset.pnFallback)return;img.dataset.pnFallback='1';img.src='/og-image.svg';}
+document.querySelectorAll('img').forEach(function(img){if(img.complete&&img.naturalWidth===0&&img.src)fix(img);img.addEventListener('error',function(){fix(img);});});
+document.addEventListener('error',function(e){if(e.target&&e.target.tagName==='IMG')fix(e.target);},true);})();
