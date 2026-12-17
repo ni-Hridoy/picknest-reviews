@@ -111,6 +111,31 @@ for(var i=0;i<5;i++)addRow(days[i],'09:00','17:00',30);calc();})();
 <h3>When does overtime start?</h3><p>Under US federal law (FLSA), non-exempt workers earn at least 1.5× their regular rate for hours over 40 in a workweek. Some states and employers use daily thresholds — adjust the overtime field to match yours.</p>
 <h3>Are breaks deducted?</h3><p>Unpaid meal breaks are deducted; short paid rest breaks usually are not. Enter only your unpaid break minutes.</p>
 <p class="small">By <a href="/hridoy">Nazmul Islam Hridoy</a>, Founder &amp; Editor of PickNest Reviews. We research and compare — see <a href="/how-we-research">how we research</a>. Free tool, no sign-up; everything runs in your browser.</p>
+
+<!-- pn-affiliate-suggest -->
+<section class="pn-suggest" aria-label="Product suggestion based on your result" style="margin:28px 0;padding:20px;border:1px solid #bfe3d8;border-radius:14px;background:var(--brand-tint,#eef7f3)">
+<p style="font-size:.85rem;margin:0 0 8px"><strong>Affiliate disclosure:</strong> As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. The suggestion below updates from your result above; we research and compare, we do not claim hands-on testing.</p>
+<h2 style="margin:6px 0">Suggested for your result</h2>
+<p id="pnSuggestWhy" style="margin:6px 0"></p>
+<p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
+</section>
+<script>
+(function(){
+ var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
+ function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
+ function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
+ function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
+ function update(){ 
+ var h=num('tcTotal'),ot=num('tcOTH');
+ if(ot>0) set('weekly planner notebook overtime tracker','Compare weekly planner notebooks','Your result includes '+ot+' overtime hours — tracking them weekly helps you verify your pay stub.');
+ else if(h>=35) set('employee time clock punch','Compare small-business time clocks','At '+h+' hours, an automatic time clock reduces manual time-card errors.');
+ else set('timesheet log book','Compare timesheet log books','At '+h+' hours, a simple log book keeps your shifts and breaks in one place.');
+ }
+ document.addEventListener('input',update);document.addEventListener('change',update);
+ update();setInterval(update,1000);
+})();
+</script>
+<!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a> · <a href="/15-minute-timer">15 Minute Timer</a> · <a href="/time-card-calculator">Time Card Calculator</a> · <a href="/cursive-generator">Cursive Generator</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
 <script src="/script.js?v=5" defer></script>

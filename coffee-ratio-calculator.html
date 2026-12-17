@@ -112,6 +112,33 @@ document.getElementById('cfYield').textContent=Math.max(0,Math.round(water-coffe
 <h3>How much coffee for a 12 oz mug?</h3><p>About 22 grams at a balanced 1:16 ratio — roughly 4.5 level tablespoons. Use 20 grams for mild or 24 grams for strong.</p>
 <h3>Does roast change the ratio?</h3><p>No — the grams stay the same. Darker roasts are less dense, so the same weight fills more spoons, which is why weighing beats scooping.</p>
 <p class="small">By <a href="/hridoy">Nazmul Islam Hridoy</a>, Founder &amp; Editor of PickNest Reviews. We research and compare — see <a href="/how-we-research">how we research</a>. Free tool, no sign-up; calculations run in your browser.</p>
+
+<!-- pn-affiliate-suggest -->
+<section class="pn-suggest" aria-label="Product suggestion based on your result" style="margin:28px 0;padding:20px;border:1px solid #bfe3d8;border-radius:14px;background:var(--brand-tint,#eef7f3)">
+<p style="font-size:.85rem;margin:0 0 8px"><strong>Affiliate disclosure:</strong> As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. The suggestion below updates from your result above; we research and compare, we do not claim hands-on testing.</p>
+<h2 style="margin:6px 0">Suggested for your result</h2>
+<p id="pnSuggestWhy" style="margin:6px 0"></p>
+<p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
+</section>
+<script>
+(function(){
+ var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
+ function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
+ function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
+ function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
+ function update(){ 
+ var sel=document.getElementById('cfMethod'),method=sel?sel.options[sel.selectedIndex].text:'',g=num('cfCoffee');
+ if(/French press/i.test(method)) set('french press coffee maker','Compare French press coffee makers','You selected French press ('+g+' g coffee) — press size and filter quality affect the result most.');
+ else if(/Cold brew/i.test(method)) set('cold brew coffee maker','Compare cold brew coffee makers','You selected cold brew concentrate ('+g+' g coffee) — a dedicated cold-brew maker simplifies filtering.');
+ else if(/Moka/i.test(method)) set('moka pot espresso maker','Compare moka pots','You selected moka pot ('+g+' g coffee) — match the pot size to your usual serving.');
+ else if(g>=40) set('burr coffee grinder large hopper','Compare burr grinders for larger batches','Your recipe needs '+g+' g of coffee — a burr grinder gives a more consistent grind at that volume.');
+ else set('coffee scale with timer grams','Compare coffee scales with timers','Your recipe needs '+g+' g of coffee — weighing grams is more repeatable than scoops.');
+ }
+ document.addEventListener('input',update);document.addEventListener('change',update);
+ update();setInterval(update,1000);
+})();
+</script>
+<!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
 <script src="/script.js?v=5" defer></script>
