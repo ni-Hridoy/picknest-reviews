@@ -151,3 +151,5 @@ PickNest researches and compares products using manufacturer specifications, pub
 - [Best Weighted Blanket for Adults (2026)](https://picknest.xyz/reviews/best-weighted-blanket-for-adults)
 - [How We Research](https://picknest.xyz/how-we-research): research method, no paid placements, no fake testing.
 - [Best Under Cabinet Range Hood (2026)](https://picknest.xyz/reviews/best-under-cabinet-range-hood): Broan, Hauslane, Cosmo and GE compared on HVI-certified CFM and duct fit.
+- [Best Espresso Machine (2026)](https://picknest.xyz/reviews/best-espresso-machine): Breville, Gaggia, Rancilio and Lelit compared on boiler, grinder and first-year cost.
+- [Best Induction Range (2026)](https://picknest.xyz/reviews/best-induction-range): Frigidaire, GE Profile, Samsung and LG compared on boost watts, oven size and fit.
