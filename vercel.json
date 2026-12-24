@@ -85,6 +85,166 @@
       "source": "/age-calculator",
       "destination": "/seo-tools",
       "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-for-dust",
+      "destination": "/reviews/best-air-purifier-for-allergies#dust",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-for-dust.html",
+      "destination": "/reviews/best-air-purifier-for-allergies#dust",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-for-smoke",
+      "destination": "/reviews/best-air-purifier-for-allergies#smoke",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-for-smoke.html",
+      "destination": "/reviews/best-air-purifier-for-allergies#smoke",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-for-small-rooms",
+      "destination": "/reviews/best-air-purifier-for-bedroom#small-rooms",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-for-small-rooms.html",
+      "destination": "/reviews/best-air-purifier-for-bedroom#small-rooms",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-gifts",
+      "destination": "/reviews/best-air-purifier-for-bedroom#as-a-gift",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-air-purifier-gifts.html",
+      "destination": "/reviews/best-air-purifier-for-bedroom#as-a-gift",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-for-stomach-sleepers",
+      "destination": "/reviews/best-mattress-for-back-sleepers#stomach-sleepers",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-for-stomach-sleepers.html",
+      "destination": "/reviews/best-mattress-for-back-sleepers#stomach-sleepers",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-topper-for-back-pain",
+      "destination": "/reviews/best-mattress-for-back-pain#topper",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-topper-for-back-pain.html",
+      "destination": "/reviews/best-mattress-for-back-pain#topper",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-for-couples",
+      "destination": "/reviews/best-mattress-for-side-sleepers#couples",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-for-couples.html",
+      "destination": "/reviews/best-mattress-for-side-sleepers#couples",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-for-hot-sleepers",
+      "destination": "/reviews/best-mattress-for-side-sleepers#hot-sleepers",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-for-hot-sleepers.html",
+      "destination": "/reviews/best-mattress-for-side-sleepers#hot-sleepers",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-gifts",
+      "destination": "/reviews/best-mattress-in-a-box-under-1000#as-a-gift",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-mattress-gifts.html",
+      "destination": "/reviews/best-mattress-in-a-box-under-1000#as-a-gift",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-home-gym-gifts",
+      "destination": "/categories/home-fitness#home-gym-gifts",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-home-gym-gifts.html",
+      "destination": "/categories/home-fitness#home-gym-gifts",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-walking-pad-gifts",
+      "destination": "/reviews/best-walking-pad-under-500#as-a-gift",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-walking-pad-gifts.html",
+      "destination": "/reviews/best-walking-pad-under-500#as-a-gift",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-luxury-sleep-gifts",
+      "destination": "/categories/sleep-mattresses#luxury-sleep-gifts",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-luxury-sleep-gifts.html",
+      "destination": "/categories/sleep-mattresses#luxury-sleep-gifts",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-espresso-machine-under-500",
+      "destination": "/reviews/best-espresso-machine-under-300#stretch-budget",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-espresso-machine-under-500.html",
+      "destination": "/reviews/best-espresso-machine-under-300#stretch-budget",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-robot-vacuum-for-carpet",
+      "destination": "/reviews/best-robot-vacuum-for-pet-hair#carpet",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-robot-vacuum-for-carpet.html",
+      "destination": "/reviews/best-robot-vacuum-for-pet-hair#carpet",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-robot-vacuum-for-hardwood-floors",
+      "destination": "/reviews/best-robot-vacuum-for-pet-hair#hardwood",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-robot-vacuum-for-hardwood-floors.html",
+      "destination": "/reviews/best-robot-vacuum-for-pet-hair#hardwood",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-robot-vacuum-gifts",
+      "destination": "/reviews/best-robot-vacuum-for-pet-hair#as-a-gift",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-robot-vacuum-gifts.html",
+      "destination": "/reviews/best-robot-vacuum-for-pet-hair#as-a-gift",
+      "permanent": true
     }
   ]
 }
