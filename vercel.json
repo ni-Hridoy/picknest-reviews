@@ -60,6 +60,31 @@
       "source": "/reviews/best-wireless-earbuds-under-50.html",
       "destination": "/reviews",
       "permanent": true
+    },
+    {
+      "source": "/reviews/best-stand-mixer",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-stand-mixer.html",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-massage-gun",
+      "destination": "/reviews/best-massage-gun-gifts",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-massage-gun.html",
+      "destination": "/reviews/best-massage-gun-gifts",
+      "permanent": true
+    },
+    {
+      "source": "/age-calculator",
+      "destination": "/seo-tools",
+      "permanent": true
     }
   ]
 }
