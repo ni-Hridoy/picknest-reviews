@@ -245,6 +245,166 @@
       "source": "/reviews/best-robot-vacuum-gifts.html",
       "destination": "/reviews/best-robot-vacuum-for-pet-hair#as-a-gift",
       "permanent": true
+    },
+    {
+      "source": "/reviews/best-stand-mixer-for-small-kitchen",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-stand-mixer-for-small-kitchen.html",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-treadmill-for-home",
+      "destination": "/reviews/best-treadmill-for-home-under-1000",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-treadmill-for-home.html",
+      "destination": "/reviews/best-treadmill-for-home-under-1000",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-water-filter-pitcher",
+      "destination": "/categories/kitchen-appliances",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-water-filter-pitcher.html",
+      "destination": "/categories/kitchen-appliances",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-water-flosser",
+      "destination": "/categories/home-comfort",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-water-flosser.html",
+      "destination": "/categories/home-comfort",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-window-ac-unit",
+      "destination": "/categories/home-comfort",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/best-window-ac-unit.html",
+      "destination": "/categories/home-comfort",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-artisan-vs-cuisinart-precision-master",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-artisan-vs-cuisinart-precision-master.html",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-artisan-vs-kitchenaid-classic-plus",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-artisan-vs-kitchenaid-classic-plus.html",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-classic-plus-vs-kitchenaid-artisan",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-classic-plus-vs-kitchenaid-artisan.html",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-classic-plus-vs-kitchenaid-classic",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-classic-plus-vs-kitchenaid-classic.html",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-vs-cuisinart-stand-mixer",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/kitchenaid-vs-cuisinart-stand-mixer.html",
+      "destination": "/reviews/best-stand-mixer-for-bread",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/ninja-air-fryer-vs-cosori-air-fryer",
+      "destination": "/reviews/best-xl-air-fryer-for-family",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/ninja-air-fryer-vs-cosori-air-fryer.html",
+      "destination": "/reviews/best-xl-air-fryer-for-family",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/ninja-vs-cosori-air-fryer",
+      "destination": "/reviews/best-xl-air-fryer-for-family",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/ninja-vs-cosori-air-fryer.html",
+      "destination": "/reviews/best-xl-air-fryer-for-family",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/ninja-vs-instant-pot-air-fryer",
+      "destination": "/reviews/best-xl-air-fryer-for-family",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/ninja-vs-instant-pot-air-fryer.html",
+      "destination": "/reviews/best-xl-air-fryer-for-family",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/vitamix-vs-ninja-blender",
+      "destination": "/reviews/best-blender-for-smoothies",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/vitamix-vs-ninja-blender.html",
+      "destination": "/reviews/best-blender-for-smoothies",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/vitamix-vs-nutribullet",
+      "destination": "/reviews/best-blender-for-smoothies",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/vitamix-vs-nutribullet.html",
+      "destination": "/reviews/best-blender-for-smoothies",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/whole-house-water-filter-vs-under-sink",
+      "destination": "/categories/kitchen-appliances",
+      "permanent": true
+    },
+    {
+      "source": "/reviews/whole-house-water-filter-vs-under-sink.html",
+      "destination": "/categories/kitchen-appliances",
+      "permanent": true
     }
   ]
 }
