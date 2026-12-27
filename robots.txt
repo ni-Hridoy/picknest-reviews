@@ -68,4 +68,5 @@ Allow: /
 User-agent: Timpibot
 Allow: /
 
-Sitemap: https://picknest.xyz/sitemap.xml
+Sitemap: https://picknest.xyz/sitemap-index.xml
+Sitemap: https://picknest.xyz/sitemap-main.xml
