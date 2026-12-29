@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Libre Franklin, Arial, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#0c6b5d"/><stop offset="1" stop-color="#084c43"/></linearGradient></defs>
+<rect width="1600" height="900" fill="#f7f4ec"/><rect width="1600" height="215" fill="url(#g)"/>
+<text x="70" y="108" font-size="68" font-weight="800" fill="#ffffff">Small Kitchen Organization</text>
+<text x="72" y="168" font-size="33" fill="#bee3d8">Measure first · renter-safe · no drilling</text>
+<rect x="50" y="255" width="355" height="545" rx="18" fill="#ffffff" stroke="#dcd8cc" stroke-width="2"/>
+<path d="M50 273 a18 18 0 0 1 18-18 h319 a18 18 0 0 1 18 18 v72 h-355 z" fill="#0c6b5d"/>
+<text x="74" y="300" font-size="27" font-weight="800" fill="#ffffff">COUNTER BUDGET</text>
+<text x="74" y="335" font-size="30" font-weight="800" fill="#ffebd2">Count sq in first</text>
+<rect x="74" y="378" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="104" y="395" font-size="21" fill="#16211f">Measure width × depth</text>
+<rect x="74" y="429" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="104" y="446" font-size="21" fill="#16211f">Keep 1 prep zone clear</text>
+<rect x="74" y="480" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="104" y="497" font-size="21" fill="#16211f">Appliances pay rent</text>
+<text x="104" y="524" font-size="21" fill="#16211f">in square inches</text>
+<rect x="74" y="558" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="104" y="575" font-size="21" fill="#16211f">Daily-use only stays out</text>
+<rect x="438" y="255" width="355" height="545" rx="18" fill="#ffffff" stroke="#dcd8cc" stroke-width="2"/>
+<path d="M438 273 a18 18 0 0 1 18-18 h319 a18 18 0 0 1 18 18 v72 h-355 z" fill="#0c6b5d"/>
+<text x="462" y="300" font-size="27" font-weight="800" fill="#ffffff">5 DEAD SPACES</text>
+<text x="462" y="335" font-size="30" font-weight="800" fill="#ffebd2">Free storage</text>
+<rect x="462" y="378" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="492" y="395" font-size="21" fill="#16211f">Above the cabinets</text>
+<rect x="462" y="429" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="492" y="446" font-size="21" fill="#16211f">Inside door backs</text>
+<rect x="462" y="480" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="492" y="497" font-size="21" fill="#16211f">Under the sink</text>
+<rect x="462" y="531" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="492" y="548" font-size="21" fill="#16211f">Fridge side + corner</text>
+<rect x="826" y="255" width="355" height="545" rx="18" fill="#ffffff" stroke="#dcd8cc" stroke-width="2"/>
+<path d="M826 273 a18 18 0 0 1 18-18 h319 a18 18 0 0 1 18 18 v72 h-355 z" fill="#0c6b5d"/>
+<text x="850" y="300" font-size="27" font-weight="800" fill="#ffffff">UNDER $35</text>
+<text x="850" y="335" font-size="30" font-weight="800" fill="#ffebd2">Renter-safe fixes</text>
+<rect x="850" y="378" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="880" y="395" font-size="21" fill="#16211f">Shelf risers</text>
+<rect x="850" y="429" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="880" y="446" font-size="21" fill="#16211f">Tension rod</text>
+<rect x="850" y="480" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="880" y="497" font-size="21" fill="#16211f">Turntable</text>
+<rect x="850" y="531" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="880" y="548" font-size="21" fill="#16211f">Removable hooks</text>
+<rect x="1214" y="255" width="355" height="545" rx="18" fill="#ffffff" stroke="#dcd8cc" stroke-width="2"/>
+<path d="M1214 273 a18 18 0 0 1 18-18 h319 a18 18 0 0 1 18 18 v72 h-355 z" fill="#0c6b5d"/>
+<text x="1238" y="300" font-size="27" font-weight="800" fill="#ffffff">1 WEEKEND</text>
+<text x="1238" y="335" font-size="30" font-weight="800" fill="#ffebd2">Reset plan</text>
+<rect x="1238" y="378" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="1268" y="395" font-size="21" fill="#16211f">Saturday: measure + sort</text>
+<rect x="1238" y="429" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="1268" y="446" font-size="21" fill="#16211f">Sunday: install fixes</text>
+<rect x="1238" y="480" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="1268" y="497" font-size="21" fill="#16211f">Adhesive last, tile only</text>
+<rect x="1238" y="531" width="16" height="16" fill="none" stroke="#0c6b5d" stroke-width="2"/>
+<text x="1268" y="548" font-size="21" fill="#16211f">Print the checklist</text>
+<text x="70" y="862" font-size="24" font-weight="700" fill="#5b6b66">PickNest Reviews · picknest.xyz</text></svg>
