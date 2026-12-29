@@ -112,3 +112,8 @@ html{scroll-padding-top:96px;scroll-padding-bottom:96px}
 .article p a,.article li a{text-decoration:underline;text-underline-offset:3px}
 .footer-col a{display:inline-block;padding:6px 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* pn-wave4-sticky: W12-021 sticky table header + first column */
+.table-wrap tbody td:first-child,.table-wrap tbody th:first-child{position:sticky;left:0;background:var(--surface,#fff);z-index:1}
+.table-wrap thead th:first-child{position:sticky;left:0;z-index:3}
+@media (max-width:760px){.table-wrap{max-height:75vh;overflow:auto}.table-wrap thead th{position:sticky;top:0;z-index:2}}
