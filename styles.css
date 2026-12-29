@@ -104,3 +104,11 @@ body{background:var(--pn-paper);color:var(--pn-ink)}
 .hero{border-radius:0}
 @media(max-width:640px){.pn-hero{padding-top:36px}.pn-section{padding:46px 0}.main-nav a{padding:12px 8px}.logo-text{font-size:1.32rem}}
 .pn-card-row .pn-card-img{height:122px}.pn-card-row .pn-card-img img{height:122px;width:118px;object-fit:cover}
+/* wave3 2026-12-30: contrast/a11y/target fixes (W3-081, W3-085, W3-099, W12-051) */
+.pn-meta{color:#55635e}
+html{scroll-padding-top:96px;scroll-padding-bottom:96px}
+.main-nav a{display:inline-flex;align-items:center;min-height:44px}
+.nav-toggle{min-width:48px;min-height:48px}
+.article p a,.article li a{text-decoration:underline;text-underline-offset:3px}
+.footer-col a{display:inline-block;padding:6px 0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
