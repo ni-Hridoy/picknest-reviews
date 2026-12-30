@@ -134,3 +134,17 @@ details.faq-item[open] .faq-a{display:block}
 .pn-start-here h2{margin-top:0}
 .pn-start-here ul{margin:0 0 0 1.3rem}
 .pn-start-here li{margin-bottom:.4rem}
+
+/* wave8 lane-b: a11y contrast/target/nav (W3-081, W3-084 aria, W3-085, W3-097, W3-099, W12-042/044/045) */
+:focus-visible{outline-color:var(--brand-strong)}
+.hero .eyebrow{color:#ccfbf1}
+.footer-col a{display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
+.footer-bottom a{display:inline-flex;align-items:center;min-height:44px}
+.breadcrumb a{display:inline-flex;align-items:center;min-height:44px;padding:2px 4px}
+.main-nav a[aria-current="page"]{color:var(--brand-strong);background:var(--brand-tint);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.pn-404-links ul{margin:0 0 1.1rem 1.3rem}
+.pn-404-links li{margin-bottom:.4rem}
+.pn-404-links a{display:inline-flex;align-items:center;min-height:44px}
+input[type="checkbox"]{width:20px;height:20px;accent-color:var(--brand)}
+label:has(>input[type="checkbox"]){display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+@media (max-width:991px){.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}}
