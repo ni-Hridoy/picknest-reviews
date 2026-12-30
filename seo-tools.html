@@ -8,17 +8,17 @@
 <link rel="canonical" href="https://picknest.xyz/seo-tools">
 <meta name="theme-color" content="#0c6b5d">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PickNest Reviews">
-<meta property="og:title" content="Free SEO Tools: Meta, Keyword &amp; Readability Checker | PickNest">
+<meta property="og:title" content="Free SEO Tools: Meta &amp; Keyword Checker | PickNest">
 <meta property="og:description" content="Free in-browser SEO tools: meta checker with SERP preview, keyword ideas, readability, heading checker, slug and UTM builders. No sign-up.">
 <meta property="og:url" content="https://picknest.xyz/seo-tools"><meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://picknest.xyz/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:alt" content="PickNest Free SEO Tools — picknest.xyz/seo-tools">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free SEO Tools: Meta, Keyword &amp; Readability Checker | PickNest">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free SEO Tools: Meta &amp; Keyword Checker | PickNest">
 <meta name="twitter:description" content="Meta checker, keyword ideas, readability, heading checker, slug and UTM builders — free, in your browser.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=6">
+<link rel="stylesheet" href="/styles.css?v=7">
 <style>
 .container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}
 .logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
@@ -65,64 +65,64 @@
 
 <h2 id="meta-checker">1. Meta Title &amp; Description Checker</h2>
 <p>Type your title and description to see character counts and a Google-style preview. Google truncates titles at roughly 580 pixels (about 50–60 characters) and descriptions at about 920 pixels (140–160 characters), and it may rewrite either one — so write for the click, not just the count.</p>
-<div class="tool">
-<label for="mt">Meta title</label><input type="text" id="mt" value="Best Stand Mixer for Bread 2026: KitchenAid vs Bosch">
-<label for="md">Meta description</label><textarea id="md" style="min-height:80px">We compared the KitchenAid 7-quart and Bosch Universal Plus for bread dough: capacity, torque, kneading time and price. See which stand mixer handles stiff dough best.</textarea>
-<label for="mu">Page URL</label><input type="url" id="mu" value="https://picknest.xyz/reviews/best-stand-mixer-for-bread">
-<div class="results" aria-live="polite">
+<form class="tool" data-tool-form novalidate><p class="tool-error" id="seo-tools-error" role="alert" hidden></p>
+<label for="mt">Meta title</label><input type="text" id="mt" value="Best Stand Mixer for Bread 2026: KitchenAid vs Bosch" aria-describedby="seo-tools-error">
+<label for="md">Meta description</label><textarea id="md" style="min-height:80px" aria-describedby="seo-tools-error">We compared the KitchenAid 7-quart and Bosch Universal Plus for bread dough: capacity, torque, kneading time and price. See which stand mixer handles stiff dough best.</textarea>
+<label for="mu">Page URL</label><input type="url" id="mu" value="https://picknest.xyz/reviews/best-stand-mixer-for-bread" aria-describedby="mu-hint seo-tools-error"><span class="tool-hint" id="mu-hint">Enter a full URL, starting with https://</span>
+<output class="results" aria-live="polite">
 <div class="r"><strong id="mtc">0</strong><span>Title characters</span></div>
 <div class="r"><strong id="mdc">0</strong><span>Description characters</span></div>
 <div class="r"><strong id="mtp">0px</strong><span>Title width (approx.)</span></div>
 <div class="r"><strong id="mdp">0px</strong><span>Description width (approx.)</span></div>
-</div>
+</output>
 <p id="mverdict" class="note"></p>
 <div class="serp"><div class="u" id="su"></div><div class="t" id="st"></div><div class="d" id="sd"></div></div>
 <p class="note">Preview is an approximation of a desktop result. Mobile snippets differ, and Google frequently replaces descriptions with text from the page.</p>
-</div>
+</form><noscript><p class="tool-noscript">JavaScript is off, so these tools cannot run. The guidance still holds by hand: aim for a meta title of about 50–60 characters and a description of about 140–160 characters, and count words, sentences and keyword mentions in any text editor.</p></noscript>
 
 <h2 id="keyword-ideas">2. Keyword Idea Generator</h2>
 <p>Enter a seed keyword to generate long-tail, question, comparison and buying-intent variations for content planning. This builds ideas from language patterns — it does <strong>not</strong> show search volume or difficulty, because that data lives in keyword databases (Semrush Keyword Magic, Ahrefs Keywords Explorer, Google Keyword Planner). Use this list to plan topics, then check volume in one of those tools before writing.</p>
-<div class="tool">
-<label for="seed">Seed keyword</label><input type="text" id="seed" value="air fryer">
+<form class="tool" data-tool-form novalidate><p class="tool-error" id="seo-tools-error-2" role="alert" hidden></p>
+<label for="seed">Seed keyword</label><input type="text" id="seed" value="air fryer" aria-describedby="seo-tools-error-2">
 <div class="btnrow"><button class="btn btn-small" id="genkw" type="button">Generate ideas</button><button class="btn btn-small" id="copykw" type="button">Copy list</button></div>
-<div class="out" id="kwout" aria-live="polite">Press “Generate ideas”.</div>
-</div>
+<output class="out" id="kwout" aria-live="polite">Press “Generate ideas”.</output>
+</form>
 
 <h2 id="readability">3. Word Count &amp; Readability Checker</h2>
 <p>Paste an article draft to get word count, reading time, Flesch Reading Ease and keyword density. Readability is not a direct Google ranking factor, but clear writing keeps readers on the page — and that is the point. Aim for Flesch 60+ for general audiences; technical topics naturally score lower.</p>
-<div class="tool">
-<label for="txt">Your text</label><textarea id="txt" placeholder="Paste your draft here…"></textarea>
-<label for="kw">Target keyword (optional, for density)</label><input type="text" id="kw" placeholder="e.g. stand mixer">
-<div class="results" aria-live="polite">
+<form class="tool" data-tool-form novalidate><p class="tool-error" id="seo-tools-error-3" role="alert" hidden></p>
+<label for="txt">Your text</label><textarea id="txt" placeholder="Paste your draft here…" aria-describedby="seo-tools-error-3"></textarea>
+<label for="kw">Target keyword (optional, for density)</label><input type="text" id="kw" placeholder="e.g. stand mixer" aria-describedby="seo-tools-error-3">
+<output class="results" aria-live="polite">
 <div class="r"><strong id="wc">0</strong><span>Words</span></div>
 <div class="r"><strong id="sc">0</strong><span>Sentences</span></div>
 <div class="r"><strong id="rt">0 min</strong><span>Reading time</span></div>
 <div class="r"><strong id="flesch">–</strong><span>Flesch Reading Ease</span></div>
 <div class="r"><strong id="density">–</strong><span>Keyword density</span></div>
 <div class="r"><strong id="avg">–</strong><span>Words / sentence</span></div>
-</div>
+</output>
 <p id="rverdict" class="note"></p>
-</div>
+</form>
 
 <h2 id="heading-checker">4. Heading &amp; HTML Checker</h2>
 <p>Paste a page's HTML source (right-click → View Page Source in your browser) to audit its structure: title, meta description, canonical, heading outline, images missing alt text, and internal vs external links. Everything is parsed locally — your HTML never leaves this tab.</p>
-<div class="tool">
-<label for="htmlin">Page HTML</label><textarea id="htmlin" placeholder="Paste full HTML source here…"></textarea>
+<form class="tool" data-tool-form novalidate><p class="tool-error" id="seo-tools-error-4" role="alert" hidden></p>
+<label for="htmlin">Page HTML</label><textarea id="htmlin" placeholder="Paste full HTML source here…" aria-describedby="seo-tools-error-4"></textarea>
 <div class="btnrow"><button class="btn btn-small" id="checkhtml" type="button">Check HTML</button></div>
-<div class="out" id="htmlout" aria-live="polite">Results will appear here.</div>
-</div>
+<output class="out" id="htmlout" aria-live="polite">Results will appear here.</output>
+</form>
 
 <h2 id="slug-utm">5. URL Slug &amp; UTM Builder</h2>
 <p>Clean, readable URLs help users and search engines understand a page before clicking. Turn any headline into a slug, and build campaign links with UTM parameters so analytics can tell your traffic sources apart.</p>
-<div class="tool">
-<label for="headline">Headline → URL slug</label><input type="text" id="headline" value="Best Air Fryer for Chicken Wings (2026 Guide!)">
-<div class="out" id="slugout" aria-live="polite"></div>
-<label for="ubase">Base URL for UTM link</label><input type="url" id="ubase" value="https://picknest.xyz/seo-tools">
-<label for="usource">utm_source</label><input type="text" id="usource" value="newsletter">
-<label for="umedium">utm_medium</label><input type="text" id="umedium" value="email">
-<label for="ucampaign">utm_campaign</label><input type="text" id="ucampaign" value="seo-tools-launch">
-<div class="out" id="utmout" aria-live="polite"></div>
-</div>
+<form class="tool" data-tool-form novalidate><p class="tool-error" id="seo-tools-error-5" role="alert" hidden></p>
+<label for="headline">Headline → URL slug</label><input type="text" id="headline" value="Best Air Fryer for Chicken Wings (2026 Guide!)" aria-describedby="seo-tools-error-5">
+<output class="out" id="slugout" aria-live="polite"></output>
+<label for="ubase">Base URL for UTM link</label><input type="url" id="ubase" value="https://picknest.xyz/seo-tools" aria-describedby="ubase-hint seo-tools-error-5"><span class="tool-hint" id="ubase-hint">Enter a full URL, starting with https://</span>
+<label for="usource">utm_source</label><input type="text" id="usource" value="newsletter" aria-describedby="seo-tools-error-5">
+<label for="umedium">utm_medium</label><input type="text" id="umedium" value="email" aria-describedby="seo-tools-error-5">
+<label for="ucampaign">utm_campaign</label><input type="text" id="ucampaign" value="seo-tools-launch" aria-describedby="seo-tools-error-5">
+<output class="out" id="utmout" aria-live="polite"></output>
+</form>
 
 <h2 id="authority">6. DR, DA &amp; Website Health — the Honest Route</h2>
 <p><strong>Domain Rating (DR)</strong> is Ahrefs' 0–100 score of a site's backlink profile strength. <strong>Domain Authority (DA)</strong> is Moz's equivalent prediction. <strong>Authority Score (AS)</strong> is Semrush's version. Each is calculated from that company's own index of trillions of links, so no independent website can compute your real score in a browser — sites that claim to are either reselling API data or making a number up.</p>
@@ -137,7 +137,7 @@
 </ul>
 <h3>Website health self-check</h3>
 <p>Tick what your site already has. This is a self-assessment, not a crawl — a real audit (Ahrefs Site Audit, Semrush Site Audit, Screaming Frog) checks every URL for errors this list cannot see.</p>
-<div class="tool check" id="health">
+<form class="tool check" id="health" data-tool-form novalidate><p class="tool-error" id="seo-tools-error-6" role="alert" hidden></p>
 <label><input type="checkbox"> HTTPS on every page, no mixed content</label>
 <label><input type="checkbox"> Unique title and meta description on every indexable page</label>
 <label><input type="checkbox"> One clear H1 per page, logical H2/H3 outline</label>
@@ -150,9 +150,9 @@
 <label><input type="checkbox"> Core Web Vitals passing in PageSpeed Insights</label>
 <label><input type="checkbox"> Structured data validated, no fake ratings or reviews</label>
 <label><input type="checkbox"> No broken internal links or redirect chains</label>
-<div class="results" aria-live="polite"><div class="r"><strong id="hscore">0/12</strong><span>Health checks passed</span></div></div>
+<output class="results" aria-live="polite"><div class="r"><strong id="hscore">0/12</strong><span>Health checks passed</span></div></output>
 <p id="hverdict" class="note"></p>
-</div>
+</form>
 
 <h2>How We Use These Tools at PickNest</h2>
 <p>Every PickNest guide goes through the same chain: keyword research first (volume, difficulty and intent in Semrush and Ahrefs free tools), then drafting, then the checks on this page — meta lengths, heading outline, readability — before publishing, indexing requests in Search Console, and weekly site audits. The tools here cover the steps that can honestly run in a browser; the database-driven steps stay with the tools that own the data. Our full method is on the <a href="/how-we-research">how we research</a> page, and our other free tools include the <a href="/appliance-running-cost-calculator">appliance running cost calculator</a>, <a href="/time-card-calculator">time card calculator</a> and <a href="/15-minute-timer">online timer</a>.</p>
@@ -171,120 +171,9 @@
 <p id="pnSuggestWhy" style="margin:6px 0"></p>
 <p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
 </section>
-<script>
-(function(){
- var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
- function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
- function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
- function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
- function update(){ 
- var f=num('flesch');
- if(f>0&&f<50) set('seo writing book beginner','Compare beginner SEO writing books','Your readability score is '+f+' (hard to read) — shorter sentences usually help both readers and rankings.');
- else set('search engine optimization book 2026','Compare current SEO books','Your text is readable — a current SEO reference helps with the next steps: intent, titles and internal links.');
- }
- document.addEventListener('input',update);document.addEventListener('change',update);
- update();setInterval(update,1000);
-})();
-</script>
 <!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/seo-tools">Free SEO Tools</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script>
-(function(){
-var $=function(id){return document.getElementById(id)};
-function px(s,size){var c=document.createElement('canvas').getContext('2d');c.font=size+'px Arial';return Math.round(c.measureText(s).width)}
-function meta(){
- var t=$('mt').value,d=$('md').value,u=$('mu').value;
- $('mtc').textContent=t.length;$('mdc').textContent=d.length;
- var tp=px(t,20),dp=px(d,14);$('mtp').textContent=tp+'px';$('mdp').textContent=dp+'px';
- $('su').textContent=u.replace(/^https?:\/\//,'').replace(/\//g,' › ');
- $('st').textContent=tp>580?t.slice(0,57)+'…':t;
- $('sd').textContent=dp>920?d.slice(0,157)+'…':d;
- var v=[];
- v.push(t.length===0?'Add a title.':tp>580?'Title may truncate in results (over ~580px).':t.length<30?'Title is short — room for a keyword or benefit.':'Title length looks good.');
- v.push(d.length===0?'Add a description.':dp>920?'Description may truncate (over ~920px).':d.length<120?'Description is short — use the space to earn the click.':'Description length looks good.');
- $('mverdict').textContent=v.join(' ');
-}
-['mt','md','mu'].forEach(function(id){$(id).addEventListener('input',meta)});meta();
-
-$('genkw').addEventListener('click',function(){
- var s=$('seed').value.trim().toLowerCase();if(!s){$('kwout').textContent='Enter a seed keyword first.';return}
- var groups={
- 'Questions':['what is the best '+s,'how to use '+s,'how does '+s+' work','why is '+s+' important','when to replace '+s,'can '+s+' be used daily','is '+s+' worth it'],
- 'Buying intent':['best '+s,'best '+s+' for beginners','best '+s+' under $100','best '+s+' under $300','cheap '+s+' that works','premium '+s+' worth buying',s+' buying guide',s+' reviews'],
- 'Comparisons':[s+' vs alternative',s+' comparison chart','which '+s+' should you buy',s+' pros and cons'],
- 'Use cases':[s+' for small spaces',s+' for families',s+' for apartments',s+' for beginners at home',s+' for daily use'],
- 'Problems & fixes':[s+' not working fix','common '+s+' mistakes',s+' maintenance tips','how to clean '+s,'how long does '+s+' last'],
- 'Guides':['how to choose '+s,s+' size guide',s+' features explained',s+' checklist before buying']};
- var out='Keyword ideas for "'+s+'" (check volume/difficulty in Semrush, Ahrefs or Keyword Planner before writing)\n';
- Object.keys(groups).forEach(function(g){out+='\n'+g+':\n'+groups[g].map(function(k){return '• '+k}).join('\n')+'\n'});
- $('kwout').textContent=out;
-});
-$('copykw').addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText($('kwout').textContent)});
-
-function syllables(w){w=w.toLowerCase().replace(/[^a-z]/g,'');if(!w)return 0;if(w.length<=3)return 1;w=w.replace(/(?:[^laeiouy]e|ed|es)$/,'').replace(/^y/,'');var m=w.match(/[aeiouy]{1,2}/g);return m?m.length:1}
-function read(){
- var t=$('txt').value.trim();
- var words=t?t.split(/\s+/).filter(Boolean):[];
- var sents=t?(t.match(/[.!?]+(\s|$)/g)||[]).length||1:0;
- $('wc').textContent=words.length;$('sc').textContent=sents;
- $('rt').textContent=words.length?Math.max(1,Math.round(words.length/200))+' min':'0 min';
- if(words.length&&sents){
-  var syl=words.reduce(function(a,w){return a+syllables(w)},0);
-  var f=206.835-1.015*(words.length/sents)-84.6*(syl/words.length);
-  f=Math.max(0,Math.min(100,Math.round(f)));$('flesch').textContent=f;
-  $('avg').textContent=(words.length/sents).toFixed(1);
-  $('rverdict').textContent=f>=70?'Easy to read — good for a general audience.':f>=60?'Plain English — a solid target for guides and reviews.':f>=50?'Fairly difficult — shorten sentences where you can.':'Difficult — long sentences or jargon. Simplify before publishing.';
- }else{$('flesch').textContent='–';$('avg').textContent='–';$('rverdict').textContent='';}
- var k=$('kw').value.trim().toLowerCase();
- if(k&&words.length){
-  var count=t.toLowerCase().split(k).length-1;
-  $('density').textContent=(count*k.split(/\s+/).length/words.length*100).toFixed(1)+'% ('+count+'×)';
- }else $('density').textContent='–';
-}
-$('txt').addEventListener('input',read);$('kw').addEventListener('input',read);
-
-$('checkhtml').addEventListener('click',function(){
- var src=$('htmlin').value;if(!src.trim()){$('htmlout').textContent='Paste HTML first.';return}
- var doc=new DOMParser().parseFromString(src,'text/html');
- var lines=[];
- var title=doc.querySelector('title');lines.push('Title: '+(title?title.textContent.trim()+' ('+title.textContent.trim().length+' chars)':'MISSING'));
- var md=doc.querySelector('meta[name="description"]');lines.push('Meta description: '+(md?md.getAttribute('content')+' ('+(md.getAttribute('content')||'').length+' chars)':'MISSING'));
- var can=doc.querySelector('link[rel="canonical"]');lines.push('Canonical: '+(can?can.getAttribute('href'):'MISSING'));
- var robots=doc.querySelector('meta[name="robots"]');lines.push('Robots meta: '+(robots?robots.getAttribute('content'):'(none — indexable by default)'));
- var h1=doc.querySelectorAll('h1');lines.push('\nH1 count: '+h1.length+(h1.length!==1?'  ⚠ aim for exactly one':'  ✓'));
- lines.push('\nHeading outline:');
- doc.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function(h){lines.push('  '+h.tagName+'  '+h.textContent.trim().slice(0,90))});
- var imgs=doc.querySelectorAll('img'),noalt=0;imgs.forEach(function(i){if(!i.getAttribute('alt'))noalt++});
- lines.push('\nImages: '+imgs.length+' total, '+noalt+' missing alt text'+(noalt?'  ⚠':'  ✓'));
- var links=doc.querySelectorAll('a[href]'),int=0,ext=0,nof=0;
- links.forEach(function(a){var h=a.getAttribute('href');if(/^https?:\/\//.test(h))ext++;else int++;if(/nofollow|sponsored/.test(a.getAttribute('rel')||''))nof++});
- lines.push('Links: '+links.length+' total — '+int+' internal/relative, '+ext+' external, '+nof+' nofollow/sponsored');
- lines.push('JSON-LD blocks: '+doc.querySelectorAll('script[type="application/ld+json"]').length);
- $('htmlout').textContent=lines.join('\n');
-});
-
-function slugUtm(){
- var s=$('headline').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
- $('slugout').textContent='/'+s+'  ('+s.length+' characters)';
- var base=$('ubase').value.trim();
- var p=new URLSearchParams();
- if($('usource').value.trim())p.set('utm_source',$('usource').value.trim());
- if($('umedium').value.trim())p.set('utm_medium',$('umedium').value.trim());
- if($('ucampaign').value.trim())p.set('utm_campaign',$('ucampaign').value.trim());
- $('utmout').textContent=base+(base.indexOf('?')>-1?'&':'?')+p.toString();
-}
-['headline','ubase','usource','umedium','ucampaign'].forEach(function(id){$(id).addEventListener('input',slugUtm)});slugUtm();
-
-var boxes=document.querySelectorAll('#health input[type=checkbox]');
-function health(){
- var n=0;boxes.forEach(function(b){if(b.checked)n++});
- $('hscore').textContent=n+'/'+boxes.length;
- $('hverdict').textContent=n===boxes.length?'All basics covered — now run a real crawl audit to catch per-URL errors.':n>=8?'Good foundation. Fix the unticked items before chasing backlinks.':n>=4?'Several basics missing — these usually matter more than new content.':'Start with HTTPS, titles, sitemap and internal links, in that order.';
-}
-boxes.forEach(function(b){b.addEventListener('change',health)});health();
-})();
-</script>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 <script src="/affiliate-tracking.js" defer></script>
 </body></html>

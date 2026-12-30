@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Time Card Calculator — Hours, Overtime & Pay | PickNest</title>
-<meta name="description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
+<meta name="description" content="Free time card calculator for total hours, decimal hours, overtime and gross pay from daily start, end and break times, overnight shifts included.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Nazmul Islam Hridoy">
 <link rel="canonical" href="https://picknest.xyz/time-card-calculator">
@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Free time card calculator: total hours, decimal hours, overtime and gross pay from daily start, end and break times. No sign-up.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=7">
 <style>.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
 .calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
 @media(min-width:860px){.calc-wrap{padding:26px}}
@@ -60,20 +60,20 @@ textarea.tool-input{width:100%;min-height:90px;padding:12px;border:1px solid var
 <h1>Time Card Calculator</h1><p class="lede">Add up your work week: enter start, end and unpaid break for each day to get total hours, overtime and gross pay.</p>
 <div class="quick-answer"><strong>Quick answer:</strong> five 9-to-5 days with a 30-minute unpaid lunch equals 37.5 hours. Enter your times below — overtime past 40 hours is paid at time and a half by default.</div>
 
-<div class="calc-wrap" id="calculator">
+<form class="calc-wrap" id="calculator" data-tool-form novalidate><p class="tool-error" id="time-card-calculator-error" role="alert" hidden></p>
 <div id="tcRows"></div>
 <div class="preset-row"><button type="button" class="tool-btn" id="tcAdd">+ Add day</button><button type="button" class="tool-btn" id="tcWeek">Fill Mon–Fri 9–5</button></div>
 <div class="calc-grid"><div>
-<div class="calc-field"><label for="tcRate">Hourly rate ($, optional)</label><input type="number" id="tcRate" value="20" min="0" step="0.25"></div>
-<div class="calc-field"><label for="tcOT">Overtime after (hours/week)</label><input type="number" id="tcOT" value="40" min="0" step="1"></div>
-<div class="calc-field"><label for="tcMult">Overtime multiplier</label><select id="tcMult"><option value="1.5" selected>1.5× (time and a half)</option><option value="2">2× (double time)</option><option value="1">No overtime premium</option></select></div>
-</div><div><div class="calc-results" aria-live="polite">
+<div class="calc-field"><label for="tcRate">Hourly rate ($, optional)</label><input type="number" id="tcRate" value="20" min="0" step="0.25" aria-describedby="tcRate-hint time-card-calculator-error"><span class="tool-hint" id="tcRate-hint">Enter a number of 0 or more.</span></div>
+<div class="calc-field"><label for="tcOT">Overtime after (hours/week)</label><input type="number" id="tcOT" value="40" min="0" step="1" aria-describedby="tcOT-hint time-card-calculator-error"><span class="tool-hint" id="tcOT-hint">Enter a number of 0 or more.</span></div>
+<div class="calc-field"><label for="tcMult">Overtime multiplier</label><select id="tcMult" aria-describedby="time-card-calculator-error"><option value="1.5" selected>1.5× (time and a half)</option><option value="2">2× (double time)</option><option value="1">No overtime premium</option></select></div>
+</div><div><output class="calc-results" aria-live="polite">
 <div class="r"><strong id="tcTotal">0.00 h</strong><span>Total hours</span></div>
 <div class="r"><strong id="tcDec">0.00</strong><span>Decimal hours</span></div>
 <div class="r"><strong id="tcOTH">0.00 h</strong><span>Overtime hours</span></div>
 <div class="r"><strong id="tcPay">$0.00</strong><span>Gross pay</span></div>
-</div><p class="small">Enter start, end and unpaid break minutes per day. Overnight shifts (end before start) are handled automatically.</p></div></div>
-</div>
+</output><p class="small">Enter start, end and unpaid break minutes per day. Overnight shifts (end before start) are handled automatically.</p></div></div>
+</form><noscript><p class="tool-noscript">JavaScript is off, so the calculator cannot run. The formula it uses: each day, hours = end time − start time − unpaid break minutes ÷ 60 (add 24 hours for overnight shifts); add the days, then pay = regular hours × rate + overtime hours × rate × overtime multiplier. Example: 9:00–17:00 with a 30-minute break is 7.5 hours.</p></noscript>
 <h2>How a Time Card Calculator Works</h2>
 <p>For each day: hours worked = end − start − unpaid break. Payroll usually wants decimal hours, so 7 hours 30 minutes becomes 7.50. Add the days for the weekly total; anything past your overtime threshold (40 hours a week is the US federal standard under the FLSA for non-exempt workers) is paid at the overtime multiplier, commonly time and a half.</p>
 <table class="tool-table"><thead><tr><th scope="col">Minutes</th><th scope="col">Decimal</th><th scope="col">Minutes</th><th scope="col">Decimal</th></tr></thead><tbody>
@@ -81,26 +81,6 @@ textarea.tool-input{width:100%;min-height:90px;padding:12px;border:1px solid var
 <tr><td>15</td><td>0.25</td><td>45</td><td>0.75</td></tr><tr><td>20</td><td>0.33</td><td>50</td><td>0.83</td></tr>
 <tr><td>25</td><td>0.42</td><td>55</td><td>0.92</td></tr><tr><td>30</td><td>0.50</td><td>60</td><td>1.00</td></tr></tbody></table>
 <p>Example: five 8-hour days with a 30-minute unpaid lunch is 37.5 hours. At $20/hour that is $750 gross. Six such days is 45 hours: 40 × $20 + 5 × $30 = $950 with time-and-a-half overtime.</p>
-<script>
-(function(){var rows=document.getElementById('tcRows'),days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-function addRow(day,start,end,brk){var div=document.createElement('div');div.className='tc-row';
-div.innerHTML='<label>'+day+' start<input type="time" class="tc-start" aria-label="Start time" value="'+start+'"></label><label>End<input type="time" class="tc-end" aria-label="End time" value="'+end+'"></label><label>Break (min)<input type="number" class="tc-break" aria-label="Break minutes" value="'+brk+'" min="0" max="480"></label><button type="button" class="tool-btn tc-del" aria-label="Remove day">×</button>';
-rows.appendChild(div);div.querySelectorAll('input').forEach(function(i){i.addEventListener('input',calc);});
-div.querySelector('.tc-del').addEventListener('click',function(){div.remove();calc();});}
-function mins(t){if(!t)return null;var p=t.split(':');return +p[0]*60+ +p[1];}
-function calc(){var total=0;rows.querySelectorAll('.tc-row').forEach(function(r){var s=mins(r.querySelector('.tc-start').value),e=mins(r.querySelector('.tc-end').value),b=+r.querySelector('.tc-break').value||0;
-if(s===null||e===null)return;var d=e-s;if(d<0)d+=1440;d=Math.max(0,d-b);total+=d/60;});
-var rate=+document.getElementById('tcRate').value||0,thr=+document.getElementById('tcOT').value||40,mult=+document.getElementById('tcMult').value;
-var ot=Math.max(0,total-thr),reg=total-ot,pay=reg*rate+ot*rate*mult;
-document.getElementById('tcTotal').textContent=total.toFixed(2)+' h';
-document.getElementById('tcDec').textContent=total.toFixed(2);
-document.getElementById('tcOTH').textContent=ot.toFixed(2)+' h';
-document.getElementById('tcPay').textContent='$'+pay.toFixed(2);}
-document.getElementById('tcAdd').addEventListener('click',function(){addRow(days[rows.children.length%7],'09:00','17:00',30);calc();});
-document.getElementById('tcWeek').addEventListener('click',function(){rows.innerHTML='';for(var i=0;i<5;i++)addRow(days[i],'09:00','17:00',30);calc();});
-['tcRate','tcOT','tcMult'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
-for(var i=0;i<5;i++)addRow(days[i],'09:00','17:00',30);calc();})();
-</script>
 
 <!-- rank-push-2026-12-16 --><h2>How Time Card Hours Are Calculated</h2><p>For each day: <strong>hours worked = clock-out − clock-in − unpaid break</strong>. Add the days in the workweek. Example: 9:00 AM to 5:00 PM with a 30-minute unpaid lunch is 7.5 hours a day, so five days is 37.5 hours. A 9-to-6 day with an hour for lunch is 8 hours, and five of those make the standard 40-hour week. Overnight shifts (for example 10 PM to 6 AM) are handled automatically — if the end time is earlier than the start, the calculator treats it as the next day.</p>
 <h2>Overtime: The 40-Hour Rule</h2><p>Under the US Fair Labor Standards Act (FLSA), covered non-exempt employees must be paid at least <strong>1.5× their regular rate (time and a half) for hours over 40 in a single workweek</strong>. Overtime is counted week by week — a 45-hour week followed by a 35-hour week still contains 5 overtime hours; the weeks cannot be averaged. At $20 an hour, 44 hours pays 40 × $20 + 4 × $30 = $920 gross. Some states (California, Alaska, Colorado and others) also require daily overtime after 8 or 12 hours in a day, which this weekly calculator does not add — check your state labor office if that applies to you. This tool estimates gross pay only; taxes and deductions are not included, and it is not legal or payroll advice.</p>
@@ -119,26 +99,10 @@ for(var i=0;i<5;i++)addRow(days[i],'09:00','17:00',30);calc();})();
 <p id="pnSuggestWhy" style="margin:6px 0"></p>
 <p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
 </section>
-<script>
-(function(){
- var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
- function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
- function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
- function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
- function update(){ 
- var h=num('tcTotal'),ot=num('tcOTH');
- if(ot>0) set('weekly planner notebook overtime tracker','Compare weekly planner notebooks','Your result includes '+ot+' overtime hours — tracking them weekly helps you verify your pay stub.');
- else if(h>=35) set('employee time clock punch','Compare small-business time clocks','At '+h+' hours, an automatic time clock reduces manual time-card errors.');
- else set('timesheet log book','Compare timesheet log books','At '+h+' hours, a simple log book keeps your shifts and breaks in one place.');
- }
- document.addEventListener('input',update);document.addEventListener('change',update);
- update();setInterval(update,1000);
-})();
-</script>
 <!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a> · <a href="/15-minute-timer">15 Minute Timer</a> · <a href="/time-card-calculator">Time Card Calculator</a> · <a href="/cursive-generator">Cursive Generator</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 <script src="/affiliate-tracking.js" defer></script>
 </body>
 </html>
