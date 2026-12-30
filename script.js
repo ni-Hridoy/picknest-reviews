@@ -10,12 +10,7 @@
   }
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-  document.querySelectorAll('.faq-q').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var item = btn.closest('.faq-item');
-      if (item) item.classList.toggle('open');
-    });
-  });
+  /* FAQ uses native <details> (wave7) — no JS toggle. */
 })();
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('a[href*="amazon."]').forEach(function (a) {

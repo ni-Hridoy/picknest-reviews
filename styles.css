@@ -117,3 +117,20 @@ html{scroll-padding-top:96px;scroll-padding-bottom:96px}
 .table-wrap tbody td:first-child,.table-wrap tbody th:first-child{position:sticky;left:0;background:var(--surface,#fff);z-index:1}
 .table-wrap thead th:first-child{position:sticky;left:0;z-index:3}
 @media (max-width:760px){.table-wrap{max-height:75vh;overflow:auto}.table-wrap thead th{position:sticky;top:0;z-index:2}}
+
+/* wave7 lane-b */
+details.faq-item>summary.faq-q{display:block;box-sizing:border-box;min-height:48px;list-style:none}
+details.faq-item>summary.faq-q::-webkit-details-marker{display:none}
+details.faq-item>summary.faq-q::after{content:"+";float:right;color:var(--brand);font-size:1.25rem;line-height:1}
+details.faq-item[open]>summary.faq-q::after{content:"\2212"}
+details.faq-item[open] .faq-a{display:block}
+.review-card{position:relative}
+.review-card h3 a::after{content:"";position:absolute;inset:0}
+.review-card h3 a:focus-visible{outline:none}
+.review-card h3 a:focus-visible::after{outline:3px solid var(--brand-bright);outline-offset:3px;border-radius:var(--radius)}
+.review-card span.card-media{display:block}
+.review-card span.btn{cursor:pointer}
+.pn-start-here{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:20px 22px;margin:22px 0}
+.pn-start-here h2{margin-top:0}
+.pn-start-here ul{margin:0 0 0 1.3rem}
+.pn-start-here li{margin-bottom:.4rem}
