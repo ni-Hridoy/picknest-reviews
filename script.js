@@ -550,3 +550,30 @@ if(pnPath==="/time-card-calculator"){
 })();
 }
 })();
+
+/* wave11 lane-b: sticky buy-bar (W3-098/W12-041) — mobile only via CSS,
+   shows after the verdict CTA leaves the viewport, close remembered for
+   the session, suppressed while the cookie banner is present. */
+(function () {
+  var bar = document.querySelector('.pn-buybar');
+  if (!bar) return;
+  var KEY = 'picknest-buybar-closed';
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  var verdict = document.querySelector('a[data-position="verdict"]');
+  if (!verdict || !('IntersectionObserver' in window)) return;
+  var pastVerdict = false;
+  function render() {
+    var cookie = document.querySelector('.cookie-banner');
+    bar.hidden = !(pastVerdict && !cookie);
+  }
+  new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    pastVerdict = !e.isIntersecting && e.boundingClientRect.top < 0;
+    render();
+  }).observe(verdict);
+  new MutationObserver(render).observe(document.body, { childList: true });
+  bar.querySelector('.pn-buybar-close').addEventListener('click', function () {
+    bar.hidden = true;
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  });
+})();
