@@ -158,3 +158,13 @@ output.results,output.calc-results{display:grid}
 .tool-hint{display:block;font-size:.86rem;color:var(--muted);margin-top:4px;font-weight:400}
 .tool-noscript{background:var(--brand-tint);border-left:4px solid var(--brand);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:16px 20px;margin:18px 0}
 [aria-invalid="true"]{border-color:var(--red)!important;outline:2px solid #e8b48f;outline-offset:1px}
+
+/* wave10 lane B: TOC, card pick line, caption */
+.pn-toc{border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px;margin:18px 0;background:var(--surface)}
+.pn-toc summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--brand-strong)}
+.pn-toc ol{margin:0 0 12px 1.2rem;padding:0}
+.pn-toc li{margin:.35rem 0}
+.pn-toc a{color:var(--brand-strong);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:992px){.pn-toc{float:right;width:250px;margin:6px 0 18px 28px;position:sticky;top:96px}}
+.card-pick{font-size:.88rem;color:var(--ink);margin:.4rem 0}
+caption.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
