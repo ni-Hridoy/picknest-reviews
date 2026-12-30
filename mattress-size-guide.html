@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Mattress size chart in inches, cm and feet — twin to California king, plus UK sizes — with a room-fit calculator showing which sizes fit your bedroom.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=7">
 <style>.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
 .calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
 @media(min-width:860px){.calc-wrap{padding:26px}}
@@ -53,23 +53,23 @@
 <p class="lede">Every standard mattress size in inches, centimetres and feet — and which ones actually fit your room.</p>
 
 <div class="quick-answer"><strong>Quick answer:</strong> standard US mattress sizes are twin 38×75 in, twin XL 38×80, full 54×75, queen 60×80, king 76×80 and California king 72×84 inches. A queen suits most couples; a king gives each sleeper 38 inches of width instead of 30.</div>
-<div class="calc-wrap" id="calculator">
+<form class="calc-wrap" id="calculator" data-tool-form novalidate><p class="tool-error" id="mattress-size-guide-error" role="alert" hidden></p>
 <div class="calc-grid">
 <div>
-<div class="calc-field"><label for="mtRoomW">Room width (feet)</label><input type="number" id="mtRoomW" value="11" min="6" max="30" step="0.5" inputmode="decimal"></div>
-<div class="calc-field"><label for="mtRoomL">Room length (feet)</label><input type="number" id="mtRoomL" value="13" min="6" max="30" step="0.5" inputmode="decimal"></div>
-<div class="calc-field"><label for="mtClear">Walking clearance wanted (inches)</label><input type="number" id="mtClear" value="24" min="0" max="48" step="2" inputmode="numeric"></div>
+<div class="calc-field"><label for="mtRoomW">Room width (feet)</label><input type="number" id="mtRoomW" value="11" min="6" max="30" step="0.5" inputmode="decimal" aria-describedby="mtRoomW-hint mattress-size-guide-error"><span class="tool-hint" id="mtRoomW-hint">Enter a number from 6 to 30.</span></div>
+<div class="calc-field"><label for="mtRoomL">Room length (feet)</label><input type="number" id="mtRoomL" value="13" min="6" max="30" step="0.5" inputmode="decimal" aria-describedby="mtRoomL-hint mattress-size-guide-error"><span class="tool-hint" id="mtRoomL-hint">Enter a number from 6 to 30.</span></div>
+<div class="calc-field"><label for="mtClear">Walking clearance wanted (inches)</label><input type="number" id="mtClear" value="24" min="0" max="48" step="2" inputmode="numeric" aria-describedby="mtClear-hint mattress-size-guide-error"><span class="tool-hint" id="mtClear-hint">Enter a number from 0 to 48.</span></div>
 </div>
 <div>
-<div class="calc-results">
+<output class="calc-results" aria-live="polite">
 <div class="r"><strong id="mtBest">Queen</strong><span>Largest comfortable fit</span></div>
 <div class="r"><strong id="mtCount">5 of 6</strong><span>Sizes that fit</span></div>
-</div>
-<p class="small" id="mtList"></p>
+</output>
+<p class="small" id="mtList" aria-live="polite"></p>
 <p class="small">Fit assumes the bed against one wall, clearance on both sides and at the foot. Frames and headboards typically add about 4 in of width and 8 in of length.</p>
 </div>
 </div>
-</div>
+</form><noscript><p class="tool-noscript">JavaScript is off, so the room-fit calculator cannot run. The size charts below still work by hand: leave your chosen walking clearance on both sides and at the foot, then compare what is left with each mattress width and length.</p></noscript>
 <h2>Mattress Size Chart (US)</h2>
 <table class="tool-table"><thead><tr><th scope="col">Size</th><th scope="col">Inches (W × L)</th><th scope="col">Centimetres</th><th scope="col">Feet</th><th scope="col">Width per sleeper</th><th scope="col">Best for</th></tr></thead><tbody>
 <tr><td>Twin</td><td>38 × 75</td><td>97 × 191</td><td>3'2" × 6'3"</td><td>38 in (solo)</td><td>Kids, teens, guest rooms</td></tr>
@@ -90,17 +90,6 @@
 <p>UK and US names do not match: a UK king is roughly a US queen, and sheets are not interchangeable. Mattress height is not standardised at all — measure depth before buying fitted sheets. A split king is simply two twin XL mattresses side by side, the same footprint as a king.</p>
 <h2>Choosing Your Mattress</h2>
 <p>Once the size is settled, compare our <a href="/reviews/best-mattress-for-side-sleepers#couples">best mattresses for couples</a>, <a href="/reviews/best-mattress-for-side-sleepers">best mattresses for side sleepers</a>, <a href="/reviews/best-mattress-in-a-box-under-1000">best mattress in a box under $1,000</a> and <a href="/reviews/best-adjustable-bed-frame">best adjustable bed frames</a>.</p>
-<script>
-(function(){var sizes=[['Twin',38,75],['Twin XL',38,80],['Full',54,75],['Queen',60,80],['King',76,80],['California King',72,84]];
-var rw=document.getElementById('mtRoomW'),rl=document.getElementById('mtRoomL'),cl=document.getElementById('mtClear');
-function calc(){var W=(parseFloat(rw.value)||0)*12,L=(parseFloat(rl.value)||0)*12,c=parseFloat(cl.value)||0;
-var fits=sizes.filter(function(s){return s[1]+2*c<=W&&s[2]+c<=L;});
-var best=fits.length?fits[fits.length-1][0]:'None';
-document.getElementById('mtBest').textContent=best;
-document.getElementById('mtCount').textContent=fits.length+' of 6';
-document.getElementById('mtList').textContent=fits.length?('Fits with '+c+' in clearance: '+fits.map(function(s){return s[0];}).join(', ')+'.'):'No standard size fits with that clearance \u2014 reduce clearance or check the room measurements.';}
-[rw,rl,cl].forEach(function(el){el.addEventListener('input',calc);});calc();})();
-</script>
 
 <!-- rank-push-2026-12-16 --><h2>Which Mattress Size Fits Your Room?</h2><p>Aim for at least 24–30 inches of walking space on the sides and foot of the bed. As a rule of thumb: a queen (60 × 80 in) suits a bedroom of about 10 × 10 ft or larger; a king (76 × 80 in) wants roughly 12 × 12 ft; a full (54 × 75 in) fits a 9 × 9 ft guest room; a twin (38 × 75 in) works in rooms as small as 7 × 10 ft. Use the calculator above with your exact room measurements, and remember doorways and stair turns — a boxed mattress solves most delivery problems, which is why our <a href="/reviews/best-mattress-in-a-box-under-1000">best mattress in a box under $1,000</a> picks ship compressed.</p>
 <h2>Bedding Sizes to Match</h2><table class="tool-table"><thead><tr><th scope="col">Mattress</th><th scope="col">Fitted sheet</th><th scope="col">Flat sheet / duvet</th></tr></thead><tbody><tr><td>Twin</td><td>Twin</td><td>Twin / Twin XL duvet</td></tr><tr><td>Full</td><td>Full</td><td>Queen flat sheet drapes better</td></tr><tr><td>Queen</td><td>Queen</td><td>Queen or king duvet for extra drape</td></tr><tr><td>King</td><td>King</td><td>King</td></tr><tr><td>California king</td><td>Cal king (not interchangeable)</td><td>Cal king</td></tr></tbody></table><p>Check your mattress depth before ordering fitted sheets — pillow-top and hybrid models can be 14 inches or more, and standard pockets may not reach. Couples sharing with different firmness needs should also see our <a href="/reviews/best-mattress-for-side-sleepers#couples">best mattress for couples</a> guide; a split king (two twin XLs) is the usual answer for adjustable bases.</p>
@@ -118,24 +107,10 @@ document.getElementById('mtList').textContent=fits.length?('Fits with '+c+' in c
 <p id="pnSuggestWhy" style="margin:6px 0"></p>
 <p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
 </section>
-<script>
-(function(){
- var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
- function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
- function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
- function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
- function update(){ 
- var s=txt('mtBest')||'Queen';
- set(s.toLowerCase()+' mattress', 'Compare '+s+' mattresses','Your room\'s largest comfortable fit is '+s+' — so we suggest '+s+' mattresses, not a size that crowds the room.');
- }
- document.addEventListener('input',update);document.addEventListener('change',update);
- update();setInterval(update,1000);
-})();
-</script>
 <!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 <script src="/affiliate-tracking.js" defer></script>
 </body>
 </html>

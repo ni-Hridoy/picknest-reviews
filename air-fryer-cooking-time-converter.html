@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Air Fryer Cooking Time Converter — Oven to Air Fryer | PickNest</title>
+<title>Air Fryer Cooking Time Converter (Oven Swap) | PickNest</title>
 <meta name="description" content="Convert any oven recipe to air fryer temperature and time: drop 25°F, cut time 20%. Free converter with chart, check-at time and frozen-food tips.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Nazmul Islam Hridoy">
@@ -11,18 +11,18 @@
 <meta name="theme-color" content="#0c6b5d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PickNest Reviews">
-<meta property="og:title" content="Air Fryer Cooking Time Converter — Oven to Air Fryer | PickNest">
+<meta property="og:title" content="Air Fryer Cooking Time Converter (Oven Swap) | PickNest">
 <meta property="og:description" content="Convert any oven recipe to air fryer temperature and time: drop 25°F, cut time 20%. Free converter with chart, check-at time and frozen-food tips.">
 <meta property="og:url" content="https://picknest.xyz/air-fryer-cooking-time-converter">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://picknest.xyz/og-image.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/svg+xml">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Air Fryer Cooking Time Converter — Oven to Air Fryer | PickNest">
+<meta name="twitter:title" content="Air Fryer Cooking Time Converter (Oven Swap) | PickNest">
 <meta name="twitter:description" content="Convert any oven recipe to air fryer temperature and time: drop 25°F, cut time 20%. Free converter with chart, check-at time and frozen-food tips.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=7">
 <style>.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
 .calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
 @media(min-width:860px){.calc-wrap{padding:26px}}
@@ -53,25 +53,25 @@
 <p class="lede">Turn any oven recipe into air fryer settings in one step — temperature, time, and when to start checking.</p>
 
 <div class="quick-answer"><strong>Quick answer:</strong> to convert an oven recipe to an air fryer, drop the temperature by 25°F (about 15°C) and cut the time by about 20%. A 400°F, 30-minute oven recipe becomes 375°F for about 24 minutes — start checking at 21 minutes.</div>
-<div class="calc-wrap" id="calculator">
+<form class="calc-wrap" id="calculator" data-tool-form novalidate><p class="tool-error" id="air-fryer-cooking-time-converter-error" role="alert" hidden></p>
 <div class="calc-grid">
 <div>
-<div class="calc-field"><label for="afDir">Direction</label><select id="afDir"><option value="o2a">Oven → Air fryer</option><option value="a2o">Air fryer → Oven</option></select></div>
-<div class="calc-field"><label for="afTemp">Temperature</label><input type="number" id="afTemp" value="400" min="150" max="550" step="5" inputmode="numeric"></div>
-<div class="calc-field"><label for="afUnit">Unit</label><select id="afUnit"><option value="F">°F (Fahrenheit)</option><option value="C">°C (Celsius)</option></select></div>
-<div class="calc-field"><label for="afMins">Cooking time (minutes)</label><input type="number" id="afMins" value="30" min="1" max="600" step="1" inputmode="numeric"></div>
+<div class="calc-field"><label for="afDir">Direction</label><select id="afDir" aria-describedby="air-fryer-cooking-time-converter-error"><option value="o2a">Oven → Air fryer</option><option value="a2o">Air fryer → Oven</option></select></div>
+<div class="calc-field"><label for="afTemp">Temperature</label><input type="number" id="afTemp" value="400" min="150" max="550" step="5" inputmode="numeric" aria-describedby="afTemp-hint air-fryer-cooking-time-converter-error"><span class="tool-hint" id="afTemp-hint">Enter a number from 150 to 550.</span></div>
+<div class="calc-field"><label for="afUnit">Unit</label><select id="afUnit" aria-describedby="air-fryer-cooking-time-converter-error"><option value="F">°F (Fahrenheit)</option><option value="C">°C (Celsius)</option></select></div>
+<div class="calc-field"><label for="afMins">Cooking time (minutes)</label><input type="number" id="afMins" value="30" min="1" max="600" step="1" inputmode="numeric" aria-describedby="afMins-hint air-fryer-cooking-time-converter-error"><span class="tool-hint" id="afMins-hint">Enter a number from 1 to 600.</span></div>
 </div>
 <div>
-<div class="calc-results" aria-live="polite">
+<output class="calc-results" aria-live="polite">
 <div class="r"><strong id="afOutTemp">375°F</strong><span id="afOutTempLabel">Air fryer temperature</span></div>
 <div class="r"><strong id="afOutTime">24 min</strong><span>Cooking time</span></div>
 <div class="r"><strong id="afCheck">21 min</strong><span>Start checking at</span></div>
 <div class="r"><strong id="afSaved">6 min</strong><span>Time saved</span></div>
-</div>
+</output>
 <p class="small" id="afNote">Rule: −25°F / −15°C and ×0.8 time. Most home air fryers max out at 400°F (200°C).</p>
 </div>
 </div>
-</div>
+</form><noscript><p class="tool-noscript">JavaScript is off, so the converter cannot run. The rule it uses: oven to air fryer, drop 25°F (about 15°C) and multiply the time by 0.8 — for example 400°F for 30 minutes becomes 375°F for about 24 minutes. Reverse it to go back to oven settings.</p></noscript>
 <h2>Oven to Air Fryer Conversion Chart</h2>
 <table class="tool-table"><thead><tr><th scope="col">Oven</th><th scope="col">Air fryer</th><th scope="col">Oven time</th><th scope="col">Air fryer time</th><th scope="col">Check at</th></tr></thead><tbody>
 <tr><td>325°F (165°C)</td><td>300°F (150°C)</td><td>10 min</td><td>8 min</td><td>7 min</td></tr>
@@ -86,21 +86,6 @@
 <p>Frozen foods are the exception: keep the full oven temperature for crunch and cut the time by roughly a third, checking early.</p>
 <h2>Choosing an Air Fryer</h2>
 <p>Still shopping? Compare our <a href="/reviews/best-xl-air-fryer-for-family">best XL air fryers for families</a>, the <a href="/reviews/best-compact-air-fryer-for-one-person">best compact air fryer for one person</a>, and <a href="/reviews/best-air-fryer-vs-convection-oven">air fryer vs convection oven</a>. Running costs are in our <a href="/appliance-running-cost-calculator">appliance running cost calculator</a>.</p>
-<script>
-(function(){var d=document.getElementById('afDir'),t=document.getElementById('afTemp'),u=document.getElementById('afUnit'),m=document.getElementById('afMins');
-function calc(){var temp=parseFloat(t.value)||0,mins=parseFloat(m.value)||0,f=u.value==='F';
-var drop=f?25:15,out,ot;
-if(d.value==='o2a'){out=temp-drop;ot=mins*0.8;document.getElementById('afOutTempLabel').textContent='Air fryer temperature';}
-else{out=temp+drop;ot=mins/0.8;document.getElementById('afOutTempLabel').textContent='Oven temperature';}
-var maxF=400,maxC=200,note='Rule: \u221225\u00B0F / \u221215\u00B0C and \u00D70.8 time. Most home air fryers max out at 400\u00B0F (200\u00B0C).';
-if(d.value==='o2a'&&((f&&out>maxF)||(!f&&out>maxC))){out=f?maxF:maxC;note='Capped at a typical air fryer maximum of 400\u00B0F (200\u00B0C) \u2014 check doneness early and expect a few extra minutes.';}
-document.getElementById('afOutTemp').textContent=Math.round(out)+'\u00B0'+u.value;
-document.getElementById('afOutTime').textContent=Math.round(ot)+' min';
-document.getElementById('afCheck').textContent=Math.max(1,Math.round(ot*0.875))+' min';
-document.getElementById('afSaved').textContent=Math.round(Math.abs(mins-ot))+' min';
-document.getElementById('afNote').textContent=note;}
-[d,t,u,m].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});calc();})();
-</script>
 
 <!-- rank-push-2026-12-16 --><h2>Common Oven-to-Air-Fryer Conversions</h2><table class="tool-table"><thead><tr><th scope="col">Oven recipe</th><th scope="col">Air fryer setting</th><th scope="col">Check at</th></tr></thead><tbody><tr><td>400°F for 20 min</td><td>375°F for 16 min</td><td>13 min</td></tr><tr><td>425°F for 25 min</td><td>400°F for 20 min</td><td>16 min</td></tr><tr><td>375°F for 30 min</td><td>350°F for 24 min</td><td>19 min</td></tr><tr><td>350°F for 45 min</td><td>325°F for 36 min</td><td>29 min</td></tr><tr><td>450°F for 12 min</td><td>425°F for 10 min</td><td>8 min</td></tr></tbody></table><p>The rule behind the table: drop the temperature by 25°F and cut the time by about 20%, then check a few minutes early — air fryers vary, and smaller baskets run hotter. Set the converted time on our <a href="/15-minute-timer">online timer</a> so you don't overcook.</p>
 <h2>Frozen Food in the Air Fryer</h2><p>Frozen fries, nuggets and breaded items usually cook straight from frozen at 375–400°F. Shake the basket halfway, don't overcrowd (a single layer crisps; a pile steams), and add 2–4 minutes versus the fresh version. Package "air fryer" instructions, when printed, beat any converter — use them first.</p>
@@ -119,26 +104,10 @@ document.getElementById('afNote').textContent=note;}
 <p id="pnSuggestWhy" style="margin:6px 0"></p>
 <p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
 </section>
-<script>
-(function(){
- var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
- function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
- function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
- function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
- function update(){ 
- var m=num('afOutTime')||num('afMins');
- if(m>=30) set('XL air fryer family size','Compare XL family-size air fryers','Your converted cook time is '+m+' minutes — a larger basket usually means fewer batches for family portions.');
- else if(m>0&&m<=12) set('compact air fryer small','Compare compact air fryers','Your converted cook time is only '+m+' minutes — a compact model heats fast and suits small portions.');
- else set('air fryer parchment paper liners','Compare air fryer parchment liners','For a '+m+'-minute cook, liners make cleanup easier without changing the timing.');
- }
- document.addEventListener('input',update);document.addEventListener('change',update);
- update();setInterval(update,1000);
-})();
-</script>
 <!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 <script src="/affiliate-tracking.js" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Coffee to water ratio calculator: grams, tablespoons and scoops for drip, pour over, French press, moka and cold brew. SCA Golden Cup 55 g/L explained.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=7">
 <style>.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
 .calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
 @media(min-width:860px){.calc-wrap{padding:26px}}
@@ -53,28 +53,28 @@
 <p class="lede">How much coffee for your water? Pick a brew method and strength — get grams, tablespoons and scoops instantly.</p>
 
 <div class="quick-answer"><strong>Quick answer:</strong> a balanced coffee-to-water ratio is 1:16 — 1 gram of coffee for every 16 ml of water. That is about 15 g (3 level tablespoons) for an 8 oz cup, or 22 g for a 12 oz mug. The SCA Golden Cup guideline is 55 g per litre, about 1:18.</div>
-<div class="calc-wrap" id="calculator">
+<form class="calc-wrap" id="calculator" data-tool-form novalidate><p class="tool-error" id="coffee-ratio-calculator-error" role="alert" hidden></p>
 <div class="calc-grid">
 <div>
-<div class="calc-field"><label for="cfMethod">Brew method</label><select id="cfMethod">
+<div class="calc-field"><label for="cfMethod">Brew method</label><select id="cfMethod" aria-describedby="coffee-ratio-calculator-error">
 <option value="16">Drip coffee maker (1:16)</option><option value="16">Pour over (1:16)</option>
 <option value="14">French press (1:14)</option><option value="7">Moka pot (1:7)</option>
 <option value="5">Cold brew concentrate (1:5)</option><option value="18">SCA Golden Cup (1:18)</option>
 </select></div>
-<div class="calc-field"><label for="cfWater">Water (ml)</label><input type="number" id="cfWater" value="355" min="30" max="5000" step="5" inputmode="numeric"></div>
-<div class="calc-field"><label for="cfStrength">Strength</label><select id="cfStrength"><option value="1.1">Mild</option><option value="1" selected>Balanced</option><option value="0.9">Strong</option></select></div>
+<div class="calc-field"><label for="cfWater">Water (ml)</label><input type="number" id="cfWater" value="355" min="30" max="5000" step="5" inputmode="numeric" aria-describedby="cfWater-hint coffee-ratio-calculator-error"><span class="tool-hint" id="cfWater-hint">Enter a number from 30 to 5000.</span></div>
+<div class="calc-field"><label for="cfStrength">Strength</label><select id="cfStrength" aria-describedby="coffee-ratio-calculator-error"><option value="1.1">Mild</option><option value="1" selected>Balanced</option><option value="0.9">Strong</option></select></div>
 </div>
 <div>
-<div class="calc-results" aria-live="polite">
+<output class="calc-results" aria-live="polite">
 <div class="r"><strong id="cfCoffee">22 g</strong><span>Ground coffee</span></div>
 <div class="r"><strong id="cfTbsp">4.4 tbsp</strong><span>Level tablespoons</span></div>
 <div class="r"><strong id="cfScoops">2.2</strong><span>Coffee scoops</span></div>
 <div class="r"><strong id="cfYield">311 ml</strong><span>Approx. in the cup</span></div>
-</div>
+</output>
 <p class="small">1 level tablespoon ≈ 5 g; 1 scoop ≈ 2 tablespoons. Grounds retain roughly 2 ml of water per gram, so the cup holds a little less than you poured.</p>
 </div>
 </div>
-</div>
+</form><noscript><p class="tool-noscript">JavaScript is off, so the calculator cannot run. The formula it uses: coffee grams = water in millilitres ÷ ratio. At a balanced 1:16 ratio, 355 ml of water needs about 22 g of coffee — roughly 4.4 level tablespoons at about 5 g each.</p></noscript>
 <h2>Coffee Ratio Chart by Cup Size</h2>
 <table class="tool-table"><thead><tr><th scope="col">Serving</th><th scope="col">Water</th><th scope="col">Mild 1:18</th><th scope="col">Balanced 1:16</th><th scope="col">Strong 1:15</th></tr></thead><tbody>
 <tr><td>Small cup (6 fl oz)</td><td>177 ml</td><td>10 g</td><td>11 g</td><td>12 g</td></tr>
@@ -94,15 +94,6 @@
 <p>Ratio controls strength, not extraction: if the cup is sour or bitter, adjust grind size and brew time before changing the dose. Weighing coffee and water on a kitchen scale is the single easiest upgrade to consistency.</p>
 <h2>Better Coffee Gear</h2>
 <p>See our <a href="/reviews/best-drip-coffee-maker">best drip coffee makers</a>, <a href="/reviews/best-cold-brew-coffee-maker">best cold brew coffee makers</a>, <a href="/reviews/best-espresso-machine-for-beginners">best espresso machines for beginners</a> and <a href="/reviews/best-burr-coffee-grinder-for-espresso">best burr grinders for espresso</a>.</p>
-<script>
-(function(){var me=document.getElementById('cfMethod'),w=document.getElementById('cfWater'),s=document.getElementById('cfStrength');
-function calc(){var ratio=parseFloat(me.value)*parseFloat(s.value),water=parseFloat(w.value)||0,coffee=water/ratio;
-document.getElementById('cfCoffee').textContent=coffee.toFixed(coffee<10?1:0)+' g';
-document.getElementById('cfTbsp').textContent=(coffee/5).toFixed(1)+' tbsp';
-document.getElementById('cfScoops').textContent=(coffee/10).toFixed(1);
-document.getElementById('cfYield').textContent=Math.max(0,Math.round(water-coffee*2))+' ml';}
-[me,w,s].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});calc();})();
-</script>
 
 <!-- rank-push-2026-12-16 --><h2>Coffee Ratios by Method</h2><table class="tool-table"><thead><tr><th scope="col">Method</th><th scope="col">Ratio</th><th scope="col">For 500 ml water</th></tr></thead><tbody><tr><td>Drip / pour over</td><td>1:16–1:17</td><td>30–31 g coffee</td></tr><tr><td>French press</td><td>1:12–1:15</td><td>33–42 g</td></tr><tr><td>Moka pot</td><td>1:7–1:10</td><td>fill basket level, don't tamp</td></tr><tr><td>Cold brew (concentrate)</td><td>1:5–1:8</td><td>62–100 g, dilute to taste</td></tr><tr><td>Espresso</td><td>1:2 (dose:yield)</td><td>18 g in → 36 g out</td></tr></tbody></table><p>The Specialty Coffee Association's Golden Cup standard is about 55 grams of coffee per litre of water (roughly 1:18), which is the baseline this calculator adjusts for strength. Weighing with a scale beats scoops — a tablespoon of whole beans and a tablespoon of fine grounds weigh very different amounts.</p>
 <h2>Fixing Weak or Bitter Coffee</h2><p>Weak and sour usually means too little coffee or too coarse a grind; bitter and harsh usually means too much coffee, too fine a grind, or water that's too hot. Change one variable at a time: first the ratio (add or remove 10% of the dose), then the grind. Steeping a French press? Time it with our <a href="/15-minute-timer">online timer</a> — 4 minutes is the classic starting point. Brewing gear picks are in our <a href="/reviews/best-drip-coffee-maker">best drip coffee maker</a> and <a href="/reviews/best-cold-brew-coffee-maker">best cold brew coffee maker</a> guides.</p>
@@ -120,28 +111,10 @@ document.getElementById('cfYield').textContent=Math.max(0,Math.round(water-coffe
 <p id="pnSuggestWhy" style="margin:6px 0"></p>
 <p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
 </section>
-<script>
-(function(){
- var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
- function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
- function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
- function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
- function update(){ 
- var sel=document.getElementById('cfMethod'),method=sel?sel.options[sel.selectedIndex].text:'',g=num('cfCoffee');
- if(/French press/i.test(method)) set('french press coffee maker','Compare French press coffee makers','You selected French press ('+g+' g coffee) — press size and filter quality affect the result most.');
- else if(/Cold brew/i.test(method)) set('cold brew coffee maker','Compare cold brew coffee makers','You selected cold brew concentrate ('+g+' g coffee) — a dedicated cold-brew maker simplifies filtering.');
- else if(/Moka/i.test(method)) set('moka pot espresso maker','Compare moka pots','You selected moka pot ('+g+' g coffee) — match the pot size to your usual serving.');
- else if(g>=40) set('burr coffee grinder large hopper','Compare burr grinders for larger batches','Your recipe needs '+g+' g of coffee — a burr grinder gives a more consistent grind at that volume.');
- else set('coffee scale with timer grams','Compare coffee scales with timers','Your recipe needs '+g+' g of coffee — weighing grams is more repeatable than scoops.');
- }
- document.addEventListener('input',update);document.addEventListener('change',update);
- update();setInterval(update,1000);
-})();
-</script>
 <!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 <script src="/affiliate-tracking.js" defer></script>
 </body>
 </html>

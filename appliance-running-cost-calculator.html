@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="What does it cost to run an air fryer, space heater or treadmill? Enter hours and your electricity price to find out — and compare two appliances side by side.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=7">
 <style>/* pn-critical: layout guards */.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}.cat-icon svg{width:22px;height:22px}
 /* Calculator */
 .calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
@@ -92,7 +92,7 @@
   <h1>Appliance Running Cost Calculator</h1>
   <p class="lede">See what any appliance costs to run — per month and per year. Free, no sign-up, and the numbers update the moment you tap.</p>
 
-  <div class="calc-wrap" id="calculator">
+  <form class="calc-wrap" id="calculator" data-tool-form novalidate><p class="tool-error" id="appliance-running-cost-calculator-error" role="alert" hidden></p>
     <div class="calc-field" style="margin-bottom:18px">
       <label>Your electricity price (per kWh)</label>
       <div class="rate-chips" role="group" aria-label="Electricity price presets">
@@ -103,47 +103,47 @@
       </div>
       <div id="rateCustom" hidden>
         <label for="rate" style="font-size:.9rem">Your price ($ per kWh)</label>
-        <input type="number" id="rate" value="0.17" min="0.01" max="2" step="0.01" inputmode="decimal">
+        <input type="number" id="rate" value="0.17" min="0.01" max="2" step="0.01" inputmode="decimal" aria-describedby="rate-hint appliance-running-cost-calculator-error"><span class="tool-hint" id="rate-hint">Enter a number from 0.01 to 2.</span>
       </div>
       <p class="small" style="margin:8px 0 0">“Average” is the 2025 US residential average — 17.23¢/kWh (EIA). Your own rate is on your electricity bill.</p>
     </div>
     <div class="calc-grid">
       <div class="calc-panel">
         <div class="calc-field"><label>1 · Choose an appliance</label><div class="chip-grid" id="chipsA" role="group" aria-label="Choose appliance A"></div></div>
-        <div class="calc-field"><label for="wattsA">Watts (on the appliance's label)</label><input type="number" id="wattsA" min="1" max="20000" step="1" inputmode="numeric"></div>
+        <div class="calc-field"><label for="wattsA">Watts (on the appliance's label)</label><input type="number" id="wattsA" min="1" max="20000" step="1" inputmode="numeric" aria-describedby="wattsA-hint appliance-running-cost-calculator-error"><span class="tool-hint" id="wattsA-hint">Enter a number from 1 to 20000.</span></div>
         <p class="calc-basis" id="basisA"></p>
         <div class="calc-field"><label for="hoursA">Hours per day</label>
-          <div class="stepper"><button type="button" class="step-btn" data-target="hoursA" data-step="-0.25" aria-label="Fewer hours">−</button><input type="number" id="hoursA" min="0" max="24" step="0.25" inputmode="decimal"><button type="button" class="step-btn" data-target="hoursA" data-step="0.25" aria-label="More hours">+</button></div>
+          <div class="stepper"><button type="button" class="step-btn" data-target="hoursA" data-step="-0.25" aria-label="Fewer hours">−</button><input type="number" id="hoursA" min="0" max="24" step="0.25" inputmode="decimal" aria-describedby="hoursA-hint appliance-running-cost-calculator-error"><span class="tool-hint" id="hoursA-hint">Enter a number from 0 to 24.</span><button type="button" class="step-btn" data-target="hoursA" data-step="0.25" aria-label="More hours">+</button></div>
         </div>
         <div class="calc-field"><label for="daysA">Days per week</label>
-          <div class="stepper"><button type="button" class="step-btn" data-target="daysA" data-step="-1" aria-label="Fewer days">−</button><input type="number" id="daysA" min="0" max="7" step="1" inputmode="numeric"><button type="button" class="step-btn" data-target="daysA" data-step="1" aria-label="More days">+</button></div>
+          <div class="stepper"><button type="button" class="step-btn" data-target="daysA" data-step="-1" aria-label="Fewer days">−</button><input type="number" id="daysA" min="0" max="7" step="1" inputmode="numeric" aria-describedby="daysA-hint appliance-running-cost-calculator-error"><span class="tool-hint" id="daysA-hint">Enter a number from 0 to 7.</span><button type="button" class="step-btn" data-target="daysA" data-step="1" aria-label="More days">+</button></div>
         </div>
-        <div class="calc-results" aria-live="polite">
+        <output class="calc-results" aria-live="polite">
           <div class="r"><strong id="costMonthA">–</strong><span>Cost / month</span></div>
           <div class="r"><strong id="costYearA">–</strong><span>Cost / year</span></div>
           <div class="r r-kwh"><span>Uses <strong id="kwhA">–</strong> kWh / month</span></div>
-        </div>
+        </output>
       </div>
       <div class="calc-panel calc-panel-b" id="panelB">
         <div class="calc-field"><label>Compare — choose another appliance</label><div class="chip-grid" id="chipsB" role="group" aria-label="Choose appliance B"></div></div>
-        <div class="calc-field"><label for="wattsB">Watts (on the appliance's label)</label><input type="number" id="wattsB" min="1" max="20000" step="1" inputmode="numeric"></div>
+        <div class="calc-field"><label for="wattsB">Watts (on the appliance's label)</label><input type="number" id="wattsB" min="1" max="20000" step="1" inputmode="numeric" aria-describedby="wattsB-hint appliance-running-cost-calculator-error"><span class="tool-hint" id="wattsB-hint">Enter a number from 1 to 20000.</span></div>
         <p class="calc-basis" id="basisB"></p>
         <div class="calc-field"><label for="hoursB">Hours per day</label>
-          <div class="stepper"><button type="button" class="step-btn" data-target="hoursB" data-step="-0.25" aria-label="Fewer hours">−</button><input type="number" id="hoursB" min="0" max="24" step="0.25" inputmode="decimal"><button type="button" class="step-btn" data-target="hoursB" data-step="0.25" aria-label="More hours">+</button></div>
+          <div class="stepper"><button type="button" class="step-btn" data-target="hoursB" data-step="-0.25" aria-label="Fewer hours">−</button><input type="number" id="hoursB" min="0" max="24" step="0.25" inputmode="decimal" aria-describedby="hoursB-hint appliance-running-cost-calculator-error"><span class="tool-hint" id="hoursB-hint">Enter a number from 0 to 24.</span><button type="button" class="step-btn" data-target="hoursB" data-step="0.25" aria-label="More hours">+</button></div>
         </div>
         <div class="calc-field"><label for="daysB">Days per week</label>
-          <div class="stepper"><button type="button" class="step-btn" data-target="daysB" data-step="-1" aria-label="Fewer days">−</button><input type="number" id="daysB" min="0" max="7" step="1" inputmode="numeric"><button type="button" class="step-btn" data-target="daysB" data-step="1" aria-label="More days">+</button></div>
+          <div class="stepper"><button type="button" class="step-btn" data-target="daysB" data-step="-1" aria-label="Fewer days">−</button><input type="number" id="daysB" min="0" max="7" step="1" inputmode="numeric" aria-describedby="daysB-hint appliance-running-cost-calculator-error"><span class="tool-hint" id="daysB-hint">Enter a number from 0 to 7.</span><button type="button" class="step-btn" data-target="daysB" data-step="1" aria-label="More days">+</button></div>
         </div>
-        <div class="calc-results" aria-live="polite">
+        <output class="calc-results" aria-live="polite">
           <div class="r"><strong id="costMonthB">–</strong><span>Cost / month</span></div>
           <div class="r"><strong id="costYearB">–</strong><span>Cost / year</span></div>
           <div class="r r-kwh"><span>Uses <strong id="kwhB">–</strong> kWh / month</span></div>
-        </div>
+        </output>
       </div>
     </div>
     <button type="button" class="compare-toggle" id="compareToggle" aria-expanded="false" aria-controls="panelB">+ Compare another appliance</button>
     <div class="calc-verdict" id="verdict" role="status"></div>
-  </div>
+  </form><noscript><p class="tool-noscript">JavaScript is off, so the calculator cannot run. The formula it uses: daily kWh = watts × hours per day ÷ 1,000; monthly kWh = daily kWh × days per week × 52 ÷ 12; monthly cost = monthly kWh × your price per kWh. Example: a 1,500 W heater for 5 hours a day, 7 days a week at $0.17/kWh uses 7.5 kWh a day, about 227.5 kWh a month, about $38.7 a month.</p></noscript>
 
   <p class="meta">By <strong>PickNest Reviews Team</strong> · Published December 1, 2026 · Updated December 1, 2026</p>
   <p>The short answer for most homes: small kitchen appliances cost cents per use, while anything that makes heat for hours — a space heater above all — is where the money goes. A 1,500 W space heater at the 2025 US average residential price of $0.1723 per kWh (US Energy Information Administration) costs about <strong>$0.26 per hour</strong> to run. Every wattage preset in the calculator is sourced, and you can override any of them with the figure on your own appliance's rating label.</p>
@@ -231,153 +231,10 @@
 <p id="pnSuggestWhy" style="margin:6px 0"></p>
 <p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
 </section>
-<script>
-(function(){
- var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
- function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
- function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
- function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
- function update(){ 
- var y=num('costYearA'),w=num('wattsA');
- if(y>=300) set('energy efficient space heater thermostat','Compare energy-efficient heaters with thermostats','Your result is about $'+y.toFixed(0)+'/year — at that level, a more efficient replacement or thermostat control can matter more than small savings.');
- else if(y>=100) set('plug in energy usage monitor meter','Compare plug-in energy usage monitors','Your result is about $'+y.toFixed(0)+'/year. A plug-in meter shows the real draw (including cycling) before you replace anything.');
- else set('smart plug energy monitoring','Compare smart plugs with energy monitoring','Your result is about $'+y.toFixed(0)+'/year — monitoring standby and scheduling off-hours is the sensible first step.');
- }
- document.addEventListener('input',update);document.addEventListener('change',update);
- update();setInterval(update,1000);
-})();
-</script>
 <!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script>
-(function(){
-  var PRESETS = {
-    airfryer:   {name:"Air fryer",       watts:1700, hours:0.5,  days:5, basis:"Preset: Cosori 5.8-qt manual rating, 1,700 W."},
-    espresso:   {name:"Espresso machine",watts:1560, hours:0.25, days:7, basis:"Preset: Breville Bambino Plus specification, 1,560 W."},
-    mixer:      {name:"Stand mixer",     watts:325,  hours:0.25, days:3, basis:"Preset: KitchenAid Artisan Series 5 specification, 325 W."},
-    microwave:  {name:"Microwave",       watts:1000, hours:0.25, days:7, basis:"Preset: mid-range of the US DOE typical range, 750–1,100 W."},
-    washer:     {name:"Washing machine", watts:500,  hours:1,    days:3, basis:"Preset: top of the US DOE typical range, 350–500 W."},
-    dehumidifier:{name:"Dehumidifier",   watts:785,  hours:10,   days:7, basis:"Preset: US DOE typical wattage table, 785 W."},
-    purifier:   {name:"Air purifier",    watts:77,   hours:12,   days:7, basis:"Preset: Coway Airmega Mighty maximum, 77 W (lower speeds draw less)."},
-    heater:     {name:"Space heater",    watts:1500, hours:5,    days:7, basis:"Preset: standard plug-in heater maximum, 1,500 W on high."},
-    treadmill:  {name:"Treadmill",       watts:650,  hours:0.75, days:4, basis:"Preset: EnergySage average in use, about 600–700 W."}
-  };
-  var order = ["airfryer","espresso","mixer","microwave","washer","dehumidifier","purifier","heater","treadmill"];
-  var sel = {A:"airfryer", B:"heater"};
-  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
-  function buildChips(side){
-    var wrap = document.getElementById("chips" + side);
-    order.forEach(function(k){
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chip app-chip";
-      b.setAttribute("aria-pressed", k === sel[side] ? "true" : "false");
-      b.innerHTML = PRESETS[k].name + "<small>" + PRESETS[k].watts + " W</small>";
-      b.addEventListener("click", function(){
-        sel[side] = k;
-        each(wrap.querySelectorAll(".app-chip"), function(c, i){
-          c.setAttribute("aria-pressed", order[i] === k ? "true" : "false");
-        });
-        applyPreset(side, k);
-        update();
-      });
-      wrap.appendChild(b);
-    });
-  }
-  function num(id){ var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
-  function money(v){ return "$" + v.toFixed(2); }
-  function calc(watts, hours, days, rate){
-    var dailyKwh = watts * hours / 1000;
-    var monthKwh = dailyKwh * days * (52/12);
-    var yearKwh  = dailyKwh * days * 52;
-    return {monthKwh: monthKwh, monthCost: monthKwh * rate, yearCost: yearKwh * rate};
-  }
-  function applyPreset(side, key){
-    var p = PRESETS[key];
-    document.getElementById("watts" + side).value = p.watts;
-    document.getElementById("hours" + side).value = p.hours;
-    document.getElementById("days" + side).value  = p.days;
-    document.getElementById("basis" + side).textContent = p.basis;
-  }
-  function update(){
-    var rate = num("rate");
-    var a = calc(num("wattsA"), num("hoursA"), num("daysA"), rate);
-    var b = calc(num("wattsB"), num("hoursB"), num("daysB"), rate);
-    document.getElementById("kwhA").textContent = a.monthKwh.toFixed(1);
-    document.getElementById("costMonthA").textContent = money(a.monthCost);
-    document.getElementById("costYearA").textContent = money(a.yearCost);
-    document.getElementById("kwhB").textContent = b.monthKwh.toFixed(1);
-    document.getElementById("costMonthB").textContent = money(b.monthCost);
-    document.getElementById("costYearB").textContent = money(b.yearCost);
-    var nameA = PRESETS[sel.A].name;
-    var nameB = PRESETS[sel.B].name;
-    var diff = a.yearCost - b.yearCost;
-    var v = document.getElementById("verdict");
-    if (Math.abs(diff) < 0.005) {
-      v.innerHTML = "Good news: at your settings these two cost about the same to run — <strong>" + money(a.yearCost) + " a year</strong> each.";
-    } else if (diff > 0) {
-      v.innerHTML = "Plainly put: the <strong>" + nameA + "</strong> costs <strong>" + money(diff) + " more per year</strong> to run than the " + nameB + " (" + money(a.yearCost) + " vs " + money(b.yearCost) + ").";
-    } else {
-      v.innerHTML = "Plainly put: the <strong>" + nameB + "</strong> costs <strong>" + money(-diff) + " more per year</strong> to run than the " + nameA + " (" + money(b.yearCost) + " vs " + money(a.yearCost) + ").";
-    }
-  }
-  /* Steppers */
-  each(document.querySelectorAll(".step-btn"), function(btn){
-    btn.addEventListener("click", function(){
-      var input = document.getElementById(btn.getAttribute("data-target"));
-      var step = parseFloat(btn.getAttribute("data-step"));
-      var min = parseFloat(input.min), max = parseFloat(input.max);
-      var v = (parseFloat(input.value) || 0) + step;
-      v = Math.round(v * 100) / 100;
-      if (!isNaN(min) && v < min) v = min;
-      if (!isNaN(max) && v > max) v = max;
-      input.value = v;
-      update();
-    });
-  });
-  /* Rate presets */
-  var rateInput = document.getElementById("rate");
-  var rateCustom = document.getElementById("rateCustom");
-  var rateChips = document.querySelectorAll(".rate-chip");
-  function markRate(chip){
-    each(rateChips, function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
-  }
-  each(rateChips, function(chip){
-    chip.addEventListener("click", function(){
-      var r = chip.getAttribute("data-rate");
-      markRate(chip);
-      if (r === "custom") {
-        rateCustom.hidden = false;
-        rateInput.focus();
-      } else {
-        rateCustom.hidden = true;
-        rateInput.value = r;
-      }
-      update();
-    });
-  });
-  rateInput.addEventListener("input", update);
-  /* Compare toggle (mobile) */
-  var toggle = document.getElementById("compareToggle");
-  var panelB = document.getElementById("panelB");
-  toggle.addEventListener("click", function(){
-    var open = panelB.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.textContent = open ? "− Hide the comparison" : "+ Compare another appliance";
-  });
-  /* Init */
-  buildChips("A");
-  buildChips("B");
-  applyPreset("A", sel.A);
-  applyPreset("B", sel.B);
-  ["wattsA","hoursA","daysA","wattsB","hoursB","daysB"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", update);
-  });
-  update();
-})();
-</script>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 <script src="/affiliate-tracking.js" defer></script>
 </body>
 </html>

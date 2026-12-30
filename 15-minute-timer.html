@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>15 Minute Timer Online with Alarm — Free | PickNest</title>
-<meta name="description" content="Free online 15 minute timer with 1, 2, 3, 5, 10, 20 and 30 minute presets, progress bar and sound. No sign-up — runs in your browser.">
+<meta name="description" content="Free online 15 minute timer with presets from 1 to 30 minutes, a progress bar, sound at zero and custom lengths up to 8 hours. No sign-up needed.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Nazmul Islam Hridoy">
 <link rel="canonical" href="https://picknest.xyz/15-minute-timer">
@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Free online 15 minute timer with 1, 2, 3, 5, 10, 20 and 30 minute presets, progress bar and sound. No sign-up — runs in your browser.">
 <meta name="twitter:image" content="https://picknest.xyz/og-image.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=7">
 <style>.container{padding-left:24px;padding-right:24px}@media(min-width:1024px){.container{padding-left:40px;padding-right:40px}}.logo{display:inline-flex;align-items:center;gap:11px}.logo-mark{flex:none}.logo-text{font-size:1.32rem;font-weight:800;line-height:1.05;color:#16211f}.logo-sub{display:block;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#5b6b66}
 .calc-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);padding:18px;margin:14px 0 26px}
 @media(min-width:860px){.calc-wrap{padding:26px}}
@@ -60,18 +60,18 @@ textarea.tool-input{width:100%;min-height:90px;padding:12px;border:1px solid var
 <h1>15 Minute Timer</h1><p class="lede">A simple online countdown: press Start for 15 minutes, or pick another preset. Sound and progress bar included, nothing to install.</p>
 <div class="quick-answer"><strong>Quick answer:</strong> press Start and the timer counts down from 15:00 with a progress bar and a chime at zero. Presets cover 1–30 minutes and you can set any custom length up to 8 hours.</div>
 
-<div class="calc-wrap" id="timer">
+<form class="calc-wrap" id="timer" data-tool-form novalidate><p class="tool-error" id="15-minute-timer-error" role="alert" hidden></p>
 <div class="timer-display" id="tDisplay" role="timer" aria-live="off">15:00</div>
-<div class="timer-bar"><i id="tBar"></i></div>
+<p class="sr-only" role="status" id="tStatus"></p><div class="timer-bar"><i id="tBar"></i></div>
 <div class="preset-row" role="group" aria-label="Timer presets"><button type="button" class="preset-btn" data-min="1">1 min</button><button type="button" class="preset-btn" data-min="2">2 min</button><button type="button" class="preset-btn" data-min="3">3 min</button><button type="button" class="preset-btn" data-min="5">5 min</button><button type="button" class="preset-btn" data-min="10">10 min</button><button type="button" class="preset-btn active" data-min="15">15 min</button><button type="button" class="preset-btn" data-min="20">20 min</button><button type="button" class="preset-btn" data-min="30">30 min</button></div>
 <div class="preset-row">
 <button type="button" class="tool-btn primary" id="tStart">Start</button>
 <button type="button" class="tool-btn" id="tPause">Pause</button>
 <button type="button" class="tool-btn" id="tReset">Reset</button>
-<label style="align-self:center;font-weight:600"><input type="checkbox" id="tSound" checked> Sound when done</label>
+<label style="align-self:center;font-weight:600"><input type="checkbox" id="tSound" checked aria-describedby="15-minute-timer-error"> Sound when done</label>
 </div>
-<p class="small"><label for="tCustom">Custom minutes:</label> <input type="number" id="tCustom" min="1" max="480" value="15" style="width:90px;min-height:42px;padding:8px;border:1px solid var(--line);border-radius:8px"> <button type="button" class="tool-btn" id="tSetCustom">Set</button></p>
-</div>
+<p class="small"><label for="tCustom">Custom minutes:</label> <input type="number" id="tCustom" min="1" max="480" value="15" style="width:90px;min-height:42px;padding:8px;border:1px solid var(--line);border-radius:8px" aria-describedby="tCustom-hint 15-minute-timer-error"><span class="tool-hint" id="tCustom-hint">Enter a number from 1 to 480.</span> <button type="button" class="tool-btn" id="tSetCustom">Set</button></p>
+</form><noscript><p class="tool-noscript">JavaScript is off, so this timer cannot count down. By hand: 15 minutes is 900 seconds — set any kitchen or phone timer to 15:00, and use the preset table below for common kitchen timings.</p></noscript>
 <h2>What a 15 Minute Timer Is Good For</h2>
 <p>Fifteen minutes is the classic kitchen and focus block: soft-to-hard eggs, rice resting, a pasta bake finishing, a Pomodoro-style study sprint, a workout circuit, or a tidy-up blitz. Pick a preset above — 1, 2, 3, 5, 10, 15, 20 or 30 minutes — press Start, and keep this tab open. The bar drains as time passes and a chime plays at zero (you can mute it).</p>
 <table class="tool-table"><thead><tr><th scope="col">Preset</th><th scope="col">Common uses</th></tr></thead><tbody>
@@ -81,21 +81,6 @@ textarea.tool-input{width:100%;min-height:90px;padding:12px;border:1px solid var
 <tr><td>15 minutes</td><td>Rice resting, focus blocks, oven finishing</td></tr>
 <tr><td>20–30 minutes</td><td>Bakes, naps, deep-focus sessions</td></tr></tbody></table>
 <p>Timing food? Pair this with our <a href="/air-fryer-cooking-time-converter">air fryer cooking time converter</a> and <a href="/coffee-ratio-calculator">coffee ratio calculator</a>.</p>
-<script>
-(function(){var total=900,left=900,int=null,endAt=null;
-var d=document.getElementById('tDisplay'),bar=document.getElementById('tBar');
-function fmt(s){s=Math.max(0,Math.ceil(s));var m=Math.floor(s/60),ss=s%60;return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;}
-function draw(){d.textContent=fmt(left);bar.style.width=(total?left/total*100:0)+'%';document.title=fmt(left)+' — Timer | PickNest';}
-function beep(){if(!document.getElementById('tSound').checked)return;try{var C=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=C.createOscillator(),g=C.createGain();o.frequency.value=880;o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.25,C.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+t+.3);o.start(C.currentTime+t);o.stop(C.currentTime+t+.32);});}catch(e){}}
-function tick(){left=(endAt-Date.now())/1000;if(left<=0){left=0;clearInterval(int);int=null;draw();beep();d.textContent='00:00';return;}draw();}
-function setMin(m){total=left=m*60;clearInterval(int);int=null;document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.toggle('active',+b.dataset.min===m);});draw();}
-document.querySelectorAll('.preset-btn').forEach(function(b){b.addEventListener('click',function(){setMin(+b.dataset.min);});});
-document.getElementById('tSetCustom').addEventListener('click',function(){var v=Math.min(480,Math.max(1,+document.getElementById('tCustom').value||15));setMin(v);});
-document.getElementById('tStart').addEventListener('click',function(){if(int)return;if(left<=0)left=total;endAt=Date.now()+left*1000;int=setInterval(tick,200);tick();});
-document.getElementById('tPause').addEventListener('click',function(){if(int){left=(endAt-Date.now())/1000;clearInterval(int);int=null;draw();}});
-document.getElementById('tReset').addEventListener('click',function(){left=total;clearInterval(int);int=null;draw();});
-draw();})();
-</script>
 
 <!-- rank-push-2026-12-16 --><h2>How to Use This 15 Minute Timer</h2><ol><li>Press <strong>Start</strong> — the countdown is already set to 15:00 (900 seconds, a quarter of an hour).</li><li>Use the preset buttons for a 1, 2, 3, 5, 10, 20 or 30 minute timer, or type any custom length up to 8 hours and press Set.</li><li>Pause freezes the countdown; Start resumes from the same second. Reset returns to the full preset.</li><li>Keep the tab open — a three-tone chime plays at zero unless you untick Sound. The browser tab title also counts down, so you can watch it from another tab.</li></ol>
 <h2>15 Minutes in the Kitchen</h2><p>Fifteen minutes covers a surprising amount of cooking: rice resting off the heat, a pasta bake finishing, chicken thighs resting after roasting, dough proofing for a quick flatbread, or hard-boiled eggs cooling in an ice bath (10–12 minutes is enough; 15 does no harm). For shorter jobs use the presets — 3 minutes for a French press steep (see our <a href="/coffee-ratio-calculator">coffee ratio calculator</a> for the dose), 5 minutes for soft eggs, 10 minutes for pasta. Converting an oven recipe? Our <a href="/air-fryer-cooking-time-converter">air fryer cooking time converter</a> gives you the adjusted time to set here.</p>
@@ -114,24 +99,10 @@ draw();})();
 <p id="pnSuggestWhy" style="margin:6px 0"></p>
 <p style="margin:10px 0 0"><a id="pnSuggestLink" href="#" target="_blank" rel="nofollow sponsored noopener" style="font-weight:800"></a></p>
 </section>
-<script>
-(function(){
- var link=document.getElementById('pnSuggestLink'),why=document.getElementById('pnSuggestWhy');
- function num(id){var e=document.getElementById(id);return e?parseFloat((e.textContent||e.value||'').replace(/[^0-9.]/g,''))||0:0}
- function txt(id){var e=document.getElementById(id);return e?(e.textContent||e.value||'').trim():''}
- function set(q,label,reason){link.href='https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag=picknest053-20';link.textContent=label+' →';why.textContent=reason}
- function update(){ 
- var d=txt('tDisplay');
- set('digital kitchen timer loud alarm','Compare digital kitchen timers','Using a timer often? A dedicated kitchen timer keeps working when your phone is busy elsewhere.');
- }
- document.addEventListener('input',update);document.addEventListener('change',update);
- update();setInterval(update,1000);
-})();
-</script>
 <!-- /pn-affiliate-suggest -->
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><span class="footer-logo-text">PickNest <span>Reviews</span></span><p>Research-based reviews and buying guides for premium home products — clear pros, cons and verdicts, with no paid placements.</p><p><a href="mailto:hello@picknest.xyz">hello@picknest.xyz</a> · <a href="/appliance-running-cost-calculator">Running Cost Calculator</a> · <a href="/kitchen-appliance-statistics">Kitchen Statistics</a> · <a href="/air-fryer-cooking-time-converter">Air Fryer Converter</a> · <a href="/coffee-ratio-calculator">Coffee Ratio Calculator</a> · <a href="/mattress-size-guide">Mattress Size Guide</a> · <a href="/15-minute-timer">15 Minute Timer</a> · <a href="/time-card-calculator">Time Card Calculator</a> · <a href="/cursive-generator">Cursive Generator</a></p></div><div class="footer-col"><h3>Explore</h3><ul><li><a href="/">Home</a></li><li><a href="/reviews">All Reviews</a></li><li><a href="/#categories">Categories</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div class="footer-col"><h3>Work With PickNest</h3><ul><li><a href="/hridoy">Portfolio — Nazmul Islam Hridoy</a></li><li><a href="/services">Services for Businesses</a></li><li><a href="/templates">Template Packs</a></li><li><a href="/for-agencies">For Agencies</a></li></ul></div><div class="footer-col"><h3>Trust &amp; Policies</h3><ul><li><a href="/editorial-policy">Editorial Policy</a></li><li><a href="/corrections-policy">Corrections Policy</a></li><li><a href="/disclosure">Affiliate Disclosure</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li></ul></div></div><div class="footer-bottom"><p>As an Amazon Associate, PickNest Reviews earns from qualifying purchases — at no extra cost to you. Prices and availability can change; check the retailer for the latest.</p><p>© <span id="year">2026</span> PickNest Reviews. All rights reserved.</p></div></div></footer>
-<script src="/script.js?v=6" defer></script>
+<script src="/script.js?v=7" defer></script>
 <script src="/affiliate-tracking.js" defer></script>
 </body>
 </html>
