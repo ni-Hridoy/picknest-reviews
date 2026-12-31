@@ -128,7 +128,50 @@
   <p><strong>Power steps are simmer quality.</strong> Portable burners control low heat largely by cycling — full power, off, full power — so the number of steps decides how gentle the average heat can be. Twenty steps (9600LS, 9100MC) simmer more gracefully than fifteen (8100MC), which beats nine (Tillreda). Temperature modes help by targeting a setpoint, but remember the sensor sits under the glass estimating pan temperature; it is a convenience for holding and warming, not a substitute for a thermometer in the food.</p>
   <p><strong>Running cost is small; speed is the savings.</strong> Induction puts roughly 85–90% of its energy into the pan versus about 70% for a coil element and far less for gas, in the usual published comparisons — so an 1,800-watt burner boiling a liter of water uses a few cents of electricity and, more importantly, minutes less of your evening. If you want the numbers for your own tariff, our <a href="/appliance-running-cost-calculator">appliance running cost calculator</a> does the arithmetic.</p>
 
-  <h2 id="pros-cons-by-pick">Pros &amp; Cons by Pick</h2>
+  <h3 id="circuit-math-1800w">The 1,800W / 15A Circuit Math, Worked Out</h3>
+<p>These are my calculations from P = V &times; A (watts = volts &times; amps), not measurements from testing. On a 120V circuit, amps drawn = watts &divide; 120, and the headroom left for everything else on that same 15A circuit is 1,800W minus whatever the burner is using:</p>
+<div class="table-wrap"><table><caption class="sr-only">Portable induction wattage settings converted to amps and circuit headroom on a 120V 15A circuit</caption>
+<thead><tr><th scope="col">Burner setting</th><th scope="col">Amps at 120V</th><th scope="col">Share of a 15A circuit</th><th scope="col">Watts left for other loads</th></tr></thead>
+<tbody>
+<tr><td>600W (capped)</td><td>5.0A</td><td>33%</td><td>1,200W</td></tr>
+<tr><td>900W (capped)</td><td>7.5A</td><td>50%</td><td>900W</td></tr>
+<tr><td>1,300W</td><td>10.8A</td><td>72%</td><td>500W</td></tr>
+<tr><td>1,500W</td><td>12.5A</td><td>83%</td><td>300W</td></tr>
+<tr><td>1,800W (full power)</td><td>15.0A</td><td>100%</td><td>0W</td></tr>
+</tbody></table></div>
+<p>Read the last row literally: at full power there is no arithmetic room left on that circuit for a second heating appliance. The general rule is <strong>maximum burner watts = 1,800 &minus; other watts already on the circuit</strong>. So in a purely illustrative scenario where other loads on the same circuit total 300W, the burner budget is 1,500W; if they total 600W, it is 1,200W. That is the whole case for a selectable wattage cap in a shared-circuit kitchen, an RV, or older wiring &mdash; and for checking which outlets share a breaker before blaming the cooktop for a trip. A 20A kitchen circuit changes the ceiling to 120 &times; 20 = 2,400W, but the portable itself still stops at its own 1,800W rating; the extra 600W is headroom for other loads, not extra burner power.</p>
+<h3 id="power-sharing-math">Power-Sharing: Why Two Zones on One Plug Are Not Two Burners</h3>
+<p>A dual-zone portable on one 120V plug shares the same 1,800W pool; the zones do not each get 1,800W. The split can be equal or uneven depending on the model, but the sum is capped:</p>
+<div class="table-wrap"><table><caption class="sr-only">How a shared 1800 watt pool splits between two induction zones, and the approximate relative heating time</caption>
+<thead><tr><th scope="col">Split (zone 1 + zone 2)</th><th scope="col">Total</th><th scope="col">Approx. heating time vs one 1,800W zone*</th></tr></thead>
+<tbody>
+<tr><td>1,800W + 0W (one pan)</td><td>1,800W</td><td>1.0&times; (baseline)</td></tr>
+<tr><td>1,200W + 600W</td><td>1,800W</td><td>1.5&times; / 3.0&times;</td></tr>
+<tr><td>900W + 900W</td><td>1,800W</td><td>2.0&times; / 2.0&times;</td></tr>
+<tr><td>1,500W + 300W</td><td>1,800W</td><td>1.2&times; / 6.0&times;</td></tr>
+</tbody></table></div>
+<p>*My calculation, labelled as an approximation: for the same pan and the same amount of water, heating time scales roughly inversely with power (time ratio &asymp; 1,800 &divide; zone watts), ignoring heat losses, which grow the longer heating takes &mdash; so real times at low wattage run a little worse than the ratio. The practical reading: a 900W + 900W split is fine for keeping a sauce at a simmer beside a main pan, but boiling pasta water on a shared half takes roughly twice as long as on a single full-power burner. If two full-power pans at once is your normal cooking, the honest fix is two separate circuits or a full-size range, not a bigger headline number on one plug.</p>
+<h3 id="who-should-not-buy-induction">Who Should Not Buy a Portable Induction Cooktop</h3>
+<ul>
+<li><strong>Your pans fail the magnet test and you will not replace them.</strong> Plain aluminium, copper, glass and most ceramic cookware simply will not heat; budget for at least one magnetic pan or choose a different hob type.</li>
+<li><strong>You routinely cook three or four dishes at once.</strong> One zone (or two zones sharing 1,800W, per the table above) cannot replicate a four-burner range at full power.</li>
+<li><strong>Your main pan is a round-bottom wok or a 12-inch-plus skillet you expect to heat edge to edge.</strong> The coil is smaller than the glass top, so the outer ring runs cooler; flat bases matched to the coil size work, curved bases make poor contact.</li>
+<li><strong>Your only circuit is shared, weak, and the model has no wattage cap.</strong> Full power is 15A with 0W to spare; without a cap you are choosing between the burner and everything else on that breaker.</li>
+<li><strong>Your dorm, landlord or insurer bans hot plates.</strong> Induction's safety features do not override a written prohibition &mdash; check the rule before ordering, not after.</li>
+<li><strong>You need an oven, broiler or grill.</strong> This class boils, fries and simmers in a pan; it does not bake.</li>
+</ul>
+<h3 id="induction-tco">Total Cost of Ownership: The Formula, With Worked Scenarios</h3>
+<p>I am not quoting a purchase price here &mdash; use the price you actually see. Total cost over Y years = <strong>purchase price + any replacement magnetic cookware + (annual kWh &times; your tariff per kWh &times; Y)</strong>. Annual energy is average kilowatts &times; hours per day &times; 365. Note &ldquo;average&rdquo;: a burner set to 1,800W cycles down once the pan is hot, so full-power-continuous is an upper bound, not a typical bill. Three labelled scenarios:</p>
+<div class="table-wrap"><table><caption class="sr-only">Annual electricity use scenarios for a portable induction cooktop and cost per ten cents of tariff</caption>
+<thead><tr><th scope="col">Scenario (average draw &times; daily use)</th><th scope="col">kWh per year</th><th scope="col">Cost per $0.10/kWh of tariff</th><th scope="col">5-year energy (kWh)</th></tr></thead>
+<tbody>
+<tr><td>0.9kW average &times; 0.5 h/day</td><td>164 kWh</td><td>$16.43/year</td><td>821 kWh</td></tr>
+<tr><td>1.2kW average &times; 1 h/day</td><td>438 kWh</td><td>$43.80/year</td><td>2,190 kWh</td></tr>
+<tr><td>1.8kW continuous &times; 1 h/day (upper bound)</td><td>657 kWh</td><td>$65.70/year</td><td>3,285 kWh</td></tr>
+</tbody></table></div>
+<p>To use it: divide your tariff by $0.10 and multiply. At an illustrative $0.30/kWh, the middle scenario is 3 &times; $43.80 = $131.40 a year; at $0.15/kWh it is $65.70. The lesson the arithmetic teaches is that for most households the cookware question (do your pans already work?) moves total cost more than the electricity does &mdash; one replacement pan can cost more than a year of the energy in the first scenario. Our <a href="/appliance-running-cost-calculator">appliance running cost calculator</a> runs the same formula with your own tariff.</p>
+
+<h2 id="pros-cons-by-pick">Pros &amp; Cons by Pick</h2>
   <ul>
     <li><strong>Duxtop 9600LS</strong> — Pros: 20 fine power steps, 10-hour timer, keep-warm, LCD, 2-year warranty. Cons: premium price; wants a dedicated circuit at full power.</li>
     <li><strong>Duxtop 9100MC</strong> — Pros: same 1,800 W and 20 steps for less; big glass surface. Cons: 170-minute timer cap; plainer panel.</li>
